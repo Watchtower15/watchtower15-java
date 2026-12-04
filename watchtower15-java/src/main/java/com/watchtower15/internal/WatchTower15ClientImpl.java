@@ -5,6 +5,9 @@ import com.watchtower15.RequestOptions;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.WatchTower15ClientAsync;
 import com.watchtower15.api.models.MeView;
+import com.watchtower15.ingest.IngestServices;
+import com.watchtower15.ingest.LogsPublisher;
+import com.watchtower15.ingest.MetricsPublisher;
 import com.watchtower15.internal.generated.GeneratedServices;
 import com.watchtower15.internal.generated.GeneratedServicesAsync;
 import com.watchtower15.internal.generated.MeViewCodec;
@@ -18,6 +21,7 @@ public class WatchTower15ClientImpl extends GeneratedServices implements WatchTo
     private final ClientConfig config;
     private final OperationRunner runner;
     private final Async async;
+    private final IngestServices ingest;
 
     /** Builds a client over a checked configuration. */
     public WatchTower15ClientImpl(ClientConfig config) {
@@ -30,6 +34,14 @@ public class WatchTower15ClientImpl extends GeneratedServices implements WatchTo
         this.config = config;
         this.runner = runner;
         this.async = new Async(runner);
+        this.ingest =
+                new IngestServices(
+                        new MetricsPublisher(runner.sender()), new LogsPublisher(runner.sender()));
+    }
+
+    @Override
+    public IngestServices ingest() {
+        return ingest;
     }
 
     @Override

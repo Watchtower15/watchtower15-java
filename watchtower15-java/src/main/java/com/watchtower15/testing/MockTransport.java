@@ -173,10 +173,21 @@ public final class MockTransport implements HttpTransport {
                     });
             byte @Nullable [] bytes = request.body();
             return new Recorded(
-                    request.method(),
-                    request.url(),
-                    masked,
-                    bytes == null ? "" : new String(bytes, StandardCharsets.UTF_8));
+                    request.method(), request.url(), masked, bytes == null ? "" : text(bytes));
+        }
+
+        /** The body as text; a gzip body (an ingest push sends one) is shown decompressed. */
+        private static String text(byte[] bytes) {
+            if (bytes.length > 2 && (bytes[0] & 0xff) == 0x1f && (bytes[1] & 0xff) == 0x8b) {
+                try (java.util.zip.GZIPInputStream in =
+                        new java.util.zip.GZIPInputStream(
+                                new java.io.ByteArrayInputStream(bytes))) {
+                    return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                } catch (java.io.IOException e) {
+                    return "<a body that is gzip in name only>";
+                }
+            }
+            return new String(bytes, StandardCharsets.UTF_8);
         }
 
         private static String maskAuthorization(String value) {
@@ -199,7 +210,7 @@ public final class MockTransport implements HttpTransport {
             return headers;
         }
 
-        /** The body as text, empty when there was none. */
+        /** The body as text, empty when there was none; a gzip body is shown decompressed. */
         public String body() {
             return body;
         }

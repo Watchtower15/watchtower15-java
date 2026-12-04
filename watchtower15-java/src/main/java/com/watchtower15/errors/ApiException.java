@@ -24,7 +24,7 @@ public class ApiException extends WatchTower15Exception {
     private final @Nullable String operation;
     private final transient @Nullable JsonObject problem;
     private final transient @Nullable ResponseInfo responseInfo;
-    private final transient @Nullable Object partialResult;
+    private transient @Nullable Object partialResult;
 
     /** An exception with a message and no details. */
     public ApiException(String message) {
@@ -96,9 +96,15 @@ public class ApiException extends WatchTower15Exception {
         return Optional.ofNullable(operation);
     }
 
-    /** What a paged call had read before it failed. */
+    /** What a paged or chunked call had read or sent before it failed. */
     public Optional<Object> partialResult() {
         return Optional.ofNullable(partialResult);
+    }
+
+    /** Attaches what the call had done before it failed; the SDK calls it once, then rethrows. */
+    public ApiException withPartialResult(@Nullable Object result) {
+        this.partialResult = result;
+        return this;
     }
 
     /** The status, headers and request id of the answer. */

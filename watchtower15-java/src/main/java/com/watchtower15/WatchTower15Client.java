@@ -5,6 +5,7 @@ import com.watchtower15.api.models.MeView;
 import com.watchtower15.errors.ConfigurationException;
 import com.watchtower15.http.HttpTransport;
 import com.watchtower15.http.JdkHttpTransport;
+import com.watchtower15.ingest.IngestServices;
 import com.watchtower15.internal.ClientConfig;
 import com.watchtower15.internal.Credentials;
 import com.watchtower15.internal.Urls;
@@ -34,6 +35,9 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
     static WatchTower15Client fromEnv(Map<String, String> env) {
         return builder().fromEnv(env).build();
     }
+
+    /** The metric and log publishers: pushes with a source's token. */
+    IngestServices ingest();
 
     /** The calls of the signed-in key's own identity. */
     MeView me();

@@ -1,5 +1,6 @@
 package com.watchtower15.testing;
 
+import com.watchtower15.JsonObject;
 import com.watchtower15.JsonValue;
 import com.watchtower15.errors.ApiConnectionException;
 import com.watchtower15.http.TransportOptions;
@@ -10,6 +11,9 @@ import com.watchtower15.internal.Credentials;
 import com.watchtower15.internal.OperationRunner;
 import com.watchtower15.internal.OperationTransport;
 import com.watchtower15.internal.WatchTower15ClientImpl;
+import com.watchtower15.internal.generated.House;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayDeque;
@@ -20,6 +24,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.zip.GZIPInputStream;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A client for a test: the whole surface, answering from what the test queued by operation id (
@@ -109,6 +115,26 @@ public final class FakeClient extends WatchTower15ClientImpl {
         }
     }
 
+    /**
+     * The points pushed through <code>ingest().metrics()</code>, as sent on the wire. A push with
+     * nothing queued for it is answered as accepted, as PHP's fake does.
+     */
+    public List<JsonObject> pushedPoints() {
+        return fake.pushed("points");
+    }
+
+    /** The lines pushed through <code>ingest().logs()</code>, as sent on the wire. */
+    public List<JsonObject> pushedLines() {
+        return fake.pushed("lines");
+    }
+
+    /** Fails unless something was pushed, points or lines. */
+    public void assertPushed() {
+        if (pushedPoints().isEmpty() && pushedLines().isEmpty()) {
+            throw new AssertionError("expected a push of points or lines, nothing was pushed");
+        }
+    }
+
     /** One call the fake received. */
     public static final class Call {
         private final String operation;
@@ -153,6 +179,8 @@ public final class FakeClient extends WatchTower15ClientImpl {
         private final ReentrantLock lock = new ReentrantLock();
         private final Map<String, Deque<Object>> queues = new HashMap<>();
         private final List<Call> calls = new ArrayList<>();
+        private final Map<String, List<JsonObject>> pushes = new HashMap<>();
+        private int batches;
         private final ClientConfig config =
                 new ClientConfig(
                         new Credentials("wt15ak_fake", "wt15ms_fake", "wt15ls_fake"),
@@ -180,6 +208,74 @@ public final class FakeClient extends WatchTower15ClientImpl {
             } finally {
                 lock.unlock();
             }
+        }
+
+        List<JsonObject> pushed(String key) {
+            lock.lock();
+            try {
+                return List.copyOf(pushes.getOrDefault(key, List.of()));
+            } finally {
+                lock.unlock();
+            }
+        }
+
+        private @Nullable TransportResponse synthesize(String operation, TransportRequest request) {
+            String key =
+                    operation.equals("metricSources.ingest")
+                            ? "points"
+                            : operation.equals("logSources.ingest") ? "lines" : null;
+            if (key == null) {
+                return null;
+            }
+            byte[] body = request.body();
+            JsonObject envelope =
+                    JsonValue.parse(unzip(body == null ? new byte[0] : body)).asObject();
+            List<JsonValue> items = envelope.get(key).asArray().items();
+            lock.lock();
+            try {
+                List<JsonObject> kept = pushes.computeIfAbsent(key, k -> new ArrayList<>());
+                for (JsonValue item : items) {
+                    kept.add(item.asObject());
+                }
+                batches++;
+            } finally {
+                lock.unlock();
+            }
+            StringBuilder data =
+                    new StringBuilder("{\"accepted\":true,\"batch_id\":\"fake-batch-")
+                            .append(batches)
+                            .append("\",\"")
+                            .append(key)
+                            .append("\":")
+                            .append(items.size());
+            if (key.equals("points")) {
+                data.append(",\"rejected\":{");
+                boolean first = true;
+                for (String reason : House.INGEST_REJECTION_REASONS) {
+                    data.append(first ? "" : ",").append('"').append(reason).append("\":0");
+                    first = false;
+                }
+                data.append('}');
+            }
+            data.append('}');
+            return MockTransport.json(
+                    200,
+                    "{\"status\":\"success\",\"status_code\":200,\"data\":"
+                            + data
+                            + ",\"request_id\":\"fake-request\",\"timestamp\":0}");
+        }
+
+        private static String unzip(byte[] body) {
+            try {
+                if (body.length > 2 && (body[0] & 0xff) == 0x1f && (body[1] & 0xff) == 0x8b) {
+                    try (GZIPInputStream in = new GZIPInputStream(new ByteArrayInputStream(body))) {
+                        return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                    }
+                }
+            } catch (IOException e) {
+                throw new AssertionError("the FakeClient cannot read a pushed batch", e);
+            }
+            return new String(body, StandardCharsets.UTF_8);
         }
 
         List<Call> calls() {
@@ -220,6 +316,10 @@ public final class FakeClient extends WatchTower15ClientImpl {
                 lock.unlock();
             }
             if (next == null) {
+                TransportResponse made = synthesize(operation, request);
+                if (made != null) {
+                    return made;
+                }
                 throw new AssertionError(
                         "the FakeClient has nothing queued for "
                                 + operation

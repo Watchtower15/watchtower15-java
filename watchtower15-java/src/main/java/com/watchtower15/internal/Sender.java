@@ -242,6 +242,42 @@ public final class Sender {
         });
     }
 
+    /** The SHA-256, in hex, of the credential a request of this kind carries. */
+    public String tokenHash(Credential credential) {
+        String token =
+                switch (credential) {
+                    case API -> config.credentials().requireApiKey();
+                    case METRICS -> config.credentials().requireMetricsToken();
+                    case LOGS -> config.credentials().requireLogsToken();
+                };
+        return sha256(token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    /** The ingest API's base URL. */
+    public String ingestUrl() {
+        return config.ingestUrl();
+    }
+
+    /** The client's clock reading. */
+    public java.time.Instant now() {
+        return config.clock().now();
+    }
+
+    /** SHA-256 in lower-case hex. */
+    public static String sha256(byte[] bytes) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes);
+            StringBuilder out = new StringBuilder();
+            for (byte b : digest) {
+                out.append(Character.forDigit((b >> 4) & 15, 16))
+                        .append(Character.forDigit(b & 15, 16));
+            }
+            return out.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is not available", e);
+        }
+    }
+
     private TransportResponse transmit(Request request, TransportRequest built, Settings settings) {
         if (config.transport() instanceof OperationTransport named) {
             return named.execute(request.operation, built, settings.transport);
