@@ -1,2 +1,4 @@
 com.watchtower15.spring.boot.WatchTower15AutoConfiguration
 com.watchtower15.spring.boot.WatchTower15SanitizingAutoConfiguration
+com.watchtower15.spring.boot.WatchTower15LogsAutoConfiguration
+com.watchtower15.spring.boot.WatchTower15MicrometerAutoConfiguration

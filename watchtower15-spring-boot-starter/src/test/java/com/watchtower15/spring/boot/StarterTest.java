@@ -15,11 +15,6 @@ import com.watchtower15.http.JdkHttpTransport;
 import com.watchtower15.metrics.Aggregator;
 import com.watchtower15.testing.FakeClient;
 import com.watchtower15.testing.MockTransport;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.logging.Handler;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.SpringBootVersion;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -95,26 +90,7 @@ class StarterTest {
 
     @Test
     void sb3AMalformedLogsTokenWarnsOnceAndTheAggregatorRuns() {
-        List<LogRecord> warnings = new CopyOnWriteArrayList<>();
-        Handler handler =
-                new Handler() {
-                    @Override
-                    public void publish(LogRecord record) {
-                        if (record.getLevel().intValue() >= Level.WARNING.intValue()) {
-                            warnings.add(record);
-                        }
-                    }
-
-                    @Override
-                    public void flush() {}
-
-                    @Override
-                    public void close() {}
-                };
-        java.util.logging.Logger logger =
-                java.util.logging.Logger.getLogger(WatchTower15Clients.class.getName());
-        logger.addHandler(handler);
-        try {
+        try (Warnings warnings = Warnings.capture()) {
             runner.withPropertyValues(
                             "watchtower15.logs-token=wt15ls_not-a-token",
                             "watchtower15.metrics-token=" + METRICS)
@@ -123,11 +99,9 @@ class StarterTest {
                         Aggregator aggregator = context.getBean(Aggregator.class);
                         assertTrue(aggregator.isEnabled());
                     });
-        } finally {
-            logger.removeHandler(handler);
+            assertEquals(1, warnings.messages().size(), warnings.messages().toString());
+            assertTrue(warnings.messages().get(0).contains("watchtower15.logs-token"));
         }
-        assertEquals(1, warnings.size(), warnings.toString());
-        assertTrue(warnings.get(0).getMessage().contains("watchtower15.logs-token"));
     }
 
     @Test
