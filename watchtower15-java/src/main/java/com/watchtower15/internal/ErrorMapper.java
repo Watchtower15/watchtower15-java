@@ -154,6 +154,11 @@ public final class ErrorMapper {
         }
     }
 
+    /** The error code a body carries, or null: what decides whether a 429 is worth a retry. */
+    static @Nullable String codeOfBody(byte[] body) {
+        return codeOf(object(body));
+    }
+
     private static @Nullable JsonObject object(byte[] body) {
         if (body.length == 0) {
             return null;
