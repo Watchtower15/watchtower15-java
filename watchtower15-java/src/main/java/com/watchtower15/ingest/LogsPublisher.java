@@ -32,6 +32,16 @@ public final class LogsPublisher {
         this.sender = sender;
     }
 
+    /** The hex SHA-256 of the log token. */
+    public String tokenHash() {
+        return sender.tokenHash(Sender.Credential.LOGS);
+    }
+
+    /** The clock of the client the publisher belongs to. */
+    public com.watchtower15.SdkClock clock() {
+        return sender.clock();
+    }
+
     /** Pushes the lines, in chunks of at most 1,000 lines and 5,000,000 bytes. */
     public IngestResult push(List<LogLine> lines) {
         return push(lines, null, null);
