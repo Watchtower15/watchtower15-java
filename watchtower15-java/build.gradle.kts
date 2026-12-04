@@ -4,9 +4,8 @@ plugins {
     id("wt15.publishing")
 }
 
-
 wt15 {
-    // javac cannot see the qualified export's target while it compiles the core alone (D30); row 2.2 records the key.
+    // javac's `module` lint names both the qualified export's unseen target and the terminal digits of `watchtower15` (D30).
     lintOff.add("module")
 }
 

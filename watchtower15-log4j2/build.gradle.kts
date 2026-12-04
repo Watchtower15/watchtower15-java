@@ -6,6 +6,8 @@ plugins {
 
 wt15 {
     modular.set(true)
+    // javac's `module` lint flags the terminal digits of `watchtower15` and `log4j2` in the module name (the name is the contract's).
+    lintOff.add("module")
     // The plugin processor claims only Log4j's annotations, so javac's `processing` lint would warn for the rest (D32).
     lintOff.add("processing")
     extraCompilerArgs.addAll("-Alog4j.graalvm.groupId=com.watchtower15", "-Alog4j.graalvm.artifactId=watchtower15-log4j2")

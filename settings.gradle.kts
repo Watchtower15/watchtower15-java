@@ -19,6 +19,7 @@ include(
     ":watchtower15-spring-boot-starter",
     ":watchtower15-bom",
     ":integration-tests",
+    ":module-path-test",
 )
 
 // The conformance runner lives outside java/, so it is never in the public split (D35); it joins the build once it exists.
