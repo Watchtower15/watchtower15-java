@@ -393,6 +393,9 @@ public final class Sender {
                 return new Step(null, wait);
             }
         }
+        if ((status == 401 || status == 403) && request.credential == Credential.METRICS) {
+            config.credentials().forgetMetricsToken();
+        }
         throw ErrorMapper.map(response, request.api, request.operation, config.clock().now(), info);
     }
 

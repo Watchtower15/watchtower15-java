@@ -14,6 +14,7 @@ import com.watchtower15.internal.WatchTower15ClientImpl;
 import com.watchtower15.internal.generated.House;
 import java.time.Duration;
 import java.util.Map;
+import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
 
 /** The client of the WatchTower15 REST API. */
@@ -73,6 +74,7 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
     final class Builder {
         private @Nullable String apiKey;
         private @Nullable String metricsToken;
+        private @Nullable Supplier<String> metricsTokenSupplier;
         private @Nullable String logsToken;
         private @Nullable String apiUrl;
         private @Nullable String ingestUrl;
@@ -96,6 +98,16 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
         /** The metric source token. */
         public Builder metricsToken(String metricsToken) {
             this.metricsToken = metricsToken;
+            return this;
+        }
+
+        /**
+         * The metric source token from a supplier: resolved at the first push, kept at most 300
+         * seconds, and asked again after a 401 or 403.
+         */
+        public Builder metricsToken(Supplier<String> supplier) {
+            this.metricsTokenSupplier = supplier;
+            this.metricsToken = null;
             return this;
         }
 
@@ -185,7 +197,7 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
             if (apiKey == null) {
                 apiKey = value(env, "WT15_API_KEY");
             }
-            if (metricsToken == null) {
+            if (metricsToken == null && metricsTokenSupplier == null) {
                 metricsToken = value(env, "WT15_METRICS_TOKEN");
             }
             if (logsToken == null) {
@@ -210,7 +222,7 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
             return "WatchTower15Client.Builder{apiKey="
                     + masked(apiKey)
                     + ", metricsToken="
-                    + masked(metricsToken)
+                    + (metricsTokenSupplier != null ? "supplier" : masked(metricsToken))
                     + ", logsToken="
                     + masked(logsToken)
                     + ", apiUrl="
@@ -257,15 +269,21 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
             if (wait.isNegative()) {
                 throw new ConfigurationException("maxRetryWait must be 0 or more");
             }
+            SdkClock clk = clock != null ? clock : SdkClock.system();
             Credentials credentials =
-                    new Credentials(
-                            check(apiKey, CredentialFormat.Kind.API_KEY),
-                            check(metricsToken, CredentialFormat.Kind.METRICS_TOKEN),
-                            check(logsToken, CredentialFormat.Kind.LOGS_TOKEN));
+                    metricsTokenSupplier != null
+                            ? new Credentials(
+                                    check(apiKey, CredentialFormat.Kind.API_KEY),
+                                    metricsTokenSupplier,
+                                    check(logsToken, CredentialFormat.Kind.LOGS_TOKEN),
+                                    clk)
+                            : new Credentials(
+                                    check(apiKey, CredentialFormat.Kind.API_KEY),
+                                    check(metricsToken, CredentialFormat.Kind.METRICS_TOKEN),
+                                    check(logsToken, CredentialFormat.Kind.LOGS_TOKEN));
             String api = Urls.base(apiUrl != null ? apiUrl : House.CLIENT_API_URL, "apiUrl");
             String ingest =
                     Urls.base(ingestUrl != null ? ingestUrl : House.CLIENT_INGEST_URL, "ingestUrl");
-            SdkClock clk = clock != null ? clock : SdkClock.system();
             return new ClientConfig(
                     credentials,
                     api,
