@@ -3,8 +3,8 @@ import org.jspecify.annotations.NullMarked;
 /** The WatchTower15 Log4j 2 appender. */
 @NullMarked
 module com.watchtower15.log4j2 {
-    requires com.watchtower15;
-    requires org.apache.logging.log4j.core;
+    requires transitive com.watchtower15;
+    requires transitive org.apache.logging.log4j.core;
 
     exports com.watchtower15.log4j2;
 
