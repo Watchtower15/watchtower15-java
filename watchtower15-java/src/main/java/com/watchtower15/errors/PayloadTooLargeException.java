@@ -4,8 +4,8 @@ package com.watchtower15.errors;
 public class PayloadTooLargeException extends ApiException {
     private static final long serialVersionUID = 1L;
 
-    /** An exception with a message. */
-    public PayloadTooLargeException(String message) {
-        super(message);
+    /** An exception with a message and what the answer carried. */
+    public PayloadTooLargeException(String message, Details details) {
+        super(message, details);
     }
 }

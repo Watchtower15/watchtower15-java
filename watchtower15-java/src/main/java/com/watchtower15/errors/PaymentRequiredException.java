@@ -4,8 +4,8 @@ package com.watchtower15.errors;
 public class PaymentRequiredException extends ApiException {
     private static final long serialVersionUID = 1L;
 
-    /** An exception with a message. */
-    public PaymentRequiredException(String message) {
-        super(message);
+    /** An exception with a message and what the answer carried. */
+    public PaymentRequiredException(String message, Details details) {
+        super(message, details);
     }
 }

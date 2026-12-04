@@ -20,7 +20,21 @@ public class ApiConnectionException extends ApiException {
             boolean sent,
             boolean timedOut,
             boolean tooLarge) {
-        super(message, cause);
+        super(message, cause, new Details());
+        this.sent = sent;
+        this.timedOut = timedOut;
+        this.tooLarge = tooLarge;
+    }
+
+    /** As above, with what the call knew: its operation, or a paged call's partial result. */
+    public ApiConnectionException(
+            String message,
+            @Nullable Throwable cause,
+            boolean sent,
+            boolean timedOut,
+            boolean tooLarge,
+            Details details) {
+        super(message, cause, details);
         this.sent = sent;
         this.timedOut = timedOut;
         this.tooLarge = tooLarge;

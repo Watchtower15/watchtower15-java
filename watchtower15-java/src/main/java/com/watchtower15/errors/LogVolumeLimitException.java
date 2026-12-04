@@ -4,8 +4,8 @@ package com.watchtower15.errors;
 public class LogVolumeLimitException extends RateLimitException {
     private static final long serialVersionUID = 1L;
 
-    /** An exception with a message. */
-    public LogVolumeLimitException(String message) {
-        super(message);
+    /** An exception with a message and what the answer carried. */
+    public LogVolumeLimitException(String message, Details details) {
+        super(message, details);
     }
 }

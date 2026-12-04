@@ -4,8 +4,8 @@ package com.watchtower15.errors;
 public class PermissionException extends ApiException {
     private static final long serialVersionUID = 1L;
 
-    /** An exception with a message. */
-    public PermissionException(String message) {
-        super(message);
+    /** An exception with a message and what the answer carried. */
+    public PermissionException(String message, Details details) {
+        super(message, details);
     }
 }

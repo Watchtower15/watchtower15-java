@@ -4,8 +4,8 @@ package com.watchtower15.errors;
 public class ServiceUnavailableException extends ApiException {
     private static final long serialVersionUID = 1L;
 
-    /** An exception with a message. */
-    public ServiceUnavailableException(String message) {
-        super(message);
+    /** An exception with a message and what the answer carried. */
+    public ServiceUnavailableException(String message, Details details) {
+        super(message, details);
     }
 }
