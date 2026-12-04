@@ -14,6 +14,7 @@ public final class MetricPoint {
     private final @Nullable String metric;
     private final @Nullable String metricUuid;
     private final double value;
+    private final boolean integral;
     private final @Nullable MetricType metricType;
     private final @Nullable Instant recordedAt;
 
@@ -21,12 +22,18 @@ public final class MetricPoint {
         this.metric = b.metric;
         this.metricUuid = b.metricUuid;
         this.value = b.value;
+        this.integral = b.integral;
         this.metricType = b.metricType;
         this.recordedAt = b.recordedAt;
     }
 
     /** A point of a count metric: how many occurrences it represents. */
     public static MetricPoint count(String key, double value) {
+        return builder().metric(key).value(value).metricType(MetricType.COUNT).build();
+    }
+
+    /** A point of a count metric given as a whole number. */
+    public static MetricPoint count(String key, long value) {
         return builder().metric(key).value(value).metricType(MetricType.COUNT).build();
     }
 
@@ -46,6 +53,7 @@ public final class MetricPoint {
         b.metric = metric;
         b.metricUuid = metricUuid;
         b.value = value;
+        b.integral = integral;
         b.metricType = metricType;
         b.recordedAt = recordedAt;
         return b;
@@ -66,6 +74,11 @@ public final class MetricPoint {
         return value;
     }
 
+    /** Whether the value was given as a whole number and is written without a fraction. */
+    public boolean isIntegral() {
+        return integral;
+    }
+
     /** The type a new metric is created as. */
     public @Nullable MetricType metricType() {
         return metricType;
@@ -82,13 +95,14 @@ public final class MetricPoint {
                 && Objects.equals(metric, o.metric)
                 && Objects.equals(metricUuid, o.metricUuid)
                 && Double.compare(value, o.value) == 0
+                && integral == o.integral
                 && Objects.equals(metricType, o.metricType)
                 && Objects.equals(recordedAt, o.recordedAt);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(metric, metricUuid, value, metricType, recordedAt);
+        return Objects.hash(metric, metricUuid, value, integral, metricType, recordedAt);
     }
 
     @Override
@@ -111,6 +125,7 @@ public final class MetricPoint {
         private @Nullable String metric;
         private @Nullable String metricUuid;
         private double value;
+        private boolean integral;
         private @Nullable MetricType metricType;
         private @Nullable Instant recordedAt;
 
@@ -131,6 +146,14 @@ public final class MetricPoint {
         /** The value: finite; a count cannot be negative. */
         public Builder value(double value) {
             this.value = value;
+            this.integral = false;
+            return this;
+        }
+
+        /** A whole-number value, written without a fraction. */
+        public Builder value(long value) {
+            this.value = value;
+            this.integral = true;
             return this;
         }
 

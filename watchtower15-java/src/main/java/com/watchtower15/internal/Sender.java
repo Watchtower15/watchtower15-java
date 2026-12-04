@@ -258,6 +258,11 @@ public final class Sender {
         return config.ingestUrl();
     }
 
+    /** The client's clock. */
+    public com.watchtower15.SdkClock clock() {
+        return config.clock();
+    }
+
     /** The client's clock reading. */
     public java.time.Instant now() {
         return config.clock().now();

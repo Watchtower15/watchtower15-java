@@ -35,6 +35,16 @@ public final class MetricsPublisher {
         this.sender = sender;
     }
 
+    /** The hex SHA-256 of the metric token: what the aggregator's keys are made from. */
+    public String tokenHash() {
+        return sender.tokenHash(Sender.Credential.METRICS);
+    }
+
+    /** The clock of the client the publisher belongs to. */
+    public com.watchtower15.SdkClock clock() {
+        return sender.clock();
+    }
+
     /** Pushes the points, in chunks of at most 1,000 points and 1,000,000 bytes. */
     public IngestResult push(List<MetricPoint> points) {
         return push(points, null, null);
@@ -116,7 +126,11 @@ public final class MetricsPublisher {
                 out.stringValue(point.metricUuid());
             }
             out.name("value");
-            out.doubleValue(point.value());
+            if (point.isIntegral()) {
+                out.longValue((long) point.value());
+            } else {
+                out.doubleValue(point.value());
+            }
             if (point.metricType() != null) {
                 out.name("metric_type");
                 out.stringValue(point.metricType().value());
