@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
+import org.jspecify.annotations.Nullable;
 
 /** The API answered with an error, or no answer came. */
 public class ApiException extends WatchTower15Exception {
@@ -15,6 +16,11 @@ public class ApiException extends WatchTower15Exception {
     /** An exception with a message. */
     public ApiException(String message) {
         super(message);
+    }
+
+    /** An exception with a message and a cause. */
+    public ApiException(String message, @Nullable Throwable cause) {
+        super(message, cause);
     }
 
     /** The HTTP status, when an answer came. */

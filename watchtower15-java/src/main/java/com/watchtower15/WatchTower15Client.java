@@ -3,6 +3,8 @@ package com.watchtower15;
 import com.watchtower15.api.WatchTower15Services;
 import com.watchtower15.api.models.MeView;
 import com.watchtower15.errors.ConfigurationException;
+import com.watchtower15.http.HttpTransport;
+import com.watchtower15.http.JdkHttpTransport;
 import com.watchtower15.internal.ClientConfig;
 import com.watchtower15.internal.Credentials;
 import com.watchtower15.internal.Urls;
@@ -57,6 +59,7 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
         private @Nullable String framework;
         private @Nullable String appInfo;
         private @Nullable SdkClock clock;
+        private @Nullable HttpTransport transport;
 
         Builder() {}
 
@@ -136,6 +139,15 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
         /** The clock every wait goes through. */
         public Builder clock(SdkClock clock) {
             this.clock = clock;
+            return this;
+        }
+
+        /**
+         * The transport to send through; it stays its giver's, so the client never closes it and
+         * one transport can serve several clients.
+         */
+        public Builder transport(HttpTransport transport) {
+            this.transport = transport;
             return this;
         }
 
@@ -239,7 +251,8 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
                     retries,
                     wait,
                     UserAgent.build(framework, appInfo),
-                    clk);
+                    clk,
+                    transport != null ? transport : new JdkHttpTransport());
         }
 
         private static Duration seconds(double s) {

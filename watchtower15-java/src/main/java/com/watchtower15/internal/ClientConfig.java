@@ -1,6 +1,7 @@
 package com.watchtower15.internal;
 
 import com.watchtower15.SdkClock;
+import com.watchtower15.http.HttpTransport;
 import java.time.Duration;
 
 /**
@@ -17,6 +18,7 @@ public final class ClientConfig {
     private final Duration maxRetryWait;
     private final String userAgent;
     private final SdkClock clock;
+    private final HttpTransport transport;
 
     /** Holds checked values. */
     @SuppressWarnings("checkstyle:ParameterNumber")
@@ -29,7 +31,8 @@ public final class ClientConfig {
             int maxRetries,
             Duration maxRetryWait,
             String userAgent,
-            SdkClock clock) {
+            SdkClock clock,
+            HttpTransport transport) {
         this.credentials = credentials;
         this.apiUrl = apiUrl;
         this.ingestUrl = ingestUrl;
@@ -39,6 +42,7 @@ public final class ClientConfig {
         this.maxRetryWait = maxRetryWait;
         this.userAgent = userAgent;
         this.clock = clock;
+        this.transport = transport;
     }
 
     /** The credentials. */
@@ -84,6 +88,11 @@ public final class ClientConfig {
     /** The clock. */
     public SdkClock clock() {
         return clock;
+    }
+
+    /** The transport; the client never closes it. */
+    public HttpTransport transport() {
+        return transport;
     }
 
     @Override
