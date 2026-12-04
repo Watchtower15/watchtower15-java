@@ -19,6 +19,9 @@ dependencies {
     api(project(":watchtower15-java"))
     compileOnly("org.springframework.boot:spring-boot-autoconfigure")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+    testImplementation("org.springframework.boot:spring-boot-autoconfigure")
+    testImplementation("org.springframework.boot:spring-boot-test")
+    testImplementation("org.assertj:assertj-core")
 }
 
 tasks.jar {
