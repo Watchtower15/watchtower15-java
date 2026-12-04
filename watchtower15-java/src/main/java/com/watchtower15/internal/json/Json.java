@@ -66,6 +66,9 @@ public final class Json {
             throw new UnexpectedResponseException(
                     "the body is not valid JSON within the SDK's bounds: "
                             + e.getClass().getSimpleName());
+        } catch (ConfigurationException e) {
+            throw new UnexpectedResponseException(
+                    "the body does not match the schema: " + e.getMessage());
         }
     }
 
@@ -179,6 +182,9 @@ public final class Json {
             throw new UnexpectedResponseException(
                     "the body is not valid JSON within the SDK's bounds: "
                             + e.getClass().getSimpleName());
+        } catch (ConfigurationException e) {
+            throw new UnexpectedResponseException(
+                    "the body does not match the schema: " + e.getMessage());
         }
     }
 

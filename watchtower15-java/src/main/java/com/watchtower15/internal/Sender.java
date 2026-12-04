@@ -157,7 +157,7 @@ public final class Sender {
         for (int attempt = 1; ; attempt++) {
             TransportResponse response;
             try {
-                response = config.transport().execute(built, settings.transport);
+                response = transmit(request, built, settings);
             } catch (ApiConnectionException e) {
                 ApiConnectionException failure = forOperation(e, request.operation);
                 Duration wait = connectionWait(request, failure, attempt, settings);
@@ -197,7 +197,7 @@ public final class Sender {
             CompletableFuture<Answer> result) {
         CompletableFuture<TransportResponse> sent;
         try {
-            sent = config.transport().executeAsync(built, settings.transport);
+            sent = transmitAsync(request, built, settings);
         } catch (RuntimeException e) {
             sent = CompletableFuture.failedFuture(e);
         }
@@ -240,6 +240,21 @@ public final class Sender {
                 result.completeExceptionally(e);
             }
         });
+    }
+
+    private TransportResponse transmit(Request request, TransportRequest built, Settings settings) {
+        if (config.transport() instanceof OperationTransport named) {
+            return named.execute(request.operation, built, settings.transport);
+        }
+        return config.transport().execute(built, settings.transport);
+    }
+
+    private CompletableFuture<TransportResponse> transmitAsync(
+            Request request, TransportRequest built, Settings settings) {
+        if (config.transport() instanceof OperationTransport named) {
+            return named.executeAsync(request.operation, built, settings.transport);
+        }
+        return config.transport().executeAsync(built, settings.transport);
     }
 
     private Settings settings(@Nullable RequestOptions options) {

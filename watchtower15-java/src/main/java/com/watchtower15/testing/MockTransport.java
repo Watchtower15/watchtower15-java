@@ -27,6 +27,36 @@ public final class MockTransport implements HttpTransport {
     /** A mock with nothing queued. */
     public MockTransport() {}
 
+    /**
+     * An answer whose body is <code>{"data": …}</code>, over a generated model's <code>toJson()
+     * </code>.
+     */
+    public static TransportResponse envelope(int status, com.watchtower15.JsonValue data) {
+        return envelope(status, data.toJsonString());
+    }
+
+    /** A 200 page-list answer: the items, the page's number and the last page's. */
+    public static TransportResponse page(
+            long current, long last, com.watchtower15.JsonValue... items) {
+        StringBuilder out = new StringBuilder("{\"data\":[");
+        for (int i = 0; i < items.length; i++) {
+            if (i > 0) {
+                out.append(',');
+            }
+            out.append(items[i].toJsonString());
+        }
+        out.append("],\"current_page\":")
+                .append(current)
+                .append(",\"per_page\":")
+                .append(Math.max(1, items.length))
+                .append(",\"last_page\":")
+                .append(last)
+                .append(",\"total\":")
+                .append(items.length)
+                .append('}');
+        return json(200, out.toString());
+    }
+
     /** An answer with a JSON body. */
     public static TransportResponse json(int status, String jsonText) {
         return answer(status, "application/json", jsonText);

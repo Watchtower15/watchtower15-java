@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import org.jspecify.annotations.Nullable;
 
 /** The client: the generated areas over one runner, and the hand-written <code>me()</code>. */
-public final class WatchTower15ClientImpl extends GeneratedServices implements WatchTower15Client {
+public class WatchTower15ClientImpl extends GeneratedServices implements WatchTower15Client {
     private final ClientConfig config;
     private final OperationRunner runner;
     private final Async async;
@@ -24,7 +24,8 @@ public final class WatchTower15ClientImpl extends GeneratedServices implements W
         this(config, new OperationRunner(config));
     }
 
-    private WatchTower15ClientImpl(ClientConfig config, OperationRunner runner) {
+    /** For the fakes, which give their own runner. */
+    protected WatchTower15ClientImpl(ClientConfig config, OperationRunner runner) {
         super(runner);
         this.config = config;
         this.runner = runner;
