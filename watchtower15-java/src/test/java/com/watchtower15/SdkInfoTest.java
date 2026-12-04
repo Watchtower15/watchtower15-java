@@ -11,11 +11,12 @@ import org.junit.jupiter.api.Test;
 class SdkInfoTest {
     @Test
     void versionIsTheManifests() throws IOException {
-        String manifest = Files.readAllLines(Path.of("gradle.properties")).stream()
-                .filter(line -> line.startsWith("version="))
-                .map(line -> line.substring("version=".length()).trim())
-                .findFirst()
-                .orElseThrow();
+        String manifest =
+                Files.readAllLines(Path.of("gradle.properties")).stream()
+                        .filter(line -> line.startsWith("version="))
+                        .map(line -> line.substring("version=".length()).trim())
+                        .findFirst()
+                        .orElseThrow();
         assertEquals(manifest, SdkInfo.VERSION);
     }
 

@@ -1,0 +1,29 @@
+# Both sets of D33, exact versions only: `lowest` (-Pwt15.set=lowest) and `newest` (the default). No dynamic version, no snapshot.
+[versions]
+jackson-core-lowest = "2.15.0"
+jackson-core-newest = "2.23.0"
+logback-lowest = "1.5.38"
+logback-newest = "1.6.8"
+log4j2-lowest = "2.25.5"
+log4j2-newest = "2.26.1"
+micrometer-lowest = "1.16.8"
+micrometer-newest = "1.18.0"
+spring-boot-lowest = "4.0.10"
+spring-boot-newest = "4.2.0"
+junit-lowest = "6.0.3"
+junit-newest = "6.1.3"
+jspecify = "1.0.1"
+errorprone = "2.53.0"
+errorprone-plugin = "5.2.0"
+nullaway = "0.14.4"
+spotless = "8.11.0"
+google-java-format = "2.0.0"
+japicmp-plugin = "0.4.6"
+
+[libraries]
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
+nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
+errorprone-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-plugin" }
+spotless-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
+japicmp-plugin = { module = "me.champeau.gradle:japicmp-gradle-plugin", version.ref = "japicmp-plugin" }

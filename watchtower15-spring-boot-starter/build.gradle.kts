@@ -1,0 +1,41 @@
+plugins {
+    id("wt15.java-library")
+    id("wt15.checks")
+    id("wt15.publishing")
+}
+
+wt15 {
+    // spring-boot-configuration-processor claims only some annotations (D32).
+    lintOff.add("processing")
+}
+
+val bootVersion = Wt15Sets.version(project, "spring-boot")
+
+dependencies {
+    // The starter's tests run on one Boot line's own managed versions, never overridden (D33).
+    compileOnly(platform("org.springframework.boot:spring-boot-dependencies:$bootVersion"))
+    annotationProcessor(platform("org.springframework.boot:spring-boot-dependencies:$bootVersion"))
+    testImplementation(platform("org.springframework.boot:spring-boot-dependencies:$bootVersion"))
+    api(project(":watchtower15-java"))
+    compileOnly("org.springframework.boot:spring-boot-autoconfigure")
+    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+}
+
+tasks.jar {
+    manifest {
+        attributes("Automatic-Module-Name" to "com.watchtower15.spring.boot")
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            artifactId = "watchtower15-spring-boot-starter"
+            pom {
+                name.set("watchtower15-spring-boot-starter")
+                description.set("The WatchTower15 SDK for Java: Spring Boot auto-configuration for the client, the aggregator, the log appenders and the Micrometer registry.")
+            }
+        }
+    }
+}
