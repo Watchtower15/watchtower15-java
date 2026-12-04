@@ -38,6 +38,26 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
     /** The calls of the signed-in key's own identity. */
     MeView me();
 
+    /**
+     * An operation newer than the installed SDK, through the same authentication, retries and
+     * errors: the method (GET, POST, PUT, PATCH or DELETE), a path under the API's base URL whose
+     * <code>{placeholders}</code> are filled from the params (a string or an integer each), and the
+     * remaining params as the query of a GET or DELETE, else as a JSON body. It answers with the
+     * envelope; a 204 answers <code>{"data": null}</code>.
+     */
+    JsonObject request(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options);
+
+    /** As above, with no params and no options. */
+    default JsonObject request(String method, String path) {
+        return request(method, path, Map.of(), null);
+    }
+
+    /** As above, with no options. */
+    default JsonObject request(String method, String path, Map<String, ?> params) {
+        return request(method, path, params, null);
+    }
+
     /** The same calls, each answering with a future. */
     WatchTower15ClientAsync async();
 

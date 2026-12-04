@@ -1,5 +1,7 @@
 package com.watchtower15.internal;
 
+import com.watchtower15.JsonObject;
+import com.watchtower15.JsonValue;
 import com.watchtower15.RawResponse;
 import com.watchtower15.RequestOptions;
 import com.watchtower15.ResponseInfo;
@@ -26,11 +28,13 @@ import org.jspecify.annotations.Nullable;
 public final class OperationRunner {
     private final ClientConfig config;
     private final Sender sender;
+    private final ScanWaiter scanWaiter;
 
     /** A runner over a client's configuration. */
     public OperationRunner(ClientConfig config) {
         this.config = config;
         this.sender = new Sender(config);
+        this.scanWaiter = new ScanWaiter(config.clock());
     }
 
     /** The sender every call goes through. */
@@ -45,7 +49,7 @@ public final class OperationRunner {
 
     /** The scan waiter of this client. */
     public ScanWaiter scanWaiter() {
-        throw new UnsupportedOperationException();
+        return scanWaiter;
     }
 
     /** Runs a call that answers with data. */
@@ -77,6 +81,179 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             @Nullable RequestOptions options) {
         sender.execute(request(spec, path, params), options);
+    }
+
+    private static final java.util.Set<String> REQUEST_METHODS =
+            java.util.Set.of("GET", "POST", "PUT", "PATCH", "DELETE");
+    private static final java.util.regex.Pattern PLACEHOLDER =
+            java.util.regex.Pattern.compile("\\{([A-Za-z0-9_]+)\\}");
+
+    /** An operation newer than the installed SDK, through the same auth, retries and errors. */
+    public JsonObject request(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        return envelope(sender.execute(rawRequest(method, path, params), options));
+    }
+
+    /** As request, on the async surface. */
+    public CompletableFuture<JsonObject> requestAsync(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        Sender.Request built;
+        try {
+            built = rawRequest(method, path, params);
+        } catch (RuntimeException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+        return sender.executeAsync(built, options).thenApply(OperationRunner::envelope);
+    }
+
+    private static JsonObject envelope(Sender.Answer answer) {
+        if (answer.response().body().length == 0) {
+            return JsonObject.of(Map.of("data", JsonValue.nullValue()));
+        }
+        JsonValue value;
+        try {
+            value = Json.parse(answer.response().bodyText());
+        } catch (ConfigurationException e) {
+            throw new UnexpectedResponseException(
+                    "WatchTower15 API: the answer is not valid JSON",
+                    new ApiException.Details()
+                            .statusCode(answer.response().status())
+                            .responseInfo(answer.info()));
+        }
+        if (!value.isObject()) {
+            throw new UnexpectedResponseException(
+                    "WatchTower15 API: the answer is not a JSON object",
+                    new ApiException.Details()
+                            .statusCode(answer.response().status())
+                            .responseInfo(answer.info()));
+        }
+        return value.asObject();
+    }
+
+    private Sender.Request rawRequest(String method, String path, Map<String, ?> params) {
+        String verb = method.toUpperCase(java.util.Locale.ROOT);
+        if (!REQUEST_METHODS.contains(verb)) {
+            throw new ConfigurationException(
+                    "method must be one of GET, POST, PUT, PATCH and DELETE, not " + method);
+        }
+        String lower = path.toLowerCase(java.util.Locale.ROOT);
+        boolean control = path.chars().anyMatch(c -> c < 0x20 || c == 0x7f);
+        if (path.isEmpty()
+                || path.charAt(0) != '/'
+                || path.contains("://")
+                || path.contains("..")
+                || path.contains("?")
+                || path.contains("#")
+                || lower.contains("%2e")
+                || lower.contains("%2f")
+                || control) {
+            throw new ConfigurationException(
+                    "path must be a path under /v1 that starts with \"/\" and holds no scheme, \"..\", "
+                            + "\"?\", \"#\", encoded dots or slashes, or control characters");
+        }
+        Map<String, Object> rest = new java.util.LinkedHashMap<>(params);
+        StringBuilder filled = new StringBuilder();
+        java.util.regex.Matcher m = PLACEHOLDER.matcher(path);
+        int last = 0;
+        while (m.find()) {
+            String name = m.group(1);
+            Object value = rest.get(name);
+            boolean usable =
+                    value instanceof String s
+                            ? !s.isEmpty()
+                            : value instanceof Integer
+                                    || value instanceof Long
+                                    || value instanceof Short;
+            if (!usable) {
+                throw new ConfigurationException(
+                        "path has the placeholder {"
+                                + name
+                                + "}, which has no value in params (a string or an integer)");
+            }
+            rest.remove(name);
+            filled.append(path, last, m.start()).append(Query.encode(String.valueOf(value)));
+            last = m.end();
+        }
+        filled.append(path.substring(last));
+        if (filled.indexOf("{") >= 0 || filled.indexOf("}") >= 0) {
+            throw new ConfigurationException("path has a placeholder that cannot be filled");
+        }
+        String url = config.apiUrl() + filled;
+        byte[] body = null;
+        Map<String, String> headers = Map.of();
+        if (verb.equals("GET") || verb.equals("DELETE")) {
+            Query query = new Query();
+            rest.forEach(query::put);
+            if (!query.isEmpty()) {
+                url = url + "?" + query;
+            }
+        } else if (!rest.isEmpty()) {
+            body = bodyOf(rest);
+            headers = Map.of("Content-Type", "application/json");
+        }
+        Sender.Policy policy =
+                switch (verb) {
+                    case "GET" -> Sender.Policy.READ;
+                    case "PATCH" -> Sender.Policy.CONNECT_ONLY;
+                    default -> Sender.Policy.IDEMPOTENT_WRITE;
+                };
+        return new Sender.Request(
+                ErrorMapper.V1,
+                Sender.Credential.API,
+                "request:" + verb + " " + path,
+                verb,
+                url,
+                policy,
+                body,
+                headers,
+                true);
+    }
+
+    private static byte[] bodyOf(Map<String, Object> members) {
+        StringWriter out = new StringWriter();
+        try (JacksonWriter w = new JacksonWriter(Json.generator(out))) {
+            writeValue(w, members);
+        } catch (java.io.IOException e) {
+            throw new ConfigurationException("the request body cannot be written");
+        }
+        return out.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    private static void writeValue(
+            com.watchtower15.internal.json.JsonWriter w, @Nullable Object v) {
+        if (v == null) {
+            w.nullValue();
+        } else if (v instanceof String s) {
+            w.stringValue(s);
+        } else if (v instanceof Boolean b) {
+            w.booleanValue(b);
+        } else if (v instanceof Double || v instanceof Float) {
+            w.doubleValue(((Number) v).doubleValue());
+        } else if (v instanceof Number n) {
+            w.longValue(n.longValue());
+        } else if (v instanceof Instant i) {
+            w.stringValue(i.toString());
+        } else if (v instanceof com.watchtower15.internal.json.OpenEnum e) {
+            w.stringValue(e.value());
+        } else if (v instanceof JsonValue j) {
+            w.jsonValue(j);
+        } else if (v instanceof Map<?, ?> map) {
+            w.beginObject();
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                w.name(String.valueOf(entry.getKey()));
+                writeValue(w, entry.getValue());
+            }
+            w.endObject();
+        } else if (v instanceof Iterable<?> list) {
+            w.beginArray();
+            for (Object item : list) {
+                writeValue(w, item);
+            }
+            w.endArray();
+        } else {
+            throw new ConfigurationException(
+                    "a request value must be a string, a number, a boolean, an instant, a JSON value, a map or a list");
+        }
     }
 
     /** The request a table row, its path values and its params make. */

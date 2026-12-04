@@ -279,12 +279,15 @@ public final class Sender {
                     case LOGS -> config.credentials().requireLogsToken();
                 };
         String key = options == null ? null : options.idempotencyKey();
-        boolean write = !request.method.equals("GET");
+        boolean write =
+                request.method.equals("POST")
+                        || request.method.equals("PUT")
+                        || request.method.equals("DELETE");
         if (!write && key != null) {
             throw new ConfigurationException(
-                    "an idempotency key belongs to a write, and "
+                    "an idempotency key belongs to a POST, PUT or DELETE, and "
                             + request.operation
-                            + " is a read");
+                            + " is not one");
         }
         Map<String, List<String>> headers = new LinkedHashMap<>();
         headers.put("User-Agent", List.of(config.userAgent()));

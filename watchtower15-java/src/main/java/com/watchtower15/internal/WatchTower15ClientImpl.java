@@ -1,5 +1,7 @@
 package com.watchtower15.internal;
 
+import com.watchtower15.JsonObject;
+import com.watchtower15.RequestOptions;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.WatchTower15ClientAsync;
 import com.watchtower15.api.models.MeView;
@@ -7,7 +9,9 @@ import com.watchtower15.internal.generated.GeneratedServices;
 import com.watchtower15.internal.generated.GeneratedServicesAsync;
 import com.watchtower15.internal.generated.MeViewCodec;
 import com.watchtower15.internal.generated.OperationTable;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import org.jspecify.annotations.Nullable;
 
 /** The client: the generated areas over one runner, and the hand-written <code>me()</code>. */
 public final class WatchTower15ClientImpl extends GeneratedServices implements WatchTower15Client {
@@ -31,6 +35,12 @@ public final class WatchTower15ClientImpl extends GeneratedServices implements W
     public MeView me() {
         return runner.send(
                 OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, null);
+    }
+
+    @Override
+    public JsonObject request(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        return runner.request(method, path, params, options);
     }
 
     @Override
@@ -62,6 +72,15 @@ public final class WatchTower15ClientImpl extends GeneratedServices implements W
         public CompletableFuture<MeView> me() {
             return runner.sendAsync(
                     OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, null);
+        }
+
+        @Override
+        public CompletableFuture<JsonObject> request(
+                String method,
+                String path,
+                Map<String, ?> params,
+                @Nullable RequestOptions options) {
+            return runner.requestAsync(method, path, params, options);
         }
     }
 }
