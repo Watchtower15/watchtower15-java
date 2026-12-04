@@ -10,7 +10,8 @@ wt15 {
     lintOff.add("module")
     // The plugin processor claims only Log4j's annotations, so javac's `processing` lint would warn for the rest (D32).
     lintOff.add("processing")
-    extraCompilerArgs.addAll("-Alog4j.graalvm.groupId=com.watchtower15", "-Alog4j.graalvm.artifactId=watchtower15-log4j2")
+    // Log4j's processor sees the core's generated sources through the module path: javac must not compile them implicitly (its processing warning is an error under -Werror).
+    extraCompilerArgs.addAll("-Alog4j.graalvm.groupId=com.watchtower15", "-Alog4j.graalvm.artifactId=watchtower15-log4j2", "-implicit:none")
 }
 
 val log4jVersion = Wt15Sets.version(project, "log4j2")

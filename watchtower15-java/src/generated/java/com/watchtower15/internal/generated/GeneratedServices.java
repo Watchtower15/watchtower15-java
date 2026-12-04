@@ -3,7 +3,7 @@
 package com.watchtower15.internal.generated;
 
 /** The areas of the client, over one runner. */
-public final class GeneratedServices implements com.watchtower15.api.WatchTower15Services {
+public class GeneratedServices implements com.watchtower15.api.WatchTower15Services {
     private final com.watchtower15.api.services.AlarmChannelsService alarmChannels;
     private final com.watchtower15.api.services.AlarmPoliciesService alarmPolicies;
     private final com.watchtower15.api.services.AlarmRulesService alarmRules;

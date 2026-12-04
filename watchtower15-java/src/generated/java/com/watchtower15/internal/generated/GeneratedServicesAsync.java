@@ -3,7 +3,7 @@
 package com.watchtower15.internal.generated;
 
 /** The areas of the client, over one runner. */
-public final class GeneratedServicesAsync implements com.watchtower15.api.WatchTower15ServicesAsync {
+public class GeneratedServicesAsync implements com.watchtower15.api.WatchTower15ServicesAsync {
     private final com.watchtower15.api.services.AlarmChannelsServiceAsync alarmChannels;
     private final com.watchtower15.api.services.AlarmPoliciesServiceAsync alarmPolicies;
     private final com.watchtower15.api.services.AlarmRulesServiceAsync alarmRules;

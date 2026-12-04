@@ -10,7 +10,17 @@ import org.jspecify.annotations.Nullable;
 
 /** Runs the operations the generated services name: the one seam to the transport. */
 public final class OperationRunner {
-    private OperationRunner() {}
+    private final ClientConfig config;
+
+    /** A runner over a client's configuration. */
+    public OperationRunner(ClientConfig config) {
+        this.config = config;
+    }
+
+    /** The configuration the runner works under. */
+    public ClientConfig config() {
+        return config;
+    }
 
     /** The scan waiter of this client. */
     public ScanWaiter scanWaiter() {
