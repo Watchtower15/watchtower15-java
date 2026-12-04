@@ -20,6 +20,8 @@ if (Wt15Sets.fullAnalysis(project)) {
         options.errorprone {
             // The generated sources are SDK 10's byte-exact output: their style is the emitter's, never a tool's.
             excludedPaths.set(".*/src/generated/.*")
+            // The seam's declarations throw until rows 4.1 to 5.3 fill them (D34): a stub is not a method to forbid calling.
+            disable("DoNotCallSuggester")
             error("NullAway")
             option("NullAway:OnlyNullMarked", "true")
             option("NullAway:JSpecifyMode", "true")

@@ -39,7 +39,10 @@ public final class OperationRunner {
 
     /** Runs a call that answers with no content. */
     public void sendEmpty(
-            OperationSpec spec, String[] path, @Nullable OperationParams params, @Nullable RequestOptions options) {
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            @Nullable RequestOptions options) {
         throw new UnsupportedOperationException();
     }
 
@@ -65,7 +68,10 @@ public final class OperationRunner {
 
     /** As sendEmpty, with the status, headers and request id. */
     public RawResponse<Void> sendEmptyRaw(
-            OperationSpec spec, String[] path, @Nullable OperationParams params, @Nullable RequestOptions options) {
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            @Nullable RequestOptions options) {
         throw new UnsupportedOperationException();
     }
 
@@ -91,7 +97,10 @@ public final class OperationRunner {
 
     /** As sendEmpty, on the async surface. */
     public CompletableFuture<Void> sendEmptyAsync(
-            OperationSpec spec, String[] path, @Nullable OperationParams params, @Nullable RequestOptions options) {
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            @Nullable RequestOptions options) {
         throw new UnsupportedOperationException();
     }
 
@@ -117,7 +126,10 @@ public final class OperationRunner {
 
     /** As sendEmptyRaw, on the async surface. */
     public CompletableFuture<RawResponse<Void>> sendEmptyRawAsync(
-            OperationSpec spec, String[] path, @Nullable OperationParams params, @Nullable RequestOptions options) {
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            @Nullable RequestOptions options) {
         throw new UnsupportedOperationException();
     }
 }

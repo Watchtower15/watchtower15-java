@@ -11,7 +11,8 @@ public final class ScanWaiter {
     private ScanWaiter() {}
 
     /** Polls on the calling thread. */
-    public ScansView awaitFinished(ScansService scans, String scanUuid, Duration timeout, Duration poll) {
+    public ScansView awaitFinished(
+            ScansService scans, String scanUuid, Duration timeout, Duration poll) {
         throw new UnsupportedOperationException();
     }
 

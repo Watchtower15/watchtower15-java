@@ -7,7 +7,10 @@ import org.jspecify.annotations.Nullable;
 public final class Require {
     private Require() {}
 
-    /** A required response field: a field the answer lacked is an UnexpectedResponseException's cause, here a ConfigurationException naming it. */
+    /**
+     * A required response field: a field the answer lacked is an UnexpectedResponseException's
+     * cause, here a ConfigurationException naming it.
+     */
     public static <T> T field(@Nullable T value, String wireName) {
         if (value == null) {
             throw new ConfigurationException("the required field " + wireName + " is not set");

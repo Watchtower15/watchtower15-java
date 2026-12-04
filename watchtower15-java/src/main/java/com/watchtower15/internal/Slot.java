@@ -51,9 +51,7 @@ public final class Slot<T> {
 
     @Override
     public boolean equals(@Nullable Object other) {
-        return other instanceof Slot
-                && set == ((Slot<?>) other).set
-                && Objects.equals(value, ((Slot<?>) other).value);
+        return other instanceof Slot<?> o && set == o.set && Objects.equals(value, o.value);
     }
 
     @Override

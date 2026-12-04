@@ -84,7 +84,10 @@ public final class Codecs {
         throw new UnsupportedOperationException();
     }
 
-    /** Reads the next value as an object; anything else is an UnexpectedResponseException naming the type. */
+    /**
+     * Reads the next value as an object; anything else is an UnexpectedResponseException naming the
+     * type.
+     */
     public static JsonObject objectOf(JsonReader in, String typeName) {
         throw new UnsupportedOperationException();
     }
@@ -94,7 +97,10 @@ public final class Codecs {
         throw new UnsupportedOperationException();
     }
 
-    /** Positions the reader on a tuple's member, a missing one an UnexpectedResponseException naming the tuple. */
+    /**
+     * Positions the reader on a tuple's member, a missing one an UnexpectedResponseException naming
+     * the tuple.
+     */
     public static JsonReader position(JsonReader in, String typeName, int index) {
         throw new UnsupportedOperationException();
     }
