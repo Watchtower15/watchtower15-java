@@ -192,32 +192,40 @@ public final class OperationRunner {
 
     /** Before the next page: wait for the reset when it is near, else throw without sending. */
     void pace(OperationSpec spec, ResponseInfo info, @Nullable RequestOptions options) {
+        Duration wait = paceWait(spec, info, options);
+        if (wait.isZero()) {
+            return;
+        }
+        try {
+            config.clock().sleep(wait);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new com.watchtower15.errors.ApiConnectionException(
+                    "the call was interrupted while it waited for the rate limit",
+                    e,
+                    false,
+                    false,
+                    false);
+        }
+    }
+
+    /** How long to wait before the next page; throws when the reset is beyond the call's cap. */
+    Duration paceWait(OperationSpec spec, ResponseInfo info, @Nullable RequestOptions options) {
         com.watchtower15.RateLimit limit = info.rateLimit().orElse(null);
         if (limit == null || limit.remaining().orElse(1) > 0 || limit.resetsAt().isEmpty()) {
-            return;
+            return Duration.ZERO;
         }
         Instant now = config.clock().now();
         Duration wait = Duration.between(now, limit.resetsAt().get());
         if (wait.isNegative() || wait.isZero()) {
-            return;
+            return Duration.ZERO;
         }
         Duration cap =
                 options != null && options.maxRetryWait() != null
                         ? options.maxRetryWait()
                         : config.maxRetryWait();
         if (wait.compareTo(cap) <= 0) {
-            try {
-                config.clock().sleep(wait);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new com.watchtower15.errors.ApiConnectionException(
-                        "the call was interrupted while it waited for the rate limit",
-                        e,
-                        false,
-                        false,
-                        false);
-            }
-            return;
+            return wait;
         }
         long seconds = (wait.toMillis() + 999) / 1000;
         throw new RateLimitException(
@@ -284,7 +292,8 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> codec,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        Sender.Answer answer = sender.execute(request(spec, path, params), options);
+        return RawResponse.of(data(spec, answer, codec), answer.info());
     }
 
     /** As page, with the status, headers and request id. */
@@ -294,7 +303,8 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> item,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        Sender.Answer answer = sender.execute(request(spec, path, params), options);
+        return RawResponse.of(pageOf(spec, path, params, item, options, answer), answer.info());
     }
 
     /** As sendEmpty, with the status, headers and request id. */
@@ -303,7 +313,7 @@ public final class OperationRunner {
             String[] path,
             @Nullable OperationParams params,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return RawResponse.empty(sender.execute(request(spec, path, params), options).info());
     }
 
     /** As send, on the async surface. */
@@ -313,7 +323,7 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> codec,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options).thenApply(a -> data(spec, a, codec));
     }
 
     /** As page, on the async surface. */
@@ -323,7 +333,8 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> item,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options)
+                .thenApply(a -> asyncPageOf(spec, path, params, item, options, a));
     }
 
     /** As sendEmpty, on the async surface. */
@@ -332,7 +343,7 @@ public final class OperationRunner {
             String[] path,
             @Nullable OperationParams params,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options).thenApply(a -> null);
     }
 
     /** As sendRaw, on the async surface. */
@@ -342,7 +353,8 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> codec,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options)
+                .thenApply(a -> RawResponse.of(data(spec, a, codec), a.info()));
     }
 
     /** As pageRaw, on the async surface. */
@@ -352,7 +364,10 @@ public final class OperationRunner {
             @Nullable OperationParams params,
             Codec<T> item,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options)
+                .thenApply(a ->
+                        RawResponse.of(
+                                asyncPageOf(spec, path, params, item, options, a), a.info()));
     }
 
     /** As sendEmptyRaw, on the async surface. */
@@ -361,6 +376,64 @@ public final class OperationRunner {
             String[] path,
             @Nullable OperationParams params,
             @Nullable RequestOptions options) {
-        throw new UnsupportedOperationException();
+        return call(spec, path, params, options).thenApply(a -> RawResponse.empty(a.info()));
+    }
+
+    private CompletableFuture<Sender.Answer> call(
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            @Nullable RequestOptions options) {
+        try {
+            return sender.executeAsync(request(spec, path, params), options);
+        } catch (RuntimeException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private <T> AsyncPage<T> asyncPageOf(
+            OperationSpec spec,
+            String[] path,
+            @Nullable OperationParams params,
+            Codec<T> item,
+            @Nullable RequestOptions options,
+            Sender.Answer answer) {
+        Json.Envelope<List<T>> envelope =
+                Json.readEnvelope(answer.response().body(), Codecs.list(item));
+        List<T> items = envelope.data() == null ? List.of() : envelope.data();
+        OperationParams base = params != null ? params : new PagingOnly();
+        AsyncPage.Source<T> source =
+                new AsyncPage.Source<>() {
+                    @Override
+                    public CompletableFuture<Void> pace() {
+                        try {
+                            Duration wait = paceWait(spec, answer.info(), options);
+                            return wait.isZero()
+                                    ? CompletableFuture.completedFuture(null)
+                                    : config.clock().delay(wait);
+                        } catch (RuntimeException e) {
+                            return CompletableFuture.failedFuture(e);
+                        }
+                    }
+
+                    @Override
+                    public CompletableFuture<AsyncPage<T>> byCursor(String cursor) {
+                        return pageAsync(spec, path, base.withCursor(cursor), item, options);
+                    }
+
+                    @Override
+                    public CompletableFuture<AsyncPage<T>> byPage(long page) {
+                        return pageAsync(spec, path, base.withPage(page), item, options);
+                    }
+                };
+        return new AsyncPage<>(
+                items,
+                envelope.meta(),
+                envelope.total(),
+                envelope.currentPage(),
+                envelope.perPage(),
+                envelope.lastPage(),
+                envelope.nextCursor(),
+                source);
     }
 }
