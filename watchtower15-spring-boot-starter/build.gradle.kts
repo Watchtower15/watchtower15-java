@@ -18,11 +18,18 @@ dependencies {
     testImplementation(platform("org.springframework.boot:spring-boot-dependencies:$bootVersion"))
     api(project(":watchtower15-java"))
     compileOnly("org.springframework.boot:spring-boot-autoconfigure")
+    compileOnly("org.springframework.boot:spring-boot-actuator")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-autoconfigure")
     testImplementation("org.springframework.boot:spring-boot-test")
+    testImplementation("org.springframework.boot:spring-boot-actuator-autoconfigure")
     testImplementation("org.assertj:assertj-core")
+    testImplementation("tools.jackson.core:jackson-databind")
 }
+
+// The processor merges additional-spring-configuration-metadata.json, which it finds in the
+// resources output only when that is built first.
+tasks.named("compileJava") { inputs.files(tasks.named("processResources")) }
 
 tasks.jar {
     manifest {

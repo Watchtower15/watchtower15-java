@@ -1,0 +1,165 @@
+{
+  "hints": [
+    {
+      "name": "watchtower15.metrics.keys.values",
+      "values": [
+        {
+          "value": "count",
+          "description": "A count: increments are added within the minute."
+        },
+        {
+          "value": "level",
+          "description": "A level: the last value of the minute is sent."
+        }
+      ]
+    },
+    {
+      "name": "watchtower15.logs.level",
+      "values": [
+        {
+          "value": "debug"
+        },
+        {
+          "value": "info"
+        },
+        {
+          "value": "notice"
+        },
+        {
+          "value": "warning"
+        },
+        {
+          "value": "error"
+        },
+        {
+          "value": "critical"
+        },
+        {
+          "value": "alert"
+        },
+        {
+          "value": "emergency"
+        }
+      ]
+    },
+    {
+      "name": "watchtower15.micrometer.meters[].statistics",
+      "values": [
+        {
+          "value": "count",
+          "description": "A counter's increase, or a timer's or summary's event count."
+        },
+        {
+          "value": "sum",
+          "description": "A timer's total time in milliseconds, or a summary's total amount."
+        },
+        {
+          "value": "mean",
+          "description": "The total divided by the count, a level."
+        },
+        {
+          "value": "max",
+          "description": "The largest value of the step, a level."
+        },
+        {
+          "value": "active",
+          "description": "A long task timer's running tasks, a level."
+        },
+        {
+          "value": "duration",
+          "description": "A long task timer's total running time in milliseconds."
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "watchtower15.api-key",
+      "description": "The API key; the WT15_API_KEY variable when unset. Masked wherever values are shown."
+    },
+    {
+      "name": "watchtower15.metrics-token",
+      "description": "The metric source token; the WT15_METRICS_TOKEN variable when unset. Masked wherever values are shown."
+    },
+    {
+      "name": "watchtower15.logs-token",
+      "description": "The log source token; the WT15_LOGS_TOKEN variable when unset. Masked wherever values are shown."
+    },
+    {
+      "name": "watchtower15.api-url",
+      "description": "The REST API's base URL; the WT15_API_URL variable when unset."
+    },
+    {
+      "name": "watchtower15.ingest-url",
+      "description": "The ingest API's base URL; the WT15_INGEST_URL variable when unset."
+    },
+    {
+      "name": "watchtower15.timeout",
+      "description": "The timeout of a whole call: above zero and at most 300 seconds."
+    },
+    {
+      "name": "watchtower15.connect-timeout",
+      "description": "The connect timeout: above zero and not above the timeout."
+    },
+    {
+      "name": "watchtower15.max-retries",
+      "description": "The retries of a call, 0 to 10."
+    },
+    {
+      "name": "watchtower15.app-info",
+      "description": "The application as name/version, appended to the User-Agent."
+    },
+    {
+      "name": "watchtower15.fake",
+      "description": "Replaces the transport with an in-memory fake, so nothing is sent."
+    },
+    {
+      "name": "watchtower15.metrics.enabled",
+      "description": "Whether the metrics aggregator runs."
+    },
+    {
+      "name": "watchtower15.metrics.keys",
+      "description": "The metric keys that may be sent, each with its kind: count or level."
+    },
+    {
+      "name": "watchtower15.metrics.heartbeat",
+      "description": "Whether a heartbeat is sent each minute."
+    },
+    {
+      "name": "watchtower15.metrics.max-buckets",
+      "description": "The most minute buckets held before the oldest is dropped."
+    },
+    {
+      "name": "watchtower15.metrics.max-requests",
+      "description": "The most requests of one flush."
+    },
+    {
+      "name": "watchtower15.logs.enabled",
+      "description": "Whether log records are shipped."
+    },
+    {
+      "name": "watchtower15.logs.level",
+      "description": "The lowest level shipped."
+    },
+    {
+      "name": "watchtower15.logs.stream",
+      "description": "The stream name of the shipped records; spring.application.name when unset."
+    },
+    {
+      "name": "watchtower15.logs.queue-capacity",
+      "description": "The most records held before the oldest is dropped."
+    },
+    {
+      "name": "watchtower15.logs.flush-interval",
+      "description": "How often queued records are sent."
+    },
+    {
+      "name": "watchtower15.micrometer.enabled",
+      "description": "Whether the Micrometer registry publishes to WatchTower15."
+    },
+    {
+      "name": "watchtower15.micrometer.meters",
+      "description": "The meters to publish, each with its metric key and statistics."
+    }
+  ]
+}
