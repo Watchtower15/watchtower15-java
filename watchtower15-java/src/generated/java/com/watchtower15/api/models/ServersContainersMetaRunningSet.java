@@ -20,7 +20,7 @@ public final class ServersContainersMetaRunningSet {
 
     /** How many containers the agent left out of its report, past its limit. */
     public long cappedCount() {
-        return cappedCount;
+        return cappedCount == null ? 0L : cappedCount;
     }
 
     /** Why the report is <code>unsupported</code> or <code>failed</code>; null otherwise. */

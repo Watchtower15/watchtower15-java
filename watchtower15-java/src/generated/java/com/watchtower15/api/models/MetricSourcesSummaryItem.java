@@ -37,7 +37,7 @@ public final class MetricSourcesSummaryItem {
 
     /** Whether the metric has samples to summarise: false while it awaits approval. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** The average value; null when the window holds no sample. */

@@ -95,10 +95,16 @@ public final class ServersUpdatePortCodec implements com.watchtower15.internal.j
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersUpdatePort v) {
         out.beginObject();
-        out.name("addresses");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.addresses());
-        out.name("bind_scope");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.bindScope());
+        java.util.List<java.lang.String> v0 = v.addresses();
+        if (v0 != null) {
+            out.name("addresses");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v0);
+        }
+        java.lang.String v1 = v.bindScope();
+        if (v1 != null) {
+            out.name("bind_scope");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         out.name("charted");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.charted());
         java.util.Optional<java.time.Instant> v3 = v.closedAt();
@@ -113,8 +119,11 @@ public final class ServersUpdatePortCodec implements com.watchtower15.internal.j
             out.name("first_seen_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v5.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v6 = v.healthStatus();
+        if (v6 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         out.name("is_open");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.isOpen());
         java.util.Optional<java.time.Instant> v8 = v.openedAt();
@@ -129,19 +138,28 @@ public final class ServersUpdatePortCodec implements com.watchtower15.internal.j
             out.name("process_name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        out.name("protocol");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.protocol());
+        java.lang.String v11 = v.protocol();
+        if (v11 != null) {
+            out.name("protocol");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         java.util.Optional<java.time.Instant> v12 = v.retiredAt();
         if (v12.isPresent()) {
             out.name("retired_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v12.get());
         }
-        out.name("state");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.state());
+        java.lang.String v13 = v.state();
+        if (v13 != null) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         out.name("tracked");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.tracked());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v15 = v.uuid();
+        if (v15 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

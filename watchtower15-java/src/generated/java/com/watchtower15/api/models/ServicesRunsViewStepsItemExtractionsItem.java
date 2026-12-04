@@ -17,7 +17,7 @@ public final class ServicesRunsViewStepsItemExtractionsItem {
 
     /** Whether the value was found. */
     public boolean extracted() {
-        return extracted;
+        return extracted == null ? false : extracted;
     }
 
     /** The variable the extraction fills. */

@@ -456,6 +456,11 @@ public final class DefaultAggregator implements Aggregator {
             if (chunks == null) {
                 continue;
             }
+            if (chunks.stream().anyMatch(c -> !c.isDone())) {
+                // A bucket that did not get through is resent whole under the same keys: the
+                // server replays the chunks it has already taken.
+                chunks.forEach(Pipe.Chunk::reopen);
+            }
             for (Pipe.Chunk chunk : chunks) {
                 if (chunk.isDone()) {
                     continue;
@@ -504,7 +509,7 @@ public final class DefaultAggregator implements Aggregator {
         Pipe.Failure failure = Pipe.classify(e);
         count(failure.counter());
         if (failure.drops()) {
-            chunk.markDone();
+            chunk.markDropped();
             run.chunksDropped++;
         }
         if (failure.stops()) {

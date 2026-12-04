@@ -25,7 +25,7 @@ public final class HealthSummaryServices {
 
     /** Whether the key may view this section; when false, no other field is present. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** How many active services are in a critical state. */

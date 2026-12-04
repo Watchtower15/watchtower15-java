@@ -21,7 +21,7 @@ public final class DatabasesCollectors {
 
     /** The lease epoch: it goes up each time the active collector changes. */
     public long leaseEpoch() {
-        return leaseEpoch;
+        return leaseEpoch == null ? 0L : leaseEpoch;
     }
 
     /** The properties the SDK does not know, as received. */

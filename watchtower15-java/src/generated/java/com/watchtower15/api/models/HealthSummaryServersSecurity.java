@@ -16,12 +16,12 @@ public final class HealthSummaryServersSecurity {
 
     /** How many of them have a security health of critical. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** How many of them have a security health of warning. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

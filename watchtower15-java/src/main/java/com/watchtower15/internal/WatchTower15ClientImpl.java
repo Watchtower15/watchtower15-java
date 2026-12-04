@@ -1,6 +1,7 @@
 package com.watchtower15.internal;
 
 import com.watchtower15.JsonObject;
+import com.watchtower15.RawResponse;
 import com.watchtower15.RequestOptions;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.WatchTower15ClientAsync;
@@ -45,9 +46,21 @@ public class WatchTower15ClientImpl extends GeneratedServices implements WatchTo
     }
 
     @Override
-    public MeView me() {
+    public MeView me(@Nullable RequestOptions options) {
         return runner.send(
-                OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, null);
+                OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, options);
+    }
+
+    @Override
+    public RawResponse<MeView> meWithRawResponse(@Nullable RequestOptions options) {
+        return runner.sendRaw(
+                OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, options);
+    }
+
+    @Override
+    public RawResponse<JsonObject> requestWithRawResponse(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        return runner.requestRaw(method, path, params, options);
     }
 
     @Override
@@ -82,9 +95,33 @@ public class WatchTower15ClientImpl extends GeneratedServices implements WatchTo
         }
 
         @Override
-        public CompletableFuture<MeView> me() {
+        public CompletableFuture<MeView> me(@Nullable RequestOptions options) {
             return runner.sendAsync(
-                    OperationTable.PUBLIC_ME_VIEW, new String[0], null, MeViewCodec.INSTANCE, null);
+                    OperationTable.PUBLIC_ME_VIEW,
+                    new String[0],
+                    null,
+                    MeViewCodec.INSTANCE,
+                    options);
+        }
+
+        @Override
+        public CompletableFuture<RawResponse<MeView>> meWithRawResponse(
+                @Nullable RequestOptions options) {
+            return runner.sendRawAsync(
+                    OperationTable.PUBLIC_ME_VIEW,
+                    new String[0],
+                    null,
+                    MeViewCodec.INSTANCE,
+                    options);
+        }
+
+        @Override
+        public CompletableFuture<RawResponse<JsonObject>> requestWithRawResponse(
+                String method,
+                String path,
+                Map<String, ?> params,
+                @Nullable RequestOptions options) {
+            return runner.requestRawAsync(method, path, params, options);
         }
 
         @Override

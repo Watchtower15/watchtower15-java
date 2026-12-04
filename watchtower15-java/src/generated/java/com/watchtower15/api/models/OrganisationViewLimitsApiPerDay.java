@@ -28,7 +28,7 @@ public final class OrganisationViewLimitsApiPerDay {
 
     /** The calls made today. The limit can be reached a little before this says so. */
     public long used() {
-        return used;
+        return used == null ? 0L : used;
     }
 
     /** The properties the SDK does not know, as received. */

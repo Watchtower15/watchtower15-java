@@ -80,7 +80,7 @@ public final class ServersOsUpdatesPackagesItem {
 
     /** Whether it is a security update. */
     public boolean security() {
-        return security;
+        return security == null ? false : security;
     }
 
     /** One of <code>critical</code>, <code>important</code>, <code>moderate</code>, <code>low</code>, <code>unknown</code> for a security update (<code>unknown</code> when its advisory carries none of the four); null when it is not a security update. */

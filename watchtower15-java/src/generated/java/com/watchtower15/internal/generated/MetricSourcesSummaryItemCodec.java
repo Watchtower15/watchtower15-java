@@ -137,8 +137,11 @@ public final class MetricSourcesSummaryItemCodec implements com.watchtower15.int
             out.name("max");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v5.get());
         }
-        out.name("metric");
-        com.watchtower15.internal.generated.MetricSourcesSummaryItemMetricCodec.INSTANCE.write(out, v.metric());
+        com.watchtower15.api.models.MetricSourcesSummaryItemMetric v6 = v.metric();
+        if (v6 != null) {
+            out.name("metric");
+            com.watchtower15.internal.generated.MetricSourcesSummaryItemMetricCodec.INSTANCE.write(out, v6);
+        }
         java.util.Optional<java.lang.Double> v7 = v.min();
         if (v7.isPresent()) {
             out.name("min");

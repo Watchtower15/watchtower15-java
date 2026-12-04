@@ -42,16 +42,25 @@ public final class MetricSourcesPreviewTagChangesCodec implements com.watchtower
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.MetricSourcesPreviewTagChanges v) {
         out.beginObject();
-        out.name("added");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesAddedItemCodec.INSTANCE).write(out, v.added());
-        out.name("metrics");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesMetricsItemCodec.INSTANCE).write(out, v.metrics());
+        java.util.List<com.watchtower15.api.models.MetricSourcesPreviewTagChangesAddedItem> v0 = v.added();
+        if (v0 != null) {
+            out.name("added");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesAddedItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.MetricSourcesPreviewTagChangesMetricsItem> v1 = v.metrics();
+        if (v1 != null) {
+            out.name("metrics");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesMetricsItemCodec.INSTANCE).write(out, v1);
+        }
         out.name("metrics_changing");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.metricsChanging());
         out.name("metrics_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.metricsCount());
-        out.name("removed");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesRemovedItemCodec.INSTANCE).write(out, v.removed());
+        java.util.List<com.watchtower15.api.models.MetricSourcesPreviewTagChangesRemovedItem> v4 = v.removed();
+        if (v4 != null) {
+            out.name("removed");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesPreviewTagChangesRemovedItemCodec.INSTANCE).write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

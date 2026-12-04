@@ -39,14 +39,23 @@ public final class ServersOsUpdatesPackagesItemAdvisoriesItemCodec implements co
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersOsUpdatesPackagesItemAdvisoriesItem v) {
         out.beginObject();
-        out.name("cve_ids");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.cveIds());
+        java.util.List<java.lang.String> v0 = v.cveIds();
+        if (v0 != null) {
+            out.name("cve_ids");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v0);
+        }
         out.name("cve_ids_truncated");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.cveIdsTruncated());
-        out.name("id");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.id());
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
+        java.lang.String v2 = v.id();
+        if (v2 != null) {
+            out.name("id");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.lang.String v3 = v.severity();
+        if (v3 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

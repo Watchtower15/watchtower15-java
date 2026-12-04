@@ -51,14 +51,26 @@ public final class ServersOsUpdatesRecheckLastCodec implements com.watchtower15.
             out.name("completed_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0.get());
         }
-        out.name("expires_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.expiresAt());
-        out.name("issued_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.issuedAt());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.time.Instant v1 = v.expiresAt();
+        if (v1 != null) {
+            out.name("expires_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
+        java.time.Instant v2 = v.issuedAt();
+        if (v2 != null) {
+            out.name("issued_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2);
+        }
+        java.lang.String v3 = v.status();
+        if (v3 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        java.lang.String v4 = v.uuid();
+        if (v4 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

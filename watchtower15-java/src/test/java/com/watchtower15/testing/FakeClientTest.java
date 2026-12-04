@@ -43,10 +43,14 @@ class FakeClientTest {
     }
 
     @Test
-    void aMissingRequiredFieldInAnAnswerIsAnUnexpectedResponse() {
+    void aMissingRequiredFieldInAnAnswerIsLeftUnsetAndAWrongTypeIsRefused() {
         fake.queue(
                 "public.alarmChannels.list",
                 MockTransport.page(1, 1, JsonValue.parse("{\"uuid\":\"c1\"}")));
+        assertEquals("c1", fake.alarmChannels().list().data().get(0).uuid());
+        fake.queue(
+                "public.alarmChannels.list",
+                MockTransport.page(1, 1, JsonValue.parse("{\"uuid\":1}")));
         assertThrows(
                 com.watchtower15.errors.UnexpectedResponseException.class,
                 () -> fake.alarmChannels().list());

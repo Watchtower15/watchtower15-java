@@ -69,7 +69,7 @@ public final class AuditActionsListItem {
 
     /** The number of fields the action changed. */
     public long changesCount() {
-        return changesCount;
+        return changesCount == null ? 0L : changesCount;
     }
 
     /** What else the action recorded, as the Audit page lists it under the row. */

@@ -15,7 +15,7 @@ public final class LogsGroupsGroupsItem {
 
     /** The number of matching lines with this value. */
     public long count() {
-        return count;
+        return count == null ? 0L : count;
     }
 
     /** The field's value: the stream, level, source uuid, unit, identifier, HTTP status or HTTP path; null for the lines without it. */

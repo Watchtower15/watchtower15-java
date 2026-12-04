@@ -28,6 +28,7 @@ public final class Pipe {
         private final List<MetricPoint> points;
         private final String key;
         private boolean done;
+        private boolean dropped;
 
         Chunk(List<MetricPoint> points, String key) {
             this.points = points;
@@ -49,9 +50,22 @@ public final class Pipe {
             return done;
         }
 
-        /** Marks the chunk sent or dropped. */
+        /** Marks the chunk accepted. */
         public void markDone() {
             done = true;
+        }
+
+        /** Marks the chunk refused for good: it is never sent again. */
+        public void markDropped() {
+            done = true;
+            dropped = true;
+        }
+
+        /** Opens an accepted chunk again, so a resend of the bucket carries it too. */
+        public void reopen() {
+            if (!dropped) {
+                done = false;
+            }
         }
     }
 

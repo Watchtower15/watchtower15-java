@@ -138,8 +138,11 @@ public final class DatabasesListItemCodec implements com.watchtower15.internal.j
             out.name("connections_percent");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v1.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        java.lang.String v2 = v.consoleUrl();
+        if (v2 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.engine();
         if (v3.isPresent()) {
             out.name("engine");
@@ -150,19 +153,28 @@ public final class DatabasesListItemCodec implements com.watchtower15.internal.j
             out.name("engine_version");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v5 = v.healthStatus();
+        if (v5 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.time.Instant> v6 = v.lastReceivedAt();
         if (v6.isPresent()) {
             out.name("last_received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v7 = v.name();
+        if (v7 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         out.name("over_privileged");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.overPrivileged());
-        out.name("privacy_mode");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.privacyMode());
+        java.lang.String v9 = v.privacyMode();
+        if (v9 != null) {
+            out.name("privacy_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.lang.String> v10 = v.provider();
         if (v10.isPresent()) {
             out.name("provider");
@@ -173,8 +185,11 @@ public final class DatabasesListItemCodec implements com.watchtower15.internal.j
             out.name("qps");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v11.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v12 = v.status();
+        if (v12 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         java.util.Optional<java.lang.String> v13 = v.statusReason();
         if (v13.isPresent()) {
             out.name("status_reason");
@@ -200,10 +215,16 @@ public final class DatabasesListItemCodec implements com.watchtower15.internal.j
             out.name("storage_size_bytes");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v17.get());
         }
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesListItemTagsItemCodec.INSTANCE).write(out, v.tags());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.util.List<com.watchtower15.api.models.DatabasesListItemTagsItem> v18 = v.tags();
+        if (v18 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesListItemTagsItemCodec.INSTANCE).write(out, v18);
+        }
+        java.lang.String v19 = v.uuid();
+        if (v19 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

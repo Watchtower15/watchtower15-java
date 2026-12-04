@@ -64,13 +64,24 @@ class JsonLayerTest {
     }
 
     @Test
-    void j11_a_missing_required_field_and_a_wrong_type_are_refused() {
-        assertThrows(
-                Exception.class,
-                () ->
-                        Json.read(
+    void j11_a_missing_required_field_is_left_unset_in_an_answer_and_refused_in_a_build() {
+        // An answer may omit what the server does not send: what it did send stays usable.
+        assertEquals(
+                "c1",
+                Json.read(
                                 ServersSecurityFindingsItemVulnerabilityLocationCodec.INSTANCE,
-                                bytes("{\"container_uuid\":\"c1\"}")));
+                                bytes("{\"container_uuid\":\"c1\"}"))
+                        .toJson()
+                        .get("container_uuid")
+                        .asString());
+        // A caller's build still names what it left out.
+        assertThrows(
+                com.watchtower15.errors.ConfigurationException.class,
+                () ->
+                        com.watchtower15.api.models.ServersSecurityFindingsItemVulnerabilityLocation
+                                .builder()
+                                .build());
+        // A wrong type is still refused.
         assertThrows(
                 UnexpectedResponseException.class,
                 () ->

@@ -69,15 +69,21 @@ public final class DatabasesQueriesCodec implements com.watchtower15.internal.js
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("statements");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesQueriesStatementsItemCodec.INSTANCE).write(out, v.statements());
+        java.util.List<com.watchtower15.api.models.DatabasesQueriesStatementsItem> v3 = v.statements();
+        if (v3 != null) {
+            out.name("statements");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesQueriesStatementsItemCodec.INSTANCE).write(out, v3);
+        }
         java.util.Optional<com.watchtower15.api.models.DatabasesQueriesTotals> v4 = v.totals();
         if (v4.isPresent()) {
             out.name("totals");
             com.watchtower15.internal.generated.DatabasesQueriesTotalsCodec.INSTANCE.write(out, v4.get());
         }
-        out.name("window");
-        com.watchtower15.internal.generated.DatabasesQueriesWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.DatabasesQueriesWindow v5 = v.window();
+        if (v5 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.DatabasesQueriesWindowCodec.INSTANCE.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

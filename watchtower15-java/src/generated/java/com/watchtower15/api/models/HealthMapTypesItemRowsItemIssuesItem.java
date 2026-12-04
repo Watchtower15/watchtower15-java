@@ -21,7 +21,7 @@ public final class HealthMapTypesItemRowsItemIssuesItem {
 
     /** Whether the incident has been acknowledged. */
     public boolean acknowledged() {
-        return acknowledged;
+        return acknowledged == null ? false : acknowledged;
     }
 
     /** The name of the alarm that is firing. */

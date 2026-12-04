@@ -66,14 +66,23 @@ public final class UserAiClientsListItemCodec implements com.watchtower15.intern
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.UserAiClientsListItem v) {
         out.beginObject();
-        out.name("access");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.access());
+        java.lang.String v0 = v.access();
+        if (v0 != null) {
+            out.name("access");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         out.name("calls_today");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.callsToday());
-        out.name("client_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.clientName());
-        out.name("created_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.createdAt());
+        java.lang.String v2 = v.clientName();
+        if (v2 != null) {
+            out.name("client_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.time.Instant v3 = v.createdAt();
+        if (v3 != null) {
+            out.name("created_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3);
+        }
         java.util.Optional<java.time.Instant> v4 = v.expiresAt();
         if (v4.isPresent()) {
             out.name("expires_at");
@@ -89,10 +98,16 @@ public final class UserAiClientsListItemCodec implements com.watchtower15.intern
             out.name("revoked_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.UserAiClientsListStatus::of).write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        com.watchtower15.api.models.UserAiClientsListStatus v7 = v.status();
+        if (v7 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.UserAiClientsListStatus::of).write(out, v7);
+        }
+        java.lang.String v8 = v.uuid();
+        if (v8 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

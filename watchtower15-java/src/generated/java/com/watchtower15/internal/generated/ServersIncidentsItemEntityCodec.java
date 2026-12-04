@@ -36,12 +36,21 @@ public final class ServersIncidentsItemEntityCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersIncidentsItemEntity v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.name());
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.type());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.uuid());
+        com.watchtower15.JsonValue v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v0);
+        }
+        com.watchtower15.JsonValue v1 = v.type();
+        if (v1 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v1);
+        }
+        com.watchtower15.JsonValue v2 = v.uuid();
+        if (v2 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

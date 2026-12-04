@@ -24,7 +24,7 @@ public final class DatabasesQueries {
 
     /** Whether the database keeps per-statement data: false for a counts-only database. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** All the other statements: the window's totals less the rows shown; null for a counts-only database. */

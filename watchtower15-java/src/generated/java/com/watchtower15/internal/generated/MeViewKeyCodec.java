@@ -51,22 +51,46 @@ public final class MeViewKeyCodec implements com.watchtower15.internal.json.Code
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.MeViewKey v) {
         out.beginObject();
-        out.name("created_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.createdAt());
-        out.name("effective_scopes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.effectiveScopes());
-        out.name("expires_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.expiresAt());
-        out.name("last_four");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.lastFour());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("redacted_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.redactedKey());
-        out.name("scopes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.scopes());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.time.Instant v0 = v.createdAt();
+        if (v0 != null) {
+            out.name("created_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0);
+        }
+        java.util.List<java.lang.String> v1 = v.effectiveScopes();
+        if (v1 != null) {
+            out.name("effective_scopes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v1);
+        }
+        java.time.Instant v2 = v.expiresAt();
+        if (v2 != null) {
+            out.name("expires_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2);
+        }
+        java.lang.String v3 = v.lastFour();
+        if (v3 != null) {
+            out.name("last_four");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        java.lang.String v4 = v.name();
+        if (v4 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.redactedKey();
+        if (v5 != null) {
+            out.name("redacted_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.util.List<java.lang.String> v6 = v.scopes();
+        if (v6 != null) {
+            out.name("scopes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v6);
+        }
+        java.lang.String v7 = v.uuid();
+        if (v7 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

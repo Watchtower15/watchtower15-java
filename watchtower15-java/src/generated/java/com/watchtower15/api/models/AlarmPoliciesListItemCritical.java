@@ -20,22 +20,22 @@ public final class AlarmPoliciesListItemCritical {
 
     /** Whether every alarm channel of the organisation is notified for a critical incident. */
     public boolean allChannels() {
-        return allChannels;
+        return allChannels == null ? false : allChannels;
     }
 
     /** Whether every contact group of the organisation is notified for a critical incident. */
     public boolean allGroups() {
-        return allGroups;
+        return allGroups == null ? false : allGroups;
     }
 
     /** Whether every user of the organisation is notified for a critical incident. */
     public boolean allUsers() {
-        return allUsers;
+        return allUsers == null ? false : allUsers;
     }
 
     /** How many users, alarm channels and contact groups the policy notifies by name for a critical incident. */
     public long notifiesCount() {
-        return notifiesCount;
+        return notifiesCount == null ? 0L : notifiesCount;
     }
 
     /** The properties the SDK does not know, as received. */

@@ -165,8 +165,11 @@ public final class ServersSystemServicesItemCodec implements com.watchtower15.in
             out.name("absence_accepted_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0.get());
         }
-        out.name("activation");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.activation());
+        java.lang.String v1 = v.activation();
+        if (v1 != null) {
+            out.name("activation");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.time.Instant> v2 = v.activeEnteredAt();
         if (v2.isPresent()) {
             out.name("active_entered_at");
@@ -182,8 +185,11 @@ public final class ServersSystemServicesItemCodec implements com.watchtower15.in
             out.name("alarm_state");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("alarms");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersSystemServicesItemAlarmsItemCodec.INSTANCE).write(out, v.alarms());
+        java.util.List<com.watchtower15.api.models.ServersSystemServicesItemAlarmsItem> v5 = v.alarms();
+        if (v5 != null) {
+            out.name("alarms");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersSystemServicesItemAlarmsItemCodec.INSTANCE).write(out, v5);
+        }
         out.name("alarms_armed");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.alarmsArmed());
         java.util.Optional<java.lang.Double> v7 = v.cpuPercent();
@@ -250,10 +256,16 @@ public final class ServersSystemServicesItemCodec implements com.watchtower15.in
             out.name("unit_file_state");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v20.get());
         }
-        out.name("unit_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.unitName());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v21 = v.unitName();
+        if (v21 != null) {
+            out.name("unit_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v21);
+        }
+        java.lang.String v22 = v.uuid();
+        if (v22 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v22);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

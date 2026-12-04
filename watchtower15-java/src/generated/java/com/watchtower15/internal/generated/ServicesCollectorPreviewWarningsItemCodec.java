@@ -33,10 +33,16 @@ public final class ServicesCollectorPreviewWarningsItemCodec implements com.watc
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesCollectorPreviewWarningsItem v) {
         out.beginObject();
-        out.name("code");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.code());
-        out.name("message");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.message());
+        java.lang.String v0 = v.code();
+        if (v0 != null) {
+            out.name("code");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.message();
+        if (v1 != null) {
+            out.name("message");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

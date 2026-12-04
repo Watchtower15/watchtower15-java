@@ -52,10 +52,16 @@ public final class HealthMapTypesItemRowsItemIssuesItemCodec implements com.watc
         out.beginObject();
         out.name("acknowledged");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.acknowledged());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.severity();
+        if (v2 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.time.Instant> v3 = v.sinceAt();
         if (v3.isPresent()) {
             out.name("since_at");

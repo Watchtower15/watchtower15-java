@@ -49,14 +49,23 @@ public final class AlarmPoliciesCreateCriticalCodec implements com.watchtower15.
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allChannels());
         out.name("all_groups");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allGroups());
-        out.name("all_groups_channels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.allGroupsChannels());
+        java.util.List<java.lang.String> v2 = v.allGroupsChannels();
+        if (v2 != null) {
+            out.name("all_groups_channels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v2);
+        }
         out.name("all_users");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allUsers());
-        out.name("all_users_channels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.allUsersChannels());
-        out.name("notifies");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AlarmPoliciesCreateCriticalNotifiesItemCodec.INSTANCE).write(out, v.notifies());
+        java.util.List<java.lang.String> v4 = v.allUsersChannels();
+        if (v4 != null) {
+            out.name("all_users_channels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v4);
+        }
+        java.util.List<com.watchtower15.api.models.AlarmPoliciesCreateCriticalNotifiesItem> v5 = v.notifies();
+        if (v5 != null) {
+            out.name("notifies");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AlarmPoliciesCreateCriticalNotifiesItemCodec.INSTANCE).write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

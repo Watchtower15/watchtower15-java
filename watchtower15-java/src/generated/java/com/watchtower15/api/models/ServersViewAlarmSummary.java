@@ -22,27 +22,27 @@ public final class ServersViewAlarmSummary {
 
     /** Of the firing ones, the acknowledged. */
     public long acknowledged() {
-        return acknowledged;
+        return acknowledged == null ? 0L : acknowledged;
     }
 
     /** Alarms firing at critical, over the server's own alarms and its volumes', ports' and units'. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Alarms the evaluator does not score. */
     public long inactive() {
-        return inactive;
+        return inactive == null ? 0L : inactive;
     }
 
     /** Alarms that are scored and not firing. */
     public long ok() {
-        return ok;
+        return ok == null ? 0L : ok;
     }
 
     /** Alarms firing at warning. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

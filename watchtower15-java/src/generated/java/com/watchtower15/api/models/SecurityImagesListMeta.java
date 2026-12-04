@@ -14,7 +14,7 @@ public final class SecurityImagesListMeta {
 
     /** The running containers on the organisation's monitored servers whose image the agent could not read: no row holds them. */
     public long unidentifiedContainers() {
-        return unidentifiedContainers;
+        return unidentifiedContainers == null ? 0L : unidentifiedContainers;
     }
 
     /** The properties the SDK does not know, as received. */

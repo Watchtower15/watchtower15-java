@@ -94,6 +94,26 @@ public final class OperationRunner {
         return envelope(sender.execute(rawRequest(method, path, params), options));
     }
 
+    /** As request, with the status, headers and request id. */
+    public RawResponse<JsonObject> requestRaw(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        Sender.Answer answer = sender.execute(rawRequest(method, path, params), options);
+        return RawResponse.of(envelope(answer), answer.info());
+    }
+
+    /** As requestRaw, on the async surface. */
+    public CompletableFuture<RawResponse<JsonObject>> requestRawAsync(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {
+        Sender.Request built;
+        try {
+            built = rawRequest(method, path, params);
+        } catch (RuntimeException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+        return sender.executeAsync(built, options)
+                .thenApply(a -> RawResponse.of(envelope(a), a.info()));
+    }
+
     /** As request, on the async surface. */
     public CompletableFuture<JsonObject> requestAsync(
             String method, String path, Map<String, ?> params, @Nullable RequestOptions options) {

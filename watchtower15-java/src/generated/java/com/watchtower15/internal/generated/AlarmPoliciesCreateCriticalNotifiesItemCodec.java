@@ -47,15 +47,21 @@ public final class AlarmPoliciesCreateCriticalNotifiesItemCodec implements com.w
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.AlarmPoliciesCreateCriticalNotifiesItem v) {
         out.beginObject();
-        out.name("channels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.channels());
+        java.util.List<java.lang.String> v0 = v.channels();
+        if (v0 != null) {
+            out.name("channels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.label();
         if (v1.isPresent()) {
             out.name("label");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("target_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.targetType());
+        java.lang.String v2 = v.targetType();
+        if (v2 != null) {
+            out.name("target_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.targetUuid();
         if (v3.isPresent()) {
             out.name("target_uuid");

@@ -30,12 +30,12 @@ public final class ServerProfilesPreviewAlarmTemplatePropagation {
 
     /** How many servers are on the profile. */
     public long resourceCount() {
-        return resourceCount;
+        return resourceCount == null ? 0L : resourceCount;
     }
 
     /** How many alarm templates the profile holds. */
     public long templateCount() {
-        return templateCount;
+        return templateCount == null ? 0L : templateCount;
     }
 
     /** The properties the SDK does not know, as received. */

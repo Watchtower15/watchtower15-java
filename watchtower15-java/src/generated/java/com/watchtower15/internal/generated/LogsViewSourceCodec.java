@@ -49,8 +49,11 @@ public final class LogsViewSourceCodec implements com.watchtower15.internal.json
             out.name("name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v1 = v.type();
+        if (v1 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.uuid();
         if (v2.isPresent()) {
             out.name("uuid");

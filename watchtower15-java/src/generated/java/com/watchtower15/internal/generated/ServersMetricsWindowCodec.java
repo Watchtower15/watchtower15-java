@@ -33,10 +33,16 @@ public final class ServersMetricsWindowCodec implements com.watchtower15.interna
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersMetricsWindow v) {
         out.beginObject();
-        out.name("from");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.from());
-        out.name("to");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.to());
+        java.time.Instant v0 = v.from();
+        if (v0 != null) {
+            out.name("from");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0);
+        }
+        java.time.Instant v1 = v.to();
+        if (v1 != null) {
+            out.name("to");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

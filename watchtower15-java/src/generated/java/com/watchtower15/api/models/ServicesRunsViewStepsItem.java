@@ -48,17 +48,17 @@ public final class ServicesRunsViewStepsItem {
 
     /** How many times the step was tried: 1 plus its retries or polls. */
     public long attempts() {
-        return attempts;
+        return attempts == null ? 0L : attempts;
     }
 
     /** Whether a failure of this step fails the run. */
     public boolean critical() {
-        return critical;
+        return critical == null ? false : critical;
     }
 
     /** How long the step took, retries included, in milliseconds. */
     public long durationMs() {
-        return durationMs;
+        return durationMs == null ? 0L : durationMs;
     }
 
     /** What the step's server answered at the step's last attempt, masked: every value the run used (Parameters, variables, extracted values, authentication) is written as a reference such as <code>{{param.name}}</code>, and a sensitive header's value is withheld. A closed object whose keys depend on the step type (each key below names the type it belongs to); at most 16,384 bytes. Null when the step kept none: <code>evidence_dropped</code> says why, or <code>evidence_hidden</code> is true. */
@@ -73,7 +73,7 @@ public final class ServicesRunsViewStepsItem {
 
     /** True when the caller does not hold the <code>service_evidence.view</code> permission (or scope): <code>evidence</code> is then null whatever the step kept. */
     public boolean evidenceHidden() {
-        return evidenceHidden;
+        return evidenceHidden == null ? false : evidenceHidden;
     }
 
     /** Each extraction's outcome, in order: its name, whether the value was found and why not; never the value. */
@@ -93,7 +93,7 @@ public final class ServicesRunsViewStepsItem {
 
     /** The step's place in the definition, from 1. */
     public long position() {
-        return position;
+        return position == null ? 0L : position;
     }
 
     /** Why the step failed, a short name such as <code>timeout</code>; null when it did not. */

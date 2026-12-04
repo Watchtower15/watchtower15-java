@@ -16,7 +16,7 @@ public final class ServersPortsMeta {
 
     /** Whether the cap on charted ports is full: new ports are then not added until one retires. */
     public boolean capped() {
-        return capped;
+        return capped == null ? false : capped;
     }
 
     /** Epoch milliseconds. When the agent last reported a complete port list; null when it never did. */

@@ -5,10 +5,9 @@ import com.watchtower15.SdkClock;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.errors.ApiConnectionException;
 import com.watchtower15.errors.ApiException;
-import com.watchtower15.errors.AuthenticationException;
 import com.watchtower15.errors.ConfigurationException;
+import com.watchtower15.errors.InvalidPayloadException;
 import com.watchtower15.errors.LogVolumeLimitException;
-import com.watchtower15.errors.PermissionException;
 import com.watchtower15.errors.RateLimitException;
 import com.watchtower15.ingest.IngestResult;
 import com.watchtower15.ingest.LogLine;
@@ -290,47 +289,74 @@ public final class LogShipper implements AutoCloseable {
     }
 
     private LogFlushReport send(@Nullable Duration limit) {
-        List<LogLine> batch = new ArrayList<>();
-        queue.drainTo(batch);
+        List<LogLine> drained = new ArrayList<>();
+        queue.drainTo(drained);
         long sent = 0;
         int requests = 0;
         String failure = null;
-        if (!batch.isEmpty()) {
+        if (!drained.isEmpty()) {
             LogsPublisher logs = client.ingest().logs();
-            LogState state = state();
-            Instant now = clock().now();
-            String block = state.blocked(now);
-            if (block != null) {
-                count(block, batch.size());
-            } else {
-                Duration timeout = Duration.ofSeconds(House.LOGS_TIMEOUT_S);
-                if (limit != null && limit.compareTo(timeout) < 0) {
-                    timeout = limit;
+            String digest = null;
+            try {
+                digest = logs.tokenHash();
+            } catch (ConfigurationException e) {
+                count("missing_token", drained.size());
+                failure = "missing_token";
+                if (LogState.of("no-token").reportDue("missing_token", clock().now(), HOUR)) {
+                    LogReports.warn(
+                            "WatchTower15 log shipping: missing_token; lines are dropped until a"
+                                    + " logs token is set");
                 }
-                Duration connect = Duration.ofSeconds(House.LOGS_CONNECT_TIMEOUT_S);
-                if (connect.compareTo(timeout) > 0) {
-                    connect = timeout;
-                }
-                RequestOptions options =
-                        RequestOptions.builder()
-                                .timeout(timeout)
-                                .connectTimeout(connect)
-                                .maxRetries((int) House.LOGS_MAX_RETRIES)
-                                .maxRetryWait(Duration.ofSeconds(House.LOGS_MAX_RETRY_WAIT_S))
-                                .build();
-                try {
-                    IngestResult result = logs.push(batch, options);
-                    sent = result.sent();
-                    requests = result.chunks();
-                } catch (RuntimeException e) {
-                    if (e instanceof ApiException api
-                            && api.partialResult().orElse(null) instanceof IngestResult partial) {
-                        sent = partial.sent();
-                        requests = partial.chunks();
+            }
+            if (digest != null) {
+                LogState state = state();
+                Instant now = clock().now();
+                String block = state.blocked(now);
+                if (block != null) {
+                    count(block, drained.size());
+                } else {
+                    List<LogLine> batch = new ArrayList<>();
+                    for (LogLine line : drained) {
+                        if (line.message().isBlank()) {
+                            count("invalid_payload", 1);
+                        } else {
+                            batch.add(line);
+                        }
                     }
-                    requests++;
-                    failure = failed(e, state, now);
-                    count("failed", batch.size() - sent);
+                    if (!batch.isEmpty()) {
+                        Duration timeout = Duration.ofSeconds(House.LOGS_TIMEOUT_S);
+                        if (limit != null && limit.compareTo(timeout) < 0) {
+                            timeout = limit;
+                        }
+                        Duration connect = Duration.ofSeconds(House.LOGS_CONNECT_TIMEOUT_S);
+                        if (connect.compareTo(timeout) > 0) {
+                            connect = timeout;
+                        }
+                        RequestOptions options =
+                                RequestOptions.builder()
+                                        .timeout(timeout)
+                                        .connectTimeout(connect)
+                                        .maxRetries((int) House.LOGS_MAX_RETRIES)
+                                        .maxRetryWait(
+                                                Duration.ofSeconds(House.LOGS_MAX_RETRY_WAIT_S))
+                                        .build();
+                        try {
+                            IngestResult result = logs.push(batch, options);
+                            sent = result.sent();
+                            requests = result.chunks();
+                        } catch (RuntimeException e) {
+                            long done = 0;
+                            if (e instanceof ApiException api
+                                    && api.partialResult().orElse(null)
+                                            instanceof IngestResult partial) {
+                                done = partial.sent();
+                                requests = partial.chunks();
+                            }
+                            sent = done;
+                            requests++;
+                            failure = failed(e, state, now, batch.size() - done);
+                        }
+                    }
                 }
             }
         }
@@ -339,12 +365,19 @@ public final class LogShipper implements AutoCloseable {
         return report;
     }
 
-    /** Applies the volume stop and the holds; returns the failure's short reason. */
-    private String failed(RuntimeException e, LogState state, Instant now) {
-        String kind;
+    /**
+     * Counts the lines under the reason, applies the volume stop and the holds, and returns the
+     * reason.
+     */
+    private String failed(RuntimeException e, LogState state, Instant now, long unsent) {
+        String reason;
         Duration interval = FAILURE_REPORT;
-        if (e instanceof LogVolumeLimitException v) {
-            kind = "volume_limit";
+        if (e instanceof InvalidPayloadException) {
+            reason = "invalid_payload";
+        } else if (e instanceof ConfigurationException) {
+            reason = "config";
+        } else if (e instanceof LogVolumeLimitException v) {
+            reason = "volume_limit";
             Duration wait = HOUR;
             if (v.retryAfter().isPresent()) {
                 wait = v.retryAfter().get();
@@ -356,32 +389,34 @@ public final class LogShipper implements AutoCloseable {
             }
             state.stopUntil(now.plus(wait));
             interval = HOUR;
-        } else if (e instanceof RateLimitException) {
-            kind = "throttle";
-            state.hold(now, HOLD);
+        } else if (e instanceof RateLimitException r) {
+            reason = "rate_limited";
+            Duration wait = r.retryAfter().orElse(HOLD);
+            state.hold(now, wait.compareTo(HOUR) > 0 ? HOUR : wait);
         } else if (e instanceof ApiConnectionException) {
-            kind = "transport";
+            reason = "connection";
             state.hold(now, HOLD);
-        } else if (e instanceof PermissionException || e instanceof AuthenticationException) {
-            kind = "auth";
-            state.hold(now, HOLD);
-        } else if (e instanceof ApiException api && api.statusCode().orElse(0) >= 500) {
-            kind = "server";
-            state.hold(now, HOLD);
-        } else if (e instanceof ApiException) {
-            kind = "rejected";
+        } else if (e instanceof ApiException api) {
+            int status = api.statusCode().orElse(0);
+            reason = status == 0 ? "internal" : "rejected_" + status;
+            if (status == 403 || status >= 500) {
+                state.hold(now, HOLD);
+            }
         } else {
-            kind = "internal";
+            reason = "internal";
         }
-        if (state.reportDue(kind, now, interval)) {
-            long more = state.takeSuppressed(kind);
+        if (unsent > 0) {
+            count(reason, unsent);
+        }
+        if (state.reportDue(reason, now, interval)) {
+            long more = state.takeSuppressed(reason);
             LogReports.warn(
                     "WatchTower15 log shipping: "
-                            + kind
+                            + reason
                             + (more > 0 ? " (" + more + " more since the last report)" : "")
                             + "; lines are dropped while it lasts");
         }
-        return kind;
+        return reason;
     }
 
     /** Builds a shipper. */

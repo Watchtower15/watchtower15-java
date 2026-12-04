@@ -35,8 +35,11 @@ public final class LogsFacetsStreamsItemCodec implements com.watchtower15.intern
         out.beginObject();
         out.name("count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.count());
-        out.name("stream");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.stream());
+        java.lang.String v1 = v.stream();
+        if (v1 != null) {
+            out.name("stream");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

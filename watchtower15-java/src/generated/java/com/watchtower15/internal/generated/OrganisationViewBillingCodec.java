@@ -33,10 +33,16 @@ public final class OrganisationViewBillingCodec implements com.watchtower15.inte
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.OrganisationViewBilling v) {
         out.beginObject();
-        out.name("currency");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.currency());
-        out.name("emails");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.emails());
+        java.lang.String v0 = v.currency();
+        if (v0 != null) {
+            out.name("currency");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.util.List<java.lang.String> v1 = v.emails();
+        if (v1 != null) {
+            out.name("emails");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

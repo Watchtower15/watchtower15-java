@@ -15,7 +15,7 @@ public final class LogsFacetsLevelsItem {
 
     /** The number of matching lines at the level. */
     public long count() {
-        return count;
+        return count == null ? 0L : count;
     }
 
     /** The level. */

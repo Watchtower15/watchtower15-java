@@ -126,8 +126,11 @@ public final class DomainsCheckVerificationCodec implements com.watchtower15.int
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DomainsCheckVerification v) {
         out.beginObject();
-        out.name("apex");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.apex());
+        java.lang.String v0 = v.apex();
+        if (v0 != null) {
+            out.name("apex");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.time.Instant> v1 = v.authorisedAt();
         if (v1.isPresent()) {
             out.name("authorised_at");
@@ -138,12 +141,18 @@ public final class DomainsCheckVerificationCodec implements com.watchtower15.int
             out.name("authorised_by");
             com.watchtower15.internal.generated.DomainsCheckVerificationAuthorisedByCodec.INSTANCE.write(out, v2.get());
         }
-        out.name("check");
-        com.watchtower15.internal.generated.DomainsCheckVerificationCheckCodec.INSTANCE.write(out, v.check());
+        com.watchtower15.api.models.DomainsCheckVerificationCheck v3 = v.check();
+        if (v3 != null) {
+            out.name("check");
+            com.watchtower15.internal.generated.DomainsCheckVerificationCheckCodec.INSTANCE.write(out, v3);
+        }
         out.name("consecutive_absent");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.consecutiveAbsent());
-        out.name("covers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsCheckVerificationCoversItemCodec.INSTANCE).write(out, v.covers());
+        java.util.List<com.watchtower15.api.models.DomainsCheckVerificationCoversItem> v5 = v.covers();
+        if (v5 != null) {
+            out.name("covers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsCheckVerificationCoversItemCodec.INSTANCE).write(out, v5);
+        }
         java.util.Optional<java.time.Instant> v6 = v.firstVerifiedAt();
         if (v6.isPresent()) {
             out.name("first_verified_at");
@@ -174,8 +183,11 @@ public final class DomainsCheckVerificationCodec implements com.watchtower15.int
             out.name("recheck_until");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v11.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v12 = v.status();
+        if (v12 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         java.util.Optional<java.lang.String> v13 = v.termsVersion();
         if (v13.isPresent()) {
             out.name("terms_version");

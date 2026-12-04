@@ -64,12 +64,12 @@ public final class CustomMetricsCreate {
 
     /** Whether the metric is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The metric's alarms, switched on or off: what <code>GET /v1/alarms</code> lists for it. */
     public long alarmsCount() {
-        return alarmsCount;
+        return alarmsCount == null ? 0L : alarmsCount;
     }
 
     /** Epoch milliseconds. When the organisation accepted the metric; null while it awaits approval, when no points are stored. */
@@ -79,12 +79,12 @@ public final class CustomMetricsCreate {
 
     /** Whether it appeared from a push rather than being declared. */
     public boolean autoCreated() {
-        return autoCreated;
+        return autoCreated == null ? false : autoCreated;
     }
 
     /** How many days old a point must be to count against the backfill allowance. */
     public long backfillTierDays() {
-        return backfillTierDays;
+        return backfillTierDays == null ? 0L : backfillTierDays;
     }
 
     /** The metric's page in the console. */
@@ -134,17 +134,17 @@ public final class CustomMetricsCreate {
 
     /** How many servers the metric is linked to directly; given even when <code>linked_servers</code> is null. */
     public long linkedServersCount() {
-        return linkedServersCount;
+        return linkedServersCount == null ? 0L : linkedServersCount;
     }
 
     /** Points accepted a day on the backfill tier, the limit in force. */
     public long maxBackfillPointsPerDay() {
-        return maxBackfillPointsPerDay;
+        return maxBackfillPointsPerDay == null ? 0L : maxBackfillPointsPerDay;
     }
 
     /** Points accepted a day on the live tier, the limit in force. */
     public long maxPointsPerDay() {
-        return maxPointsPerDay;
+        return maxPointsPerDay == null ? 0L : maxPointsPerDay;
     }
 
     /** The key a publisher sends the metric under. */
@@ -169,7 +169,7 @@ public final class CustomMetricsCreate {
 
     /** How many days the samples are kept. */
     public long retentionDays() {
-        return retentionDays;
+        return retentionDays == null ? 0L : retentionDays;
     }
 
     /** The aggregations an alarm on this metric may use, from its type. */

@@ -29,12 +29,12 @@ public final class DatabasesStorageSchemasItem {
 
     /** The schema's size in bytes. */
     public long sizeBytes() {
-        return sizeBytes;
+        return sizeBytes == null ? 0L : sizeBytes;
     }
 
     /** The number of tables in the schema. */
     public long tableCount() {
-        return tableCount;
+        return tableCount == null ? 0L : tableCount;
     }
 
     /** The properties the SDK does not know, as received. */

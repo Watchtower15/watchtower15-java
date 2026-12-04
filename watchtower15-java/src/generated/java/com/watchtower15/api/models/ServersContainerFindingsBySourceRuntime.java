@@ -18,17 +18,17 @@ public final class ServersContainerFindingsBySourceRuntime {
 
     /** Open runtime findings at the critical level. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Open runtime findings at the info level. */
     public long info() {
-        return info;
+        return info == null ? 0L : info;
     }
 
     /** Open runtime findings at the warning level. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

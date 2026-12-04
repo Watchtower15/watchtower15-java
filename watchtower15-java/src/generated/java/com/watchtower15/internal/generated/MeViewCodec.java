@@ -36,12 +36,21 @@ public final class MeViewCodec implements com.watchtower15.internal.json.Codec<c
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.MeView v) {
         out.beginObject();
-        out.name("key");
-        com.watchtower15.internal.generated.MeViewKeyCodec.INSTANCE.write(out, v.key());
-        out.name("organisation");
-        com.watchtower15.internal.generated.MeViewOrganisationCodec.INSTANCE.write(out, v.organisation());
-        out.name("user");
-        com.watchtower15.internal.generated.MeViewUserCodec.INSTANCE.write(out, v.user());
+        com.watchtower15.api.models.MeViewKey v0 = v.key();
+        if (v0 != null) {
+            out.name("key");
+            com.watchtower15.internal.generated.MeViewKeyCodec.INSTANCE.write(out, v0);
+        }
+        com.watchtower15.api.models.MeViewOrganisation v1 = v.organisation();
+        if (v1 != null) {
+            out.name("organisation");
+            com.watchtower15.internal.generated.MeViewOrganisationCodec.INSTANCE.write(out, v1);
+        }
+        com.watchtower15.api.models.MeViewUser v2 = v.user();
+        if (v2 != null) {
+            out.name("user");
+            com.watchtower15.internal.generated.MeViewUserCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

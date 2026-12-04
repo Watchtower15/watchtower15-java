@@ -39,10 +39,16 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationCodec implements
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServerProfilesPreviewAlarmTemplatePropagation v) {
         out.beginObject();
-        out.name("changes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesPreviewAlarmTemplatePropagationChangesItemCodec.INSTANCE).write(out, v.changes());
-        out.name("removals");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesPreviewAlarmTemplatePropagationRemovalsItemCodec.INSTANCE).write(out, v.removals());
+        java.util.List<com.watchtower15.api.models.ServerProfilesPreviewAlarmTemplatePropagationChangesItem> v0 = v.changes();
+        if (v0 != null) {
+            out.name("changes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesPreviewAlarmTemplatePropagationChangesItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.ServerProfilesPreviewAlarmTemplatePropagationRemovalsItem> v1 = v.removals();
+        if (v1 != null) {
+            out.name("removals");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesPreviewAlarmTemplatePropagationRemovalsItemCodec.INSTANCE).write(out, v1);
+        }
         out.name("resource_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.resourceCount());
         out.name("template_count");

@@ -41,7 +41,7 @@ public final class DatabasesStorageTablesItem {
 
     /** The table's size in bytes. */
     public long sizeBytes() {
-        return sizeBytes;
+        return sizeBytes == null ? 0L : sizeBytes;
     }
 
     /** The properties the SDK does not know, as received. */

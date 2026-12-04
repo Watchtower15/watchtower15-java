@@ -26,7 +26,7 @@ public final class ServicesTestRunsStartNewRunStepsItemEvidenceRecordsItem {
 
     /** The length of that form in bytes, so a cut shows. */
     public long dataBytes() {
-        return dataBytes;
+        return dataBytes == null ? 0L : dataBytes;
     }
 
     /** The owner name with its trailing dot. */
@@ -36,7 +36,7 @@ public final class ServicesTestRunsStartNewRunStepsItemEvidenceRecordsItem {
 
     /** Seconds the record may be cached. */
     public long ttl() {
-        return ttl;
+        return ttl == null ? 0L : ttl;
     }
 
     /** The record type, such as <code>A</code> or <code>TXT</code>. */

@@ -58,7 +58,7 @@ public final class MetricSourcesCreate {
 
     /** Whether the source is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** Epoch milliseconds. When the source was created. */
@@ -68,7 +68,7 @@ public final class MetricSourcesCreate {
 
     /** How many metrics the source owns. */
     public long customMetricsCount() {
-        return customMetricsCount;
+        return customMetricsCount == null ? 0L : customMetricsCount;
     }
 
     /** The source's description; null for none. */
@@ -78,7 +78,7 @@ public final class MetricSourcesCreate {
 
     /** Whether a usable ingest token exists: a source created and not yet given one, or whose token was revoked, accepts no pushes. */
     public boolean hasIngestToken() {
-        return hasIngestToken;
+        return hasIngestToken == null ? false : hasIngestToken;
     }
 
     /** One of <code>unknown</code>, <code>healthy</code>, <code>warning</code>, <code>critical</code>. */
@@ -123,12 +123,12 @@ public final class MetricSourcesCreate {
 
     /** How many servers the source's metrics are linked to directly; given even when <code>linked_servers</code> is null. */
     public long linkedServersCount() {
-        return linkedServersCount;
+        return linkedServersCount == null ? 0L : linkedServersCount;
     }
 
     /** The request limit in force: the source's own, else the organisation's. */
     public long maxRequestsPerMinute() {
-        return maxRequestsPerMinute;
+        return maxRequestsPerMinute == null ? 0L : maxRequestsPerMinute;
     }
 
     /** The source's name. */
@@ -138,7 +138,7 @@ public final class MetricSourcesCreate {
 
     /** How many of the source's metrics are shown (approved and switched on). */
     public long shownMetricsCount() {
-        return shownMetricsCount;
+        return shownMetricsCount == null ? 0L : shownMetricsCount;
     }
 
     /** The first servers they are shown on; null without <code>servers.view</code>. */
@@ -148,7 +148,7 @@ public final class MetricSourcesCreate {
 
     /** How many servers the source's metrics are shown on. */
     public long shownOnServersCount() {
-        return shownOnServersCount;
+        return shownOnServersCount == null ? 0L : shownOnServersCount;
     }
 
     /** The source's slug, its identifier within the organisation. */

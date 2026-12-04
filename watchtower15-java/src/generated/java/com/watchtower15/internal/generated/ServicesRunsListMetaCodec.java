@@ -42,8 +42,11 @@ public final class ServicesRunsListMetaCodec implements com.watchtower15.interna
             out.name("history_only_before");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0.get());
         }
-        out.name("path");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.path());
+        java.lang.String v1 = v.path();
+        if (v1 != null) {
+            out.name("path");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

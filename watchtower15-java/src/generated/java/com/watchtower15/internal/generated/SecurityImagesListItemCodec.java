@@ -61,8 +61,11 @@ public final class SecurityImagesListItemCodec implements com.watchtower15.inter
         out.beginObject();
         out.name("container_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.containerCount());
-        out.name("findings");
-        com.watchtower15.internal.generated.SecurityImagesListItemFindingsCodec.INSTANCE.write(out, v.findings());
+        com.watchtower15.api.models.SecurityImagesListItemFindings v1 = v.findings();
+        if (v1 != null) {
+            out.name("findings");
+            com.watchtower15.internal.generated.SecurityImagesListItemFindingsCodec.INSTANCE.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.imageDigest();
         if (v2.isPresent()) {
             out.name("image_digest");
@@ -73,14 +76,23 @@ public final class SecurityImagesListItemCodec implements com.watchtower15.inter
             out.name("image_ref");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("image_refs");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.imageRefs());
-        out.name("last_seen_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.lastSeenAt());
+        java.util.List<java.lang.String> v4 = v.imageRefs();
+        if (v4 != null) {
+            out.name("image_refs");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v4);
+        }
+        java.time.Instant v5 = v.lastSeenAt();
+        if (v5 != null) {
+            out.name("last_seen_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v5);
+        }
         out.name("server_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.serverCount());
-        out.name("servers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.SecurityImagesListItemServersItemCodec.INSTANCE).write(out, v.servers());
+        java.util.List<com.watchtower15.api.models.SecurityImagesListItemServersItem> v7 = v.servers();
+        if (v7 != null) {
+            out.name("servers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.SecurityImagesListItemServersItemCodec.INSTANCE).write(out, v7);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

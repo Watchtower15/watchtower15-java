@@ -26,7 +26,7 @@ public final class CustomMetricsSamples {
 
     /** Whether the metric has samples to read: false while it awaits approval. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** The metric the samples belong to. */

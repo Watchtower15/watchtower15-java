@@ -39,14 +39,26 @@ public final class AuditActionsListItemContextItemCodec implements com.watchtowe
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.AuditActionsListItemContextItem v) {
         out.beginObject();
-        out.name("key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.key());
-        out.name("label");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.label());
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
-        out.name("value");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.value());
+        java.lang.String v0 = v.key();
+        if (v0 != null) {
+            out.name("key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.label();
+        if (v1 != null) {
+            out.name("label");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.type();
+        if (v2 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        com.watchtower15.JsonValue v3 = v.value();
+        if (v3 != null) {
+            out.name("value");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

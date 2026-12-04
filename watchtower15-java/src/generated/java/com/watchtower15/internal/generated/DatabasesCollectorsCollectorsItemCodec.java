@@ -95,8 +95,11 @@ public final class DatabasesCollectorsCollectorsItemCodec implements com.watchto
         }
         out.name("probe_pending");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.probePending());
-        out.name("role");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.role());
+        java.lang.String v6 = v.role();
+        if (v6 != null) {
+            out.name("role");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<com.watchtower15.api.models.DatabasesCollectorsCollectorsItemServer> v7 = v.server();
         if (v7.isPresent()) {
             out.name("server");

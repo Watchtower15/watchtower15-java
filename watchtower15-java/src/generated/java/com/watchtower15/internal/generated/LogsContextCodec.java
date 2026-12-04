@@ -40,8 +40,11 @@ public final class LogsContextCodec implements com.watchtower15.internal.json.Co
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.hasNewerMore());
         out.name("has_older_more");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.hasOlderMore());
-        out.name("items");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsContextItemsItemCodec.INSTANCE).write(out, v.items());
+        java.util.List<com.watchtower15.api.models.LogsContextItemsItem> v2 = v.items();
+        if (v2 != null) {
+            out.name("items");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsContextItemsItemCodec.INSTANCE).write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

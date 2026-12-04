@@ -178,15 +178,21 @@ public final class DatabasesRunAdvisorCodec implements com.watchtower15.internal
             out.name("ca_source");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("collector_pool");
-        com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolCodec.INSTANCE.write(out, v.collectorPool());
+        com.watchtower15.api.models.DatabasesRunAdvisorCollectorPool v2 = v.collectorPool();
+        if (v2 != null) {
+            out.name("collector_pool");
+            com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolCodec.INSTANCE.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.connectionType();
         if (v3.isPresent()) {
             out.name("connection_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        java.lang.String v4 = v.consoleUrl();
+        if (v4 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<com.watchtower15.api.models.DatabasesRunAdvisorCredentials> v5 = v.credentials();
         if (v5.isPresent()) {
             out.name("credentials");
@@ -212,8 +218,11 @@ public final class DatabasesRunAdvisorCodec implements com.watchtower15.internal
             out.name("engine_version");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v10 = v.healthStatus();
+        if (v10 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         java.util.Optional<java.time.Instant> v11 = v.lastReceivedAt();
         if (v11.isPresent()) {
             out.name("last_received_at");
@@ -224,12 +233,18 @@ public final class DatabasesRunAdvisorCodec implements com.watchtower15.internal
             out.name("layers_available");
             com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.BOOLEAN).write(out, v12.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v13 = v.name();
+        if (v13 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         out.name("over_privileged");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.overPrivileged());
-        out.name("privacy_mode");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.privacyMode());
+        java.lang.String v15 = v.privacyMode();
+        if (v15 != null) {
+            out.name("privacy_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         java.util.Optional<java.lang.String> v16 = v.provider();
         if (v16.isPresent()) {
             out.name("provider");
@@ -245,28 +260,46 @@ public final class DatabasesRunAdvisorCodec implements com.watchtower15.internal
             out.name("reference_key_fingerprint");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v18.get());
         }
-        out.name("reported_key_fingerprints");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.reportedKeyFingerprints());
-        out.name("schema");
-        com.watchtower15.internal.generated.DatabasesRunAdvisorSchemaCodec.INSTANCE.write(out, v.schema());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.util.List<java.lang.String> v19 = v.reportedKeyFingerprints();
+        if (v19 != null) {
+            out.name("reported_key_fingerprints");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v19);
+        }
+        com.watchtower15.api.models.DatabasesRunAdvisorSchema v20 = v.schema();
+        if (v20 != null) {
+            out.name("schema");
+            com.watchtower15.internal.generated.DatabasesRunAdvisorSchemaCodec.INSTANCE.write(out, v20);
+        }
+        java.lang.String v21 = v.status();
+        if (v21 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v21);
+        }
         java.util.Optional<java.lang.String> v22 = v.statusReason();
         if (v22.isPresent()) {
             out.name("status_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v22.get());
         }
-        out.name("storage");
-        com.watchtower15.internal.generated.DatabasesRunAdvisorStorageCodec.INSTANCE.write(out, v.storage());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorTagsItemCodec.INSTANCE).write(out, v.tags());
+        com.watchtower15.api.models.DatabasesRunAdvisorStorage v23 = v.storage();
+        if (v23 != null) {
+            out.name("storage");
+            com.watchtower15.internal.generated.DatabasesRunAdvisorStorageCodec.INSTANCE.write(out, v23);
+        }
+        java.util.List<com.watchtower15.api.models.DatabasesRunAdvisorTagsItem> v24 = v.tags();
+        if (v24 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorTagsItemCodec.INSTANCE).write(out, v24);
+        }
         java.util.Optional<java.lang.String> v25 = v.tlsMode();
         if (v25.isPresent()) {
             out.name("tls_mode");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v25.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v26 = v.uuid();
+        if (v26 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v26);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

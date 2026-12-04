@@ -86,8 +86,11 @@ public final class ScansViewCodec implements com.watchtower15.internal.json.Code
             out.name("completed_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0.get());
         }
-        out.name("domain_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.domainUuid());
+        java.lang.String v1 = v.domainUuid();
+        if (v1 != null) {
+            out.name("domain_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.errorMessage();
         if (v2.isPresent()) {
             out.name("error_message");
@@ -108,17 +111,26 @@ public final class ScansViewCodec implements com.watchtower15.internal.json.Code
             out.name("queued_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v5.get());
         }
-        out.name("scan_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.scanType());
+        java.lang.String v6 = v.scanType();
+        if (v6 != null) {
+            out.name("scan_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.time.Instant> v7 = v.startedAt();
         if (v7.isPresent()) {
             out.name("started_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v8 = v.status();
+        if (v8 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
+        java.lang.String v9 = v.uuid();
+        if (v9 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

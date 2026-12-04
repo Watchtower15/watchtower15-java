@@ -22,27 +22,27 @@ public final class ServersOsUpdatesAtLatestSecurityByLevel {
 
     /** Critical security updates. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Important security updates. */
     public long important() {
-        return important;
+        return important == null ? 0L : important;
     }
 
     /** Low security updates. */
     public long low() {
-        return low;
+        return low == null ? 0L : low;
     }
 
     /** Moderate security updates. */
     public long moderate() {
-        return moderate;
+        return moderate == null ? 0L : moderate;
     }
 
     /** Security updates whose advisory carries none of the four severities. */
     public long unknown() {
-        return unknown;
+        return unknown == null ? 0L : unknown;
     }
 
     /** The properties the SDK does not know, as received. */

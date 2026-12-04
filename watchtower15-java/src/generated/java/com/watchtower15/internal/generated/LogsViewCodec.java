@@ -138,8 +138,11 @@ public final class LogsViewCodec implements com.watchtower15.internal.json.Codec
             out.name("logged_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
         }
-        out.name("message");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.message());
+        java.lang.String v5 = v.message();
+        if (v5 != null) {
+            out.name("message");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.lang.String> v6 = v.rawLine();
         if (v6.isPresent()) {
             out.name("raw_line");
@@ -150,8 +153,11 @@ public final class LogsViewCodec implements com.watchtower15.internal.json.Codec
             out.name("received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7.get());
         }
-        out.name("source");
-        com.watchtower15.internal.generated.LogsViewSourceCodec.INSTANCE.write(out, v.source());
+        com.watchtower15.api.models.LogsViewSource v8 = v.source();
+        if (v8 != null) {
+            out.name("source");
+            com.watchtower15.internal.generated.LogsViewSourceCodec.INSTANCE.write(out, v8);
+        }
         java.util.Optional<java.lang.String> v9 = v.stream();
         if (v9.isPresent()) {
             out.name("stream");
@@ -162,8 +168,11 @@ public final class LogsViewCodec implements com.watchtower15.internal.json.Codec
             out.name("time");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        out.name("time_source");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.timeSource());
+        java.lang.String v11 = v.timeSource();
+        if (v11 != null) {
+            out.name("time_source");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         java.util.Optional<java.lang.String> v12 = v.unit();
         if (v12.isPresent()) {
             out.name("unit");

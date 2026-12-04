@@ -92,8 +92,11 @@ public final class ServicesTestRunsStartSavedRunStepsItemCodec implements com.wa
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesTestRunsStartSavedRunStepsItem v) {
         out.beginObject();
-        out.name("assertions");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.assertions());
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v0 = v.assertions();
+        if (v0 != null) {
+            out.name("assertions");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v0);
+        }
         out.name("attempts");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.attempts());
         out.name("critical");
@@ -112,10 +115,16 @@ public final class ServicesTestRunsStartSavedRunStepsItemCodec implements com.wa
         }
         out.name("evidence_hidden");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.evidenceHidden());
-        out.name("extractions");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.extractions());
-        out.name("observed");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v.observed());
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v7 = v.extractions();
+        if (v7 != null) {
+            out.name("extractions");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v7);
+        }
+        java.util.Map<java.lang.String, com.watchtower15.JsonValue> v8 = v.observed();
+        if (v8 != null) {
+            out.name("observed");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v8);
+        }
         out.name("position");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.position());
         java.util.Optional<java.lang.String> v10 = v.reason();
@@ -128,15 +137,21 @@ public final class ServicesTestRunsStartSavedRunStepsItemCodec implements com.wa
             out.name("response_shape");
             com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v11.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v12 = v.status();
+        if (v12 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         java.util.Optional<java.lang.String> v13 = v.stepUuid();
         if (v13.isPresent()) {
             out.name("step_uuid");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v13.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v14 = v.type();
+        if (v14 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v14);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

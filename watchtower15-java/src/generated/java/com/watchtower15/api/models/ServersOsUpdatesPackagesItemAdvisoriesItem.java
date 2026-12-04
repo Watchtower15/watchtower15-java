@@ -24,7 +24,7 @@ public final class ServersOsUpdatesPackagesItemAdvisoriesItem {
 
     /** Whether the advisory names more than 32 CVE ids. */
     public boolean cveIdsTruncated() {
-        return cveIdsTruncated;
+        return cveIdsTruncated == null ? false : cveIdsTruncated;
     }
 
     /** The advisory's id, such as <code>ALAS2023-2025-1180</code>. */

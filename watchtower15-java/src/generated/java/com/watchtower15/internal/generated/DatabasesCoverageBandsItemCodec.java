@@ -43,17 +43,26 @@ public final class DatabasesCoverageBandsItemCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCoverageBandsItem v) {
         out.beginObject();
-        out.name("cause");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.cause());
-        out.name("from");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.from());
+        java.lang.String v0 = v.cause();
+        if (v0 != null) {
+            out.name("cause");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.time.Instant v1 = v.from();
+        if (v1 != null) {
+            out.name("from");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.reason();
         if (v2.isPresent()) {
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("to");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.to());
+        java.time.Instant v3 = v.to();
+        if (v3 != null) {
+            out.name("to");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

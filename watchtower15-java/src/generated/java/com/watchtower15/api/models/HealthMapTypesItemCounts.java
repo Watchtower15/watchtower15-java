@@ -24,32 +24,32 @@ public final class HealthMapTypesItemCounts {
 
     /** How many resources are critical. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** How many resources are healthy. */
     public long healthy() {
-        return healthy;
+        return healthy == null ? 0L : healthy;
     }
 
     /** How many resources are of unknown health. */
     public long unknown() {
-        return unknown;
+        return unknown == null ? 0L : unknown;
     }
 
     /** How many resources are unreachable. */
     public long unreachable() {
-        return unreachable;
+        return unreachable == null ? 0L : unreachable;
     }
 
     /** How many resources are not watched by any alarm. */
     public long unwatched() {
-        return unwatched;
+        return unwatched == null ? 0L : unwatched;
     }
 
     /** How many resources are in a warning state. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

@@ -136,7 +136,7 @@ public final class DatabasesAcceptKey {
 
     /** Whether a collector holds more privilege than it needs. */
     public boolean overPrivileged() {
-        return overPrivileged;
+        return overPrivileged == null ? false : overPrivileged;
     }
 
     /** How much of the database's text the monitor keeps: <code>hashed</code>, <code>identifiers</code> or <code>counts</code>. */

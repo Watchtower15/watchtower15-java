@@ -33,10 +33,16 @@ public final class ServicesCollectorPreviewCodec implements com.watchtower15.int
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesCollectorPreview v) {
         out.beginObject();
-        out.name("servers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorPreviewServersItemCodec.INSTANCE).write(out, v.servers());
-        out.name("warnings");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorPreviewWarningsItemCodec.INSTANCE).write(out, v.warnings());
+        java.util.List<com.watchtower15.api.models.ServicesCollectorPreviewServersItem> v0 = v.servers();
+        if (v0 != null) {
+            out.name("servers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorPreviewServersItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.ServicesCollectorPreviewWarningsItem> v1 = v.warnings();
+        if (v1 != null) {
+            out.name("warnings");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorPreviewWarningsItemCodec.INSTANCE).write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

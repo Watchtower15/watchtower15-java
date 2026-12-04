@@ -148,8 +148,11 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
         }
         out.name("calls");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.calls());
-        out.name("digest_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.digestKey());
+        java.lang.String v2 = v.digestKey();
+        if (v2 != null) {
+            out.name("digest_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         out.name("errors");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.errors());
         java.util.Optional<java.time.Instant> v4 = v.firstSeenAt();
@@ -193,8 +196,11 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
         }
         out.name("rows_sent");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.rowsSent());
-        out.name("schema_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.schemaKey());
+        java.lang.String v17 = v.schemaKey();
+        if (v17 != null) {
+            out.name("schema_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         java.util.Optional<java.lang.String> v18 = v.schemaName();
         if (v18.isPresent()) {
             out.name("schema_name");

@@ -65,12 +65,12 @@ public final class OrganisationAlarmsItem {
 
     /** Whether the open incident has been acknowledged. */
     public boolean acknowledged() {
-        return acknowledged;
+        return acknowledged == null ? false : acknowledged;
     }
 
     /** Whether the alarm is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** How the readings in a window are combined before the comparison; null when the alarm sets none. */
@@ -100,7 +100,7 @@ public final class OrganisationAlarmsItem {
 
     /** Consecutive evaluations before a critical: the alarm's own count, else the rule's default. */
     public long criticalConsecutiveFailuresCount() {
-        return criticalConsecutiveFailuresCount;
+        return criticalConsecutiveFailuresCount == null ? 0L : criticalConsecutiveFailuresCount;
     }
 
     /** The alarm's own value, else the rule's default. */
@@ -140,12 +140,12 @@ public final class OrganisationAlarmsItem {
 
     /** Whether acknowledging an incident of this alarm notifies: the alarm's own flag, else the catalogue's. Never null. */
     public boolean notifyOnAcknowledge() {
-        return notifyOnAcknowledge;
+        return notifyOnAcknowledge == null ? false : notifyOnAcknowledge;
     }
 
     /** Whether resolving an incident of this alarm notifies: the alarm's own flag, else the catalogue's. Never null. */
     public boolean notifyOnResolve() {
-        return notifyOnResolve;
+        return notifyOnResolve == null ? false : notifyOnResolve;
     }
 
     /** The server of a volume, port or unit; null for every other resource. */
@@ -160,7 +160,7 @@ public final class OrganisationAlarmsItem {
 
     /** Whether the alarm clears itself when the condition ends (it sends no resolve notification). */
     public boolean selfResolving() {
-        return selfResolving;
+        return selfResolving == null ? false : selfResolving;
     }
 
     /** One of <code>ok</code>, <code>warning</code>, <code>critical</code>, <code>inactive</code>. */
@@ -185,7 +185,7 @@ public final class OrganisationAlarmsItem {
 
     /** Consecutive evaluations before a warning: the alarm's own count, else the rule's default. */
     public long warningConsecutiveFailuresCount() {
-        return warningConsecutiveFailuresCount;
+        return warningConsecutiveFailuresCount == null ? 0L : warningConsecutiveFailuresCount;
     }
 
     /** The alarm's own value, else the rule's default. */

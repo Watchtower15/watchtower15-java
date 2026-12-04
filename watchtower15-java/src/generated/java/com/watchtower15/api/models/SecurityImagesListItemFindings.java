@@ -22,27 +22,27 @@ public final class SecurityImagesListItemFindings {
 
     /** Open findings at the critical level (a known exploited vulnerability, or a critical vendor severity). */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Open findings at the info level (the rest). */
     public long info() {
-        return info;
+        return info == null ? 0L : info;
     }
 
     /** Open findings that are known exploited vulnerabilities. */
     public long kev() {
-        return kev;
+        return kev == null ? 0L : kev;
     }
 
     /** The open findings. */
     public long open() {
-        return open;
+        return open == null ? 0L : open;
     }
 
     /** Open findings at the warning level (not known exploited, with a high or medium vendor severity). */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

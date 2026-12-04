@@ -30,8 +30,11 @@ public final class HealthMapCodec implements com.watchtower15.internal.json.Code
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.HealthMap v) {
         out.beginObject();
-        out.name("types");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.HealthMapTypesItemCodec.INSTANCE).write(out, v.types());
+        java.util.List<com.watchtower15.api.models.HealthMapTypesItem> v0 = v.types();
+        if (v0 != null) {
+            out.name("types");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.HealthMapTypesItemCodec.INSTANCE).write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

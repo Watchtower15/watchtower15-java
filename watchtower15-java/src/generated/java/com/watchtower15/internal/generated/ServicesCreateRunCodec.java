@@ -35,8 +35,11 @@ public final class ServicesCreateRunCodec implements com.watchtower15.internal.j
         out.beginObject();
         out.name("budget_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.budgetSeconds());
-        out.name("fast_retry");
-        com.watchtower15.internal.generated.ServicesCreateRunFastRetryCodec.INSTANCE.write(out, v.fastRetry());
+        com.watchtower15.api.models.ServicesCreateRunFastRetry v1 = v.fastRetry();
+        if (v1 != null) {
+            out.name("fast_retry");
+            com.watchtower15.internal.generated.ServicesCreateRunFastRetryCodec.INSTANCE.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -42,7 +42,7 @@ public final class CustomMetricsSummary {
 
     /** Whether the metric has samples to summarise: false while it awaits approval. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** The average value; null when the window holds no sample. */
@@ -97,7 +97,7 @@ public final class CustomMetricsSummary {
 
     /** True when the window is longer than 31 days and was read from the daily summaries the platform keeps (whole UTC days up to the start of yesterday) and the samples for the rest; false when it was read from the samples. */
     public boolean rolledUp() {
-        return rolledUp;
+        return rolledUp == null ? false : rolledUp;
     }
 
     /** The number of samples in the window; null when it holds none. */

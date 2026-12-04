@@ -42,8 +42,11 @@ public final class DomainsUptimeCodec implements com.watchtower15.internal.json.
             out.name("buckets");
             com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsUptimeBucketsItemCodec.INSTANCE).write(out, v0.get());
         }
-        out.name("endpoints");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsUptimeEndpointsItemCodec.INSTANCE).write(out, v.endpoints());
+        java.util.List<com.watchtower15.api.models.DomainsUptimeEndpointsItem> v1 = v.endpoints();
+        if (v1 != null) {
+            out.name("endpoints");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsUptimeEndpointsItemCodec.INSTANCE).write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

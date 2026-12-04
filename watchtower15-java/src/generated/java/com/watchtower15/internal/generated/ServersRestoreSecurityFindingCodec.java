@@ -88,35 +88,56 @@ public final class ServersRestoreSecurityFindingCodec implements com.watchtower1
             out.name("dismissal");
             com.watchtower15.internal.generated.ServersRestoreSecurityFindingDismissalCodec.INSTANCE.write(out, v0.get());
         }
-        out.name("history");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersRestoreSecurityFindingHistoryItemCodec.INSTANCE).write(out, v.history());
+        java.util.List<com.watchtower15.api.models.ServersRestoreSecurityFindingHistoryItem> v1 = v.history();
+        if (v1 != null) {
+            out.name("history");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersRestoreSecurityFindingHistoryItemCodec.INSTANCE).write(out, v1);
+        }
         java.util.Optional<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v2 = v.indicator();
         if (v2.isPresent()) {
             out.name("indicator");
             com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v2.get());
         }
-        out.name("kind");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Kind::of).write(out, v.kind());
-        out.name("location");
-        com.watchtower15.internal.generated.ServersRestoreSecurityFindingLocationCodec.INSTANCE.write(out, v.location());
+        com.watchtower15.api.models.Kind v3 = v.kind();
+        if (v3 != null) {
+            out.name("kind");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Kind::of).write(out, v3);
+        }
+        com.watchtower15.api.models.ServersRestoreSecurityFindingLocation v4 = v.location();
+        if (v4 != null) {
+            out.name("location");
+            com.watchtower15.internal.generated.ServersRestoreSecurityFindingLocationCodec.INSTANCE.write(out, v4);
+        }
         java.util.Optional<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v5 = v.posture();
         if (v5.isPresent()) {
             out.name("posture");
             com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v5.get());
         }
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
+        java.lang.String v6 = v.severity();
+        if (v6 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.lang.String> v7 = v.source();
         if (v7.isPresent()) {
             out.name("source");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("title");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.title());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v8 = v.status();
+        if (v8 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
+        java.lang.String v9 = v.title();
+        if (v9 != null) {
+            out.name("title");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
+        java.lang.String v10 = v.uuid();
+        if (v10 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         java.util.Optional<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v11 = v.vulnerability();
         if (v11.isPresent()) {
             out.name("vulnerability");

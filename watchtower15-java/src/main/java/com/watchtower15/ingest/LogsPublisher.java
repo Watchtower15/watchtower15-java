@@ -10,8 +10,6 @@ import com.watchtower15.internal.json.JacksonWriter;
 import com.watchtower15.internal.json.Json;
 import java.io.IOException;
 import java.io.StringWriter;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
@@ -22,8 +20,6 @@ public final class LogsPublisher {
     public static final int MAX_TEXT_BYTES = (int) House.CAPS_MESSAGE_BYTES;
 
     private static final String PATH = "/api/log-sources/ingest";
-    private static final DateTimeFormatter AT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC);
 
     private final Sender sender;
 
@@ -99,7 +95,7 @@ public final class LogsPublisher {
             out.stringValue(Utf8.cut(line.message(), MAX_TEXT_BYTES));
             if (line.loggedAt() != null) {
                 out.name("logged_at");
-                out.stringValue(AT.format(line.loggedAt()));
+                out.longValue(line.loggedAt().toEpochMilli());
             }
             if (line.logLevel() != null) {
                 out.name("log_level");

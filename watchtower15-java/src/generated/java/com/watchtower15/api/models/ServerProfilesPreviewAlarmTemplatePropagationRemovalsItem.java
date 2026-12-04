@@ -28,7 +28,7 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationRemovalsItem {
 
     /** How many open incidents the removal would resolve. */
     public long openIncidentsResolved() {
-        return openIncidentsResolved;
+        return openIncidentsResolved == null ? 0L : openIncidentsResolved;
     }
 
     /** Always <code>remove</code>. */
@@ -43,12 +43,12 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationRemovalsItem {
 
     /** How many servers keep their alarm because it was edited by hand. */
     public long serversKeptOverridden() {
-        return serversKeptOverridden;
+        return serversKeptOverridden == null ? 0L : serversKeptOverridden;
     }
 
     /** How many servers' alarms would be removed. */
     public long serversRemoved() {
-        return serversRemoved;
+        return serversRemoved == null ? 0L : serversRemoved;
     }
 
     /** The properties the SDK does not know, as received. */

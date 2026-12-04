@@ -61,8 +61,11 @@ public final class ServersSecurityFindingHistoryItemCodec implements com.watchto
             out.name("context");
             com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v1.get());
         }
-        out.name("event");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.event());
+        java.lang.String v2 = v.event();
+        if (v2 != null) {
+            out.name("event");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.time.Instant> v3 = v.occurredAt();
         if (v3.isPresent()) {
             out.name("occurred_at");

@@ -49,7 +49,7 @@ public final class ServerProfilesUpdateIndicatorPolicy {
 
     /** Whether that day has passed; the policy stays in force. */
     public boolean reviewDue() {
-        return reviewDue;
+        return reviewDue == null ? false : reviewDue;
     }
 
     /** The day the policy is looked at again, <code>YYYY-MM-DD</code>. */

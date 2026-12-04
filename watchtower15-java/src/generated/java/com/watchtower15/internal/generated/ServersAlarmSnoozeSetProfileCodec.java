@@ -50,10 +50,16 @@ public final class ServersAlarmSnoozeSetProfileCodec implements com.watchtower15
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersAlarmSnoozeSetProfile v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("reason");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.reason());
+        java.lang.String v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        com.watchtower15.JsonValue v1 = v.reason();
+        if (v1 != null) {
+            out.name("reason");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v1);
+        }
         java.util.Optional<java.time.Instant> v2 = v.setAt();
         if (v2.isPresent()) {
             out.name("set_at");
@@ -64,8 +70,11 @@ public final class ServersAlarmSnoozeSetProfileCodec implements com.watchtower15
             out.name("until");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.uuid();
+        if (v4 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

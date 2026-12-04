@@ -57,8 +57,11 @@ public final class ServicesTestParameters2Codec implements com.watchtower15.inte
             out.name("requested_at");
             com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v1.get());
         }
-        out.name("results");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.results());
+        java.util.List<java.lang.String> v2 = v.results();
+        if (v2 != null) {
+            out.name("results");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v2);
+        }
         out.name("status");
         out.stringValue("none");
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

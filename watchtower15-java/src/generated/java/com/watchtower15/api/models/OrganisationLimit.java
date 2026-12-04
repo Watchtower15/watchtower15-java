@@ -20,7 +20,7 @@ public final class OrganisationLimit {
 
     /** What is used of it now. */
     public double used() {
-        return used;
+        return used == null ? 0d : used;
     }
 
     /** The properties the SDK does not know, as received. */

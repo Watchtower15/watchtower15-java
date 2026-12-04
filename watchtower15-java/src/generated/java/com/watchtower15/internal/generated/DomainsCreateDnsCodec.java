@@ -42,8 +42,11 @@ public final class DomainsCreateDnsCodec implements com.watchtower15.internal.js
             out.name("checked_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0.get());
         }
-        out.name("records");
-        com.watchtower15.internal.generated.DomainsCreateDnsRecordsCodec.INSTANCE.write(out, v.records());
+        com.watchtower15.api.models.DomainsCreateDnsRecords v1 = v.records();
+        if (v1 != null) {
+            out.name("records");
+            com.watchtower15.internal.generated.DomainsCreateDnsRecordsCodec.INSTANCE.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

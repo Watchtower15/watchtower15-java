@@ -24,12 +24,12 @@ public final class AlarmPoliciesCreateCritical {
 
     /** Whether every alarm channel of the organisation is notified for a critical incident. */
     public boolean allChannels() {
-        return allChannels;
+        return allChannels == null ? false : allChannels;
     }
 
     /** Whether every contact group of the organisation is notified for a critical incident. */
     public boolean allGroups() {
-        return allGroups;
+        return allGroups == null ? false : allGroups;
     }
 
     /** The ways every group member is reached for a critical incident when <code>critical.all_groups</code> is on. */
@@ -39,7 +39,7 @@ public final class AlarmPoliciesCreateCritical {
 
     /** Whether every user of the organisation is notified for a critical incident. */
     public boolean allUsers() {
-        return allUsers;
+        return allUsers == null ? false : allUsers;
     }
 
     /** The ways every user is reached for a critical incident when <code>critical.all_users</code> is on. */

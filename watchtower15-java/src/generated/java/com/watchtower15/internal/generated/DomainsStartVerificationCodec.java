@@ -123,8 +123,11 @@ public final class DomainsStartVerificationCodec implements com.watchtower15.int
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DomainsStartVerification v) {
         out.beginObject();
-        out.name("apex");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.apex());
+        java.lang.String v0 = v.apex();
+        if (v0 != null) {
+            out.name("apex");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.time.Instant> v1 = v.authorisedAt();
         if (v1.isPresent()) {
             out.name("authorised_at");
@@ -137,8 +140,11 @@ public final class DomainsStartVerificationCodec implements com.watchtower15.int
         }
         out.name("consecutive_absent");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.consecutiveAbsent());
-        out.name("covers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsStartVerificationCoversItemCodec.INSTANCE).write(out, v.covers());
+        java.util.List<com.watchtower15.api.models.DomainsStartVerificationCoversItem> v4 = v.covers();
+        if (v4 != null) {
+            out.name("covers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsStartVerificationCoversItemCodec.INSTANCE).write(out, v4);
+        }
         java.util.Optional<java.time.Instant> v5 = v.firstVerifiedAt();
         if (v5.isPresent()) {
             out.name("first_verified_at");
@@ -169,8 +175,11 @@ public final class DomainsStartVerificationCodec implements com.watchtower15.int
             out.name("recheck_until");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v10.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v11 = v.status();
+        if (v11 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         java.util.Optional<java.lang.String> v12 = v.termsVersion();
         if (v12.isPresent()) {
             out.name("terms_version");

@@ -30,8 +30,11 @@ public final class ServerProfilesAlarmTemplatesMetaCodec implements com.watchtow
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServerProfilesAlarmTemplatesMeta v) {
         out.beginObject();
-        out.name("profile");
-        com.watchtower15.internal.generated.ServerProfilesAlarmTemplatesMetaProfileCodec.INSTANCE.write(out, v.profile());
+        com.watchtower15.api.models.ServerProfilesAlarmTemplatesMetaProfile v0 = v.profile();
+        if (v0 != null) {
+            out.name("profile");
+            com.watchtower15.internal.generated.ServerProfilesAlarmTemplatesMetaProfileCodec.INSTANCE.write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

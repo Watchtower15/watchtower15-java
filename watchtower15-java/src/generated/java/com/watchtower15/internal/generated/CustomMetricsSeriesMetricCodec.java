@@ -46,19 +46,31 @@ public final class CustomMetricsSeriesMetricCodec implements com.watchtower15.in
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.CustomMetricsSeriesMetric v) {
         out.beginObject();
-        out.name("metric_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricKey());
-        out.name("metric_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricType());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v0 = v.metricKey();
+        if (v0 != null) {
+            out.name("metric_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.metricType();
+        if (v1 != null) {
+            out.name("metric_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.unit();
         if (v3.isPresent()) {
             out.name("unit");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.uuid();
+        if (v4 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

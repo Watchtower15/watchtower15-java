@@ -36,12 +36,21 @@ public final class TagsCreateCodec implements com.watchtower15.internal.json.Cod
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.TagsCreate v) {
         out.beginObject();
-        out.name("group");
-        com.watchtower15.internal.generated.TagsCreateGroupCodec.INSTANCE.write(out, v.group());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        com.watchtower15.api.models.TagsCreateGroup v0 = v.group();
+        if (v0 != null) {
+            out.name("group");
+            com.watchtower15.internal.generated.TagsCreateGroupCodec.INSTANCE.write(out, v0);
+        }
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.uuid();
+        if (v2 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

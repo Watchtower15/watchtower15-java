@@ -91,17 +91,26 @@ public final class ServicesTestRunsViewCodec implements com.watchtower15.interna
             out.name("requested_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        out.name("result");
-        com.watchtower15.internal.generated.ServicesTestRunsViewResultCodec.INSTANCE.write(out, v.result());
+        com.watchtower15.api.models.ServicesTestRunsViewResult v4 = v.result();
+        if (v4 != null) {
+            out.name("result");
+            com.watchtower15.internal.generated.ServicesTestRunsViewResultCodec.INSTANCE.write(out, v4);
+        }
         java.util.Optional<com.watchtower15.api.models.ServicesTestRunsViewRun> v5 = v.run();
         if (v5.isPresent()) {
             out.name("run");
             com.watchtower15.internal.generated.ServicesTestRunsViewRunCodec.INSTANCE.write(out, v5.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v6 = v.status();
+        if (v6 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
+        java.lang.String v7 = v.uuid();
+        if (v7 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

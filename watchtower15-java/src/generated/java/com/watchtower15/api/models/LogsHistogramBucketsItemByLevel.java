@@ -30,47 +30,47 @@ public final class LogsHistogramBucketsItemByLevel {
 
     /** The number of lines at the <code>alert</code> level. */
     public long alert() {
-        return alert;
+        return alert == null ? 0L : alert;
     }
 
     /** The number of lines at the <code>critical</code> level. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** The number of lines at the <code>debug</code> level. */
     public long debug() {
-        return debug;
+        return debug == null ? 0L : debug;
     }
 
     /** The number of lines at the <code>emergency</code> level. */
     public long emergency() {
-        return emergency;
+        return emergency == null ? 0L : emergency;
     }
 
     /** The number of lines at the <code>error</code> level. */
     public long error() {
-        return error;
+        return error == null ? 0L : error;
     }
 
     /** The number of lines at the <code>info</code> level. */
     public long info() {
-        return info;
+        return info == null ? 0L : info;
     }
 
     /** The number of lines at the <code>notice</code> level. */
     public long notice() {
-        return notice;
+        return notice == null ? 0L : notice;
     }
 
     /** The lines with no level, and any level outside the eight. */
     public long unknown() {
-        return unknown;
+        return unknown == null ? 0L : unknown;
     }
 
     /** The number of lines at the <code>warning</code> level. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

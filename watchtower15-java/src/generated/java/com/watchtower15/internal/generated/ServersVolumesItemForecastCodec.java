@@ -149,8 +149,11 @@ public final class ServersVolumesItemForecastCodec implements com.watchtower15.i
             out.name("capacity_bytes");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v0.get());
         }
-        out.name("computed_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.computedAt());
+        java.time.Instant v1 = v.computedAt();
+        if (v1 != null) {
+            out.name("computed_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         java.util.Optional<java.lang.Double> v2 = v.criticalPercent();
         if (v2.isPresent()) {
             out.name("critical_percent");
@@ -215,8 +218,11 @@ public final class ServersVolumesItemForecastCodec implements com.watchtower15.i
             out.name("segment_started_on");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v15.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v16 = v.status();
+        if (v16 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+        }
         java.util.Optional<java.lang.Long> v17 = v.usedBytes();
         if (v17.isPresent()) {
             out.name("used_bytes");

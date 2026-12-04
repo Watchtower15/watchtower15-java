@@ -143,8 +143,11 @@ public final class CustomMetricsSummaryCodec implements com.watchtower15.interna
             out.name("max");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v5.get());
         }
-        out.name("metric");
-        com.watchtower15.internal.generated.CustomMetricsSummaryMetricCodec.INSTANCE.write(out, v.metric());
+        com.watchtower15.api.models.CustomMetricsSummaryMetric v6 = v.metric();
+        if (v6 != null) {
+            out.name("metric");
+            com.watchtower15.internal.generated.CustomMetricsSummaryMetricCodec.INSTANCE.write(out, v6);
+        }
         java.util.Optional<java.lang.Double> v7 = v.min();
         if (v7.isPresent()) {
             out.name("min");
@@ -177,8 +180,11 @@ public final class CustomMetricsSummaryCodec implements com.watchtower15.interna
             out.name("sum");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v13.get());
         }
-        out.name("window");
-        com.watchtower15.internal.generated.CustomMetricsSummaryWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.CustomMetricsSummaryWindow v14 = v.window();
+        if (v14 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.CustomMetricsSummaryWindowCodec.INSTANCE.write(out, v14);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

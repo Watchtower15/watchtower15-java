@@ -71,12 +71,12 @@ public final class AlarmRulesListItem {
 
     /** Whether an alarm on this rule may set its own consecutive counts. */
     public boolean consecutiveConfigurable() {
-        return consecutiveConfigurable;
+        return consecutiveConfigurable == null ? false : consecutiveConfigurable;
     }
 
     /** The default number of consecutive evaluations before a critical. */
     public long criticalConsecutiveFailuresCount() {
-        return criticalConsecutiveFailuresCount;
+        return criticalConsecutiveFailuresCount == null ? 0L : criticalConsecutiveFailuresCount;
     }
 
     /** The default critical threshold; null when the rule has none. */
@@ -96,7 +96,7 @@ public final class AlarmRulesListItem {
 
     /** Whether a new resource of this type gets an alarm on this rule by default, when its server or profile has no alarm templates. False for every volume, port and unit rule. */
     public boolean isDefault() {
-        return isDefault;
+        return isDefault == null ? false : isDefault;
     }
 
     /** The rule's name. */
@@ -106,12 +106,12 @@ public final class AlarmRulesListItem {
 
     /** Whether an alarm on this rule notifies when acknowledged, by default. */
     public boolean notifyOnAcknowledge() {
-        return notifyOnAcknowledge;
+        return notifyOnAcknowledge == null ? false : notifyOnAcknowledge;
     }
 
     /** Whether an alarm on this rule notifies when resolved, by default. */
     public boolean notifyOnResolve() {
-        return notifyOnResolve;
+        return notifyOnResolve == null ? false : notifyOnResolve;
     }
 
     /** The rule's slug: pass it as <code>rule_slug</code> to create an alarm. */
@@ -121,7 +121,7 @@ public final class AlarmRulesListItem {
 
     /** Whether an alarm on this rule clears itself when the condition ends (it sends no resolve notification). */
     public boolean selfResolving() {
-        return selfResolving;
+        return selfResolving == null ? false : selfResolving;
     }
 
     /** The aggregations an alarm on this rule may use; empty when the rule takes none. */
@@ -131,7 +131,7 @@ public final class AlarmRulesListItem {
 
     /** Whether an alarm on this rule may set a window. */
     public boolean supportsWindow() {
-        return supportsWindow;
+        return supportsWindow == null ? false : supportsWindow;
     }
 
     /** The unit of the thresholds; null when the rule has none. */
@@ -141,7 +141,7 @@ public final class AlarmRulesListItem {
 
     /** The default number of consecutive evaluations before a warning. */
     public long warningConsecutiveFailuresCount() {
-        return warningConsecutiveFailuresCount;
+        return warningConsecutiveFailuresCount == null ? 0L : warningConsecutiveFailuresCount;
     }
 
     /** The default warning threshold; null when the rule has none. */

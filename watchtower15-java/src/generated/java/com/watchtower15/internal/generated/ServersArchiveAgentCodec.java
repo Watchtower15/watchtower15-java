@@ -54,8 +54,11 @@ public final class ServersArchiveAgentCodec implements com.watchtower15.internal
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersArchiveAgent v) {
         out.beginObject();
-        out.name("capabilities");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.capabilities());
+        java.util.List<java.lang.String> v0 = v.capabilities();
+        if (v0 != null) {
+            out.name("capabilities");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.connectivityState();
         if (v1.isPresent()) {
             out.name("connectivity_state");
@@ -66,8 +69,11 @@ public final class ServersArchiveAgentCodec implements com.watchtower15.internal
             out.name("last_seen_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v3 = v.status();
+        if (v3 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<java.lang.String> v4 = v.version();
         if (v4.isPresent()) {
             out.name("version");

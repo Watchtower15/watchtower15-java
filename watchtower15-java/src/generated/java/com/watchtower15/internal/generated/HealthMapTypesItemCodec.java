@@ -83,8 +83,11 @@ public final class HealthMapTypesItemCodec implements com.watchtower15.internal.
             out.name("total");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v4.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v5 = v.type();
+        if (v5 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

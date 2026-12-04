@@ -20,7 +20,7 @@ public final class AuditActionsListItemSubject {
 
     /** Whether the resource has since been deleted. */
     public boolean deleted() {
-        return deleted;
+        return deleted == null ? false : deleted;
     }
 
     /** The resource's name. */

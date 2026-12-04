@@ -41,7 +41,7 @@ public final class ServersSecurityFindingsItemIndicator {
 
     /** Whether the finding is dismissed. */
     public boolean dismissed() {
-        return dismissed;
+        return dismissed == null ? false : dismissed;
     }
 
     /** The vulnerability's EPSS score, from 0 to 1; null when it has none and for the other kinds. */
@@ -61,7 +61,7 @@ public final class ServersSecurityFindingsItemIndicator {
 
     /** Whether the vulnerability is in the CISA Known Exploited Vulnerabilities catalogue; false for the other kinds. */
     public boolean kev() {
-        return kev;
+        return kev == null ? false : kev;
     }
 
     /** The CVE ids of the vulnerability that are in the CISA Known Exploited Vulnerabilities catalogue, the first 16 stored, in stored order (an ALAS, GHSA or USN finding's <code>title</code> hides them); <code>[]</code> when none is, and for the other kinds. The single-finding read has the full list. */
@@ -71,7 +71,7 @@ public final class ServersSecurityFindingsItemIndicator {
 
     /** Whether more than 16 known-exploited CVE ids are stored; false for the other kinds. */
     public boolean kevIdsTruncated() {
-        return kevIdsTruncated;
+        return kevIdsTruncated == null ? false : kevIdsTruncated;
     }
 
     /** The key of a posture check or of a compromise indicator; null for a vulnerability. */

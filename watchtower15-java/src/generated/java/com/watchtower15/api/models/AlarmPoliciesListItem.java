@@ -29,17 +29,17 @@ public final class AlarmPoliciesListItem {
 
     /** Whether every alarm channel of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allChannels() {
-        return allChannels;
+        return allChannels == null ? false : allChannels;
     }
 
     /** Whether every contact group of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allGroups() {
-        return allGroups;
+        return allGroups == null ? false : allGroups;
     }
 
     /** Whether every user of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allUsers() {
-        return allUsers;
+        return allUsers == null ? false : allUsers;
     }
 
     /** The routing for critical incidents, while <code>critical_uses_warning</code> is false: the three switches and how many users, alarm channels and contact groups it notifies by name for a critical incident. */
@@ -49,12 +49,12 @@ public final class AlarmPoliciesListItem {
 
     /** Whether critical incidents use the same routing as warning ones. While true, <code>critical</code> is null. */
     public boolean criticalUsesWarning() {
-        return criticalUsesWarning;
+        return criticalUsesWarning == null ? false : criticalUsesWarning;
     }
 
     /** Whether this is the organisation's default policy, which cannot be deleted. */
     public boolean default_() {
-        return default_;
+        return default_ == null ? false : default_;
     }
 
     /** The policy's name. */
@@ -64,7 +64,7 @@ public final class AlarmPoliciesListItem {
 
     /** How many users, alarm channels and contact groups the policy notifies by name for a warning incident (and for a critical one while <code>critical_uses_warning</code> is true). */
     public long notifiesCount() {
-        return notifiesCount;
+        return notifiesCount == null ? 0L : notifiesCount;
     }
 
     /** The policy's uuid. */

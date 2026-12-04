@@ -47,8 +47,11 @@ public final class ServersContainersMetaCodec implements com.watchtower15.intern
             out.name("running_set");
             com.watchtower15.internal.generated.ServersContainersMetaRunningSetCodec.INSTANCE.write(out, v1.get());
         }
-        out.name("server");
-        com.watchtower15.internal.generated.ServersContainersMetaServerCodec.INSTANCE.write(out, v.server());
+        com.watchtower15.api.models.ServersContainersMetaServer v2 = v.server();
+        if (v2 != null) {
+            out.name("server");
+            com.watchtower15.internal.generated.ServersContainersMetaServerCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

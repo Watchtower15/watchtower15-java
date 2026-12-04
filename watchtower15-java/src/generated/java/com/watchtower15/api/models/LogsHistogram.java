@@ -23,7 +23,7 @@ public final class LogsHistogram {
 
     /** The width of a bucket, in whole seconds. */
     public long stepSeconds() {
-        return stepSeconds;
+        return stepSeconds == null ? 0L : stepSeconds;
     }
 
     /** The time window the lines were counted in; a window that ended in the future ends now. */

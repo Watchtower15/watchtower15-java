@@ -74,8 +74,11 @@ public final class DatabasesStorageCodec implements com.watchtower15.internal.js
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesStorage v) {
         out.beginObject();
-        out.name("ceiling");
-        com.watchtower15.internal.generated.DatabasesStorageCeilingCodec.INSTANCE.write(out, v.ceiling());
+        com.watchtower15.api.models.DatabasesStorageCeiling v0 = v.ceiling();
+        if (v0 != null) {
+            out.name("ceiling");
+            com.watchtower15.internal.generated.DatabasesStorageCeilingCodec.INSTANCE.write(out, v0);
+        }
         java.util.Optional<java.lang.Long> v1 = v.daysToFull();
         if (v1.isPresent()) {
             out.name("days_to_full");
@@ -96,17 +99,26 @@ public final class DatabasesStorageCodec implements com.watchtower15.internal.js
             out.name("measured_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
         }
-        out.name("projections");
-        com.watchtower15.internal.generated.DatabasesStorageProjectionsCodec.INSTANCE.write(out, v.projections());
-        out.name("schemas");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesStorageSchemasItemCodec.INSTANCE).write(out, v.schemas());
+        com.watchtower15.api.models.DatabasesStorageProjections v5 = v.projections();
+        if (v5 != null) {
+            out.name("projections");
+            com.watchtower15.internal.generated.DatabasesStorageProjectionsCodec.INSTANCE.write(out, v5);
+        }
+        java.util.List<com.watchtower15.api.models.DatabasesStorageSchemasItem> v6 = v.schemas();
+        if (v6 != null) {
+            out.name("schemas");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesStorageSchemasItemCodec.INSTANCE).write(out, v6);
+        }
         java.util.Optional<java.lang.Long> v7 = v.sizeBytes();
         if (v7.isPresent()) {
             out.name("size_bytes");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v7.get());
         }
-        out.name("tables");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesStorageTablesItemCodec.INSTANCE).write(out, v.tables());
+        java.util.List<com.watchtower15.api.models.DatabasesStorageTablesItem> v8 = v.tables();
+        if (v8 != null) {
+            out.name("tables");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesStorageTablesItemCodec.INSTANCE).write(out, v8);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

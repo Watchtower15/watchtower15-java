@@ -87,8 +87,11 @@ public final class ServersOsUpdatesPackagesItemCodec implements com.watchtower15
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersOsUpdatesPackagesItem v) {
         out.beginObject();
-        out.name("advisories");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersOsUpdatesPackagesItemAdvisoriesItemCodec.INSTANCE).write(out, v.advisories());
+        java.util.List<com.watchtower15.api.models.ServersOsUpdatesPackagesItemAdvisoriesItem> v0 = v.advisories();
+        if (v0 != null) {
+            out.name("advisories");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersOsUpdatesPackagesItemAdvisoriesItemCodec.INSTANCE).write(out, v0);
+        }
         java.util.Optional<java.lang.Boolean> v1 = v.advisoriesTruncated();
         if (v1.isPresent()) {
             out.name("advisories_truncated");
@@ -99,14 +102,26 @@ public final class ServersOsUpdatesPackagesItemCodec implements com.watchtower15
             out.name("advisory");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("arch");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.arch());
-        out.name("available_version");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.availableVersion());
-        out.name("current_version");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.currentVersion());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v3 = v.arch();
+        if (v3 != null) {
+            out.name("arch");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        java.lang.String v4 = v.availableVersion();
+        if (v4 != null) {
+            out.name("available_version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.currentVersion();
+        if (v5 != null) {
+            out.name("current_version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.name();
+        if (v6 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.lang.Boolean> v7 = v.onlyAtLatest();
         if (v7.isPresent()) {
             out.name("only_at_latest");

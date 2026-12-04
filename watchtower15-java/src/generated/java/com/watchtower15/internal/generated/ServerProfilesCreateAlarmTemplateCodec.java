@@ -135,17 +135,26 @@ public final class ServerProfilesCreateAlarmTemplateCodec implements com.watchto
             out.name("aggregation");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("alarm_policies");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesCreateAlarmTemplateAlarmPoliciesItemCodec.INSTANCE).write(out, v.alarmPolicies());
+        java.util.List<com.watchtower15.api.models.ServerProfilesCreateAlarmTemplateAlarmPoliciesItem> v2 = v.alarmPolicies();
+        if (v2 != null) {
+            out.name("alarm_policies");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesCreateAlarmTemplateAlarmPoliciesItemCodec.INSTANCE).write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.alarmType();
         if (v3.isPresent()) {
             out.name("alarm_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("classification");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.classification());
-        out.name("comparison_operator");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.comparisonOperator());
+        java.lang.String v4 = v.classification();
+        if (v4 != null) {
+            out.name("classification");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.comparisonOperator();
+        if (v5 != null) {
+            out.name("comparison_operator");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         out.name("critical_consecutive_failures_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.criticalConsecutiveFailuresCount());
         java.util.Optional<java.lang.Double> v7 = v.criticalThreshold();
@@ -165,18 +174,27 @@ public final class ServerProfilesCreateAlarmTemplateCodec implements com.watchto
         }
         out.name("inherited_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.inheritedCount());
-        out.name("metric_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricName());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v11 = v.metricName();
+        if (v11 != null) {
+            out.name("metric_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
+        java.lang.String v12 = v.name();
+        if (v12 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         out.name("notify_on_acknowledge");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.notifyOnAcknowledge());
         out.name("notify_on_resolve");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.notifyOnResolve());
         out.name("overridden_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.overriddenCount());
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleSlug());
+        java.lang.String v16 = v.ruleSlug();
+        if (v16 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+        }
         out.name("self_resolving");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.selfResolving());
         java.util.Optional<java.lang.String> v18 = v.unit();
@@ -184,8 +202,11 @@ public final class ServerProfilesCreateAlarmTemplateCodec implements com.watchto
             out.name("unit");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v18.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v19 = v.uuid();
+        if (v19 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
         out.name("warning_consecutive_failures_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.warningConsecutiveFailuresCount());
         java.util.Optional<java.lang.Double> v21 = v.warningThreshold();

@@ -24,7 +24,7 @@ public final class IncidentsResolve {
 
     /** Whether this call changed the status: false for an incident that was already resolved. */
     public boolean changed() {
-        return changed;
+        return changed == null ? false : changed;
     }
 
     /** Null when <code>changed</code> is false. <code>accepted</code>: WatchTower15 accepted the change, and the alarm returns only when the port or service comes back and stops again. <code>checked_again</code>: the next alarm pass opens a new incident if the condition still holds. */

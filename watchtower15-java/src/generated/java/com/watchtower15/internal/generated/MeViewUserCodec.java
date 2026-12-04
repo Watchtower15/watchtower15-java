@@ -46,19 +46,31 @@ public final class MeViewUserCodec implements com.watchtower15.internal.json.Cod
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.MeViewUser v) {
         out.beginObject();
-        out.name("account_type");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.AccountType::of).write(out, v.accountType());
-        out.name("email");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.email());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        com.watchtower15.api.models.AccountType v0 = v.accountType();
+        if (v0 != null) {
+            out.name("account_type");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.AccountType::of).write(out, v0);
+        }
+        java.lang.String v1 = v.email();
+        if (v1 != null) {
+            out.name("email");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.util.List<com.watchtower15.api.models.MeViewUserRolesItem>> v3 = v.roles();
         if (v3.isPresent()) {
             out.name("roles");
             com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MeViewUserRolesItemCodec.INSTANCE).write(out, v3.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.uuid();
+        if (v4 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

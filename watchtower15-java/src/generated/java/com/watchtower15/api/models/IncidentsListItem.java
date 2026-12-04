@@ -108,7 +108,7 @@ public final class IncidentsListItem {
 
     /** Whether the system resolved it (the condition cleared), not a person. */
     public boolean resolvedBySystem() {
-        return resolvedBySystem;
+        return resolvedBySystem == null ? false : resolvedBySystem;
     }
 
     /** The alarm's own name, which tells apart two alarms on one metric. */

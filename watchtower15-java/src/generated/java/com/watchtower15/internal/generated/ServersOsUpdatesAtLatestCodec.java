@@ -150,8 +150,11 @@ public final class ServersOsUpdatesAtLatestCodec implements com.watchtower15.int
         }
         out.name("stale");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.stale());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v10 = v.status();
+        if (v10 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         java.util.Optional<java.lang.Long> v11 = v.updatesSecurity();
         if (v11.isPresent()) {
             out.name("updates_security");

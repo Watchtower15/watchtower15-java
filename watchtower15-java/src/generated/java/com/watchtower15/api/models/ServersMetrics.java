@@ -65,7 +65,7 @@ public final class ServersMetrics {
 
     /** The width of one step in seconds: a point is the aggregate of a step. */
     public long stepSeconds() {
-        return stepSeconds;
+        return stepSeconds == null ? 0L : stepSeconds;
     }
 
     /** The window the series cover. */

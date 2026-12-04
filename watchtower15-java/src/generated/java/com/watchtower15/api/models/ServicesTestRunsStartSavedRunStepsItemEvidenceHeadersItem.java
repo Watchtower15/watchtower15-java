@@ -27,7 +27,7 @@ public final class ServicesTestRunsStartSavedRunStepsItemEvidenceHeadersItem {
 
     /** True when the value is never kept (a cookie, a token, an authorization header). */
     public boolean withheld() {
-        return withheld;
+        return withheld == null ? false : withheld;
     }
 
     /** The properties the SDK does not know, as received. */

@@ -24,7 +24,7 @@ public final class DatabasesCoverage {
 
     /** Whether coverage could be measured: false when the data store did not answer, in which case there is no share and no band. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** Every band of the window where data is missing or accounted for, in time order. */
@@ -34,12 +34,12 @@ public final class DatabasesCoverage {
 
     /** The expected minutes in which data arrived. */
     public long coveredMinutes() {
-        return coveredMinutes;
+        return coveredMinutes == null ? 0L : coveredMinutes;
     }
 
     /** The minutes in which the database should have reported: paused and no-collector time is left out. */
     public long expectedMinutes() {
-        return expectedMinutes;
+        return expectedMinutes == null ? 0L : expectedMinutes;
     }
 
     /** The covered share of the time the database should have reported, from 0 to 1; null when nothing was expected yet (the database has not connected) or coverage is unavailable. */

@@ -36,8 +36,11 @@ public final class OrganisationViewLimitsApiCodec implements com.watchtower15.in
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.OrganisationViewLimitsApi v) {
         out.beginObject();
-        out.name("per_day");
-        com.watchtower15.internal.generated.OrganisationViewLimitsApiPerDayCodec.INSTANCE.write(out, v.perDay());
+        com.watchtower15.api.models.OrganisationViewLimitsApiPerDay v0 = v.perDay();
+        if (v0 != null) {
+            out.name("per_day");
+            com.watchtower15.internal.generated.OrganisationViewLimitsApiPerDayCodec.INSTANCE.write(out, v0);
+        }
         out.name("per_key_per_minute");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.perKeyPerMinute());
         out.name("per_organisation_per_minute");

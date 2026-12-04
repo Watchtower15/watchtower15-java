@@ -45,7 +45,7 @@ public final class DomainsUpdateRegistration {
 
     /** Whether the registration has expired. */
     public boolean isExpired() {
-        return isExpired;
+        return isExpired == null ? false : isExpired;
     }
 
     /** The domain's name servers, one per item. */

@@ -33,8 +33,11 @@ public final class DatabasesCollectorsCodec implements com.watchtower15.internal
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCollectors v) {
         out.beginObject();
-        out.name("collectors");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemCodec.INSTANCE).write(out, v.collectors());
+        java.util.List<com.watchtower15.api.models.DatabasesCollectorsCollectorsItem> v0 = v.collectors();
+        if (v0 != null) {
+            out.name("collectors");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemCodec.INSTANCE).write(out, v0);
+        }
         out.name("lease_epoch");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.leaseEpoch());
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

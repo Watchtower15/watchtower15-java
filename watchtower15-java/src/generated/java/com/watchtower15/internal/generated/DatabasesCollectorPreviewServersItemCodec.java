@@ -74,15 +74,21 @@ public final class DatabasesCollectorPreviewServersItemCodec implements com.watc
             out.name("excluded_because");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v4 = v.name();
+        if (v4 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.String> v5 = v.role();
         if (v5.isPresent()) {
             out.name("role");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v6 = v.uuid();
+        if (v6 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

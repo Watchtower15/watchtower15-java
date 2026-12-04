@@ -45,12 +45,12 @@ public final class ServicesRunsListItem {
 
     /** How many times the run was tried: 1 plus its fast retries. */
     public long attempts() {
-        return attempts;
+        return attempts == null ? 0L : attempts;
     }
 
     /** The time budget of the run, in milliseconds. */
     public long budgetMs() {
-        return budgetMs;
+        return budgetMs == null ? 0L : budgetMs;
     }
 
     /** The server that ran the run. */
@@ -65,12 +65,12 @@ public final class ServicesRunsListItem {
 
     /** How long the whole run took, in milliseconds. */
     public long durationMs() {
-        return durationMs;
+        return durationMs == null ? 0L : durationMs;
     }
 
     /** Whether this run is one the service keeps for ten years: the first failed run of a streak, one an hour while it lasts and the recovery. */
     public boolean eventful() {
-        return eventful;
+        return eventful == null ? false : eventful;
     }
 
     /** Why that step failed, a short name such as <code>timeout</code> or <code>assertion_failed</code>; null when none did. */
@@ -110,7 +110,7 @@ public final class ServicesRunsListItem {
 
     /** How many steps ran: every step but the ones skipped. */
     public long stepsRun() {
-        return stepsRun;
+        return stepsRun == null ? 0L : stepsRun;
     }
 
     /** <code>scheduled</code> for a run on the service's own schedule, <code>probe</code> for a run asked for by a probe or a standby collector. */
@@ -120,7 +120,7 @@ public final class ServicesRunsListItem {
 
     /** The number of that version, 1 for the first. */
     public long version() {
-        return version;
+        return version == null ? 0L : version;
     }
 
     /** The uuid of the service's saved version that this run ran. */

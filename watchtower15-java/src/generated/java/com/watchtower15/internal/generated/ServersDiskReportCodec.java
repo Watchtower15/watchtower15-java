@@ -44,8 +44,11 @@ public final class ServersDiskReportCodec implements com.watchtower15.internal.j
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersDiskReport v) {
         out.beginObject();
-        out.name("report");
-        com.watchtower15.internal.generated.ServersDiskReportReportCodec.INSTANCE.write(out, v.report());
+        com.watchtower15.api.models.ServersDiskReportReport v0 = v.report();
+        if (v0 != null) {
+            out.name("report");
+            com.watchtower15.internal.generated.ServersDiskReportReportCodec.INSTANCE.write(out, v0);
+        }
         java.util.Optional<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v1 = v.snapshot();
         if (v1.isPresent()) {
             out.name("snapshot");

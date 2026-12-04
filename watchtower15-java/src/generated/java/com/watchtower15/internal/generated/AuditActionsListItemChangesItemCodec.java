@@ -48,20 +48,38 @@ public final class AuditActionsListItemChangesItemCodec implements com.watchtowe
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.AuditActionsListItemChangesItem v) {
         out.beginObject();
-        out.name("added");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.added());
+        com.watchtower15.JsonValue v0 = v.added();
+        if (v0 != null) {
+            out.name("added");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v0);
+        }
         out.name("changed");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.changed());
-        out.name("field");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.field());
-        out.name("label");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.label());
-        out.name("new");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.new_());
-        out.name("old");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.old());
-        out.name("removed");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.removed());
+        java.lang.String v2 = v.field();
+        if (v2 != null) {
+            out.name("field");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.lang.String v3 = v.label();
+        if (v3 != null) {
+            out.name("label");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        com.watchtower15.JsonValue v4 = v.new_();
+        if (v4 != null) {
+            out.name("new");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v4);
+        }
+        com.watchtower15.JsonValue v5 = v.old();
+        if (v5 != null) {
+            out.name("old");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v5);
+        }
+        com.watchtower15.JsonValue v6 = v.removed();
+        if (v6 != null) {
+            out.name("removed");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

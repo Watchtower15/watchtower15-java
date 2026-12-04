@@ -54,8 +54,11 @@ public final class ServersSecurityFindingLocationCodec implements com.watchtower
             out.name("image_ref");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("kind");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.kind());
+        java.lang.String v2 = v.kind();
+        if (v2 != null) {
+            out.name("kind");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

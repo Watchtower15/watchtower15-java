@@ -66,7 +66,7 @@ public final class DomainsCheckVerification {
 
     /** The number of lookups in a row that did not find the TXT record. */
     public long consecutiveAbsent() {
-        return consecutiveAbsent;
+        return consecutiveAbsent == null ? 0L : consecutiveAbsent;
     }
 
     /** The domains the apex covers. */

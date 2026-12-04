@@ -69,16 +69,31 @@ public final class ServicesVersionsViewCodec implements com.watchtower15.interna
             out.name("created_by");
             com.watchtower15.internal.generated.ServicesVersionsViewCreatedByCodec.INSTANCE.write(out, v1.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("run");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v.run());
-        out.name("steps");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.steps());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
-        out.name("variables");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.variables());
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.util.Map<java.lang.String, com.watchtower15.JsonValue> v3 = v.run();
+        if (v3 != null) {
+            out.name("run");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v3);
+        }
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v4 = v.steps();
+        if (v4 != null) {
+            out.name("steps");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v4);
+        }
+        java.lang.String v5 = v.uuid();
+        if (v5 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v6 = v.variables();
+        if (v6 != null) {
+            out.name("variables");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v6);
+        }
         out.name("version");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.version());
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

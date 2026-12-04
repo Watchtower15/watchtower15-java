@@ -89,32 +89,53 @@ public final class AuditActionsListItemCodec implements com.watchtower15.interna
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.AuditActionsListItem v) {
         out.beginObject();
-        out.name("action");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.action());
-        out.name("action_label");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.actionLabel());
-        out.name("actor");
-        com.watchtower15.internal.generated.AuditActionsListItemActorCodec.INSTANCE.write(out, v.actor());
-        out.name("at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.at());
+        java.lang.String v0 = v.action();
+        if (v0 != null) {
+            out.name("action");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.actionLabel();
+        if (v1 != null) {
+            out.name("action_label");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        com.watchtower15.api.models.AuditActionsListItemActor v2 = v.actor();
+        if (v2 != null) {
+            out.name("actor");
+            com.watchtower15.internal.generated.AuditActionsListItemActorCodec.INSTANCE.write(out, v2);
+        }
+        java.time.Instant v3 = v.at();
+        if (v3 != null) {
+            out.name("at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3);
+        }
         java.util.Optional<com.watchtower15.api.models.AuditActionsListItemCategory> v4 = v.category();
         if (v4.isPresent()) {
             out.name("category");
             com.watchtower15.internal.generated.AuditActionsListItemCategoryCodec.INSTANCE.write(out, v4.get());
         }
-        out.name("changes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AuditActionsListItemChangesItemCodec.INSTANCE).write(out, v.changes());
+        java.util.List<com.watchtower15.api.models.AuditActionsListItemChangesItem> v5 = v.changes();
+        if (v5 != null) {
+            out.name("changes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AuditActionsListItemChangesItemCodec.INSTANCE).write(out, v5);
+        }
         out.name("changes_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.changesCount());
-        out.name("context");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AuditActionsListItemContextItemCodec.INSTANCE).write(out, v.context());
+        java.util.List<com.watchtower15.api.models.AuditActionsListItemContextItem> v7 = v.context();
+        if (v7 != null) {
+            out.name("context");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AuditActionsListItemContextItemCodec.INSTANCE).write(out, v7);
+        }
         java.util.Optional<java.lang.String> v8 = v.ipAddress();
         if (v8.isPresent()) {
             out.name("ip_address");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        out.name("lane");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.lane());
+        java.lang.String v9 = v.lane();
+        if (v9 != null) {
+            out.name("lane");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.lang.String> v10 = v.origin();
         if (v10.isPresent()) {
             out.name("origin");
@@ -125,8 +146,11 @@ public final class AuditActionsListItemCodec implements com.watchtower15.interna
             out.name("subject");
             com.watchtower15.internal.generated.AuditActionsListItemSubjectCodec.INSTANCE.write(out, v11.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v12 = v.uuid();
+        if (v12 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         java.util.Optional<java.lang.String> v13 = v.via();
         if (v13.isPresent()) {
             out.name("via");

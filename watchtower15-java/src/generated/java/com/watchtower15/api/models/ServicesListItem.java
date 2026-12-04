@@ -45,7 +45,7 @@ public final class ServicesListItem {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The service's own alarm snooze, which holds the alarm notifications of every alarm on the service; null when none is live. See <code>PUT /v1/services/{service_uuid}/alarm-snooze</code>. */
@@ -55,7 +55,7 @@ public final class ServicesListItem {
 
     /** Seconds between two checks. */
     public long checkIntervalSeconds() {
-        return checkIntervalSeconds;
+        return checkIntervalSeconds == null ? 0L : checkIntervalSeconds;
     }
 
     /** The collector pool's state: active and standby, or why it is not (<code>needs_collectors</code>, <code>failing</code>, …). */
@@ -90,7 +90,7 @@ public final class ServicesListItem {
 
     /** How many collectors are in the pool. */
     public long memberCount() {
-        return memberCount;
+        return memberCount == null ? 0L : memberCount;
     }
 
     /** The service's name. */
@@ -105,7 +105,7 @@ public final class ServicesListItem {
 
     /** Seconds one whole run may take. */
     public long runBudgetSeconds() {
-        return runBudgetSeconds;
+        return runBudgetSeconds == null ? 0L : runBudgetSeconds;
     }
 
     /** One of <code>up</code>, <code>down</code>, <code>pending</code> (no reachability result yet) and <code>suspended</code> (switched off). */
@@ -115,7 +115,7 @@ public final class ServicesListItem {
 
     /** How many steps the service has, 1 to 10. */
     public long stepCount() {
-        return stepCount;
+        return stepCount == null ? 0L : stepCount;
     }
 
     /** The types of its steps, each once, in order of first use: <code>http</code>, <code>grpc</code>, <code>websocket</code>, <code>tcp</code>, <code>udp</code>, <code>icmp</code>, <code>dns</code>, <code>tls</code>, <code>smtp</code> or <code>wait</code>. */

@@ -18,7 +18,7 @@ public final class ServersContainersMeta {
 
     /** Whether the server's agent reads containers at all. */
     public boolean agentReadsContainers() {
-        return agentReadsContainers;
+        return agentReadsContainers == null ? false : agentReadsContainers;
     }
 
     /** The last report of the server's running containers; null when the agent has never sent one. */

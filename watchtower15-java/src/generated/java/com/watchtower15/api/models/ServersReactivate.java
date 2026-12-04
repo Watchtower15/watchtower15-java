@@ -82,7 +82,7 @@ public final class ServersReactivate {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The server's agent. */

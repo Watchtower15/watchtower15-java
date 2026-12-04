@@ -36,7 +36,7 @@ public final class ServicesRunsViewStepsItemAssertionsItem {
 
     /** Whether the assertion passed. */
     public boolean passed() {
-        return passed;
+        return passed == null ? false : passed;
     }
 
     /** Why it did not pass, a short name; null when it passed. */

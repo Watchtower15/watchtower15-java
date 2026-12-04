@@ -75,8 +75,11 @@ public final class DatabasesSchemaChangesItemCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesSchemaChangesItem v) {
         out.beginObject();
-        out.name("action");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.action());
+        java.lang.String v0 = v.action();
+        if (v0 != null) {
+            out.name("action");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.Boolean> v1 = v.detailsUnavailable();
         if (v1.isPresent()) {
             out.name("details_unavailable");
@@ -87,8 +90,11 @@ public final class DatabasesSchemaChangesItemCodec implements com.watchtower15.i
             out.name("detected_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        out.name("kind");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.kind());
+        java.lang.String v3 = v.kind();
+        if (v3 != null) {
+            out.name("kind");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<java.util.Map<java.lang.String, java.lang.String>> v4 = v.names();
         if (v4.isPresent()) {
             out.name("names");

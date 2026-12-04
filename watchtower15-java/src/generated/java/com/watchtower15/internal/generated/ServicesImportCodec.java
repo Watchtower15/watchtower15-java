@@ -36,12 +36,21 @@ public final class ServicesImportCodec implements com.watchtower15.internal.json
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesImport v) {
         out.beginObject();
-        out.name("parameters_needed");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesImportParametersNeededItemCodec.INSTANCE).write(out, v.parametersNeeded());
-        out.name("step");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v.step());
-        out.name("unread_flags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.unreadFlags());
+        java.util.List<com.watchtower15.api.models.ServicesImportParametersNeededItem> v0 = v.parametersNeeded();
+        if (v0 != null) {
+            out.name("parameters_needed");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesImportParametersNeededItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.Map<java.lang.String, com.watchtower15.JsonValue> v1 = v.step();
+        if (v1 != null) {
+            out.name("step");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v1);
+        }
+        java.util.List<java.lang.String> v2 = v.unreadFlags();
+        if (v2 != null) {
+            out.name("unread_flags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -30,7 +30,7 @@ public final class ServersOsUpdatesPackagesMeta {
 
     /** Whether the stored list stopped at 500 packages. */
     public boolean truncated() {
-        return truncated;
+        return truncated == null ? false : truncated;
     }
 
     /** How many updates are pending in that scope, as the summary counts them; null when none is stored. */

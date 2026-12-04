@@ -30,8 +30,11 @@ public final class DatabasesCapabilitiesCodec implements com.watchtower15.intern
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCapabilities v) {
         out.beginObject();
-        out.name("layers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCapabilitiesLayersItemCodec.INSTANCE).write(out, v.layers());
+        java.util.List<com.watchtower15.api.models.DatabasesCapabilitiesLayersItem> v0 = v.layers();
+        if (v0 != null) {
+            out.name("layers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCapabilitiesLayersItemCodec.INSTANCE).write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

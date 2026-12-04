@@ -59,18 +59,33 @@ public final class HealthMapTypesItemRowsItemCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.HealthMapTypesItemRowsItem v) {
         out.beginObject();
-        out.name("bucket");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.bucket());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("entity");
-        com.watchtower15.internal.generated.HealthMapTypesItemRowsItemEntityCodec.INSTANCE.write(out, v.entity());
-        out.name("health");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.health());
+        java.lang.String v0 = v.bucket();
+        if (v0 != null) {
+            out.name("bucket");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.consoleUrl();
+        if (v1 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        com.watchtower15.api.models.HealthMapTypesItemRowsItemEntity v2 = v.entity();
+        if (v2 != null) {
+            out.name("entity");
+            com.watchtower15.internal.generated.HealthMapTypesItemRowsItemEntityCodec.INSTANCE.write(out, v2);
+        }
+        java.lang.String v3 = v.health();
+        if (v3 != null) {
+            out.name("health");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         out.name("issue_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.issueCount());
-        out.name("issues");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.HealthMapTypesItemRowsItemIssuesItemCodec.INSTANCE).write(out, v.issues());
+        java.util.List<com.watchtower15.api.models.HealthMapTypesItemRowsItemIssuesItem> v5 = v.issues();
+        if (v5 != null) {
+            out.name("issues");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.HealthMapTypesItemRowsItemIssuesItemCodec.INSTANCE).write(out, v5);
+        }
         java.util.Optional<java.lang.String> v6 = v.note();
         if (v6.isPresent()) {
             out.name("note");

@@ -67,10 +67,16 @@ public final class ServicesTestRunsStartSavedRunCodec implements com.watchtower1
             out.name("refused_at");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("steps");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesTestRunsStartSavedRunStepsItemCodec.INSTANCE).write(out, v.steps());
+        java.lang.String v4 = v.status();
+        if (v4 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.util.List<com.watchtower15.api.models.ServicesTestRunsStartSavedRunStepsItem> v5 = v.steps();
+        if (v5 != null) {
+            out.name("steps");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesTestRunsStartSavedRunStepsItemCodec.INSTANCE).write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

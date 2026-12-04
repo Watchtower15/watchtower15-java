@@ -30,12 +30,12 @@ public final class DatabasesCollectorPreviewServersItem {
 
     /** How many databases the server already carries. */
     public long carries() {
-        return carries;
+        return carries == null ? 0L : carries;
     }
 
     /** Whether the server can run a database collector. */
     public boolean databaseCapability() {
-        return databaseCapability;
+        return databaseCapability == null ? false : databaseCapability;
     }
 
     /** Why the server is left out; null when it is picked. */

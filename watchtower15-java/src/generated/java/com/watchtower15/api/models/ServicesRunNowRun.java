@@ -16,7 +16,7 @@ public final class ServicesRunNowRun {
 
     /** The whole run's budget in seconds, 5 to 300; the check interval is at least this rounded up to a minute. */
     public long budgetSeconds() {
-        return budgetSeconds;
+        return budgetSeconds == null ? 0L : budgetSeconds;
     }
 
     /** The whole-run fast retry: how often a failed run is retried at once, and how long it waits between tries. */

@@ -62,8 +62,11 @@ public final class ServicesVersionsItemCodec implements com.watchtower15.interna
         }
         out.name("step_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepCount());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v3 = v.uuid();
+        if (v3 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         out.name("version");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.version());
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

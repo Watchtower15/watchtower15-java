@@ -96,35 +96,56 @@ public final class CustomMetricsListItemCodec implements com.watchtower15.intern
         }
         out.name("auto_created");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.autoCreated());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v4 = v.consoleUrl();
+        if (v4 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.healthStatus();
+        if (v5 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.time.Instant> v6 = v.lastReceivedAt();
         if (v6.isPresent()) {
             out.name("last_received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
         }
-        out.name("metric_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricKey());
+        java.lang.String v7 = v.metricKey();
+        if (v7 != null) {
+            out.name("metric_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         java.util.Optional<com.watchtower15.api.models.CustomMetricsListItemMetricSource> v8 = v.metricSource();
         if (v8.isPresent()) {
             out.name("metric_source");
             com.watchtower15.internal.generated.CustomMetricsListItemMetricSourceCodec.INSTANCE.write(out, v8.get());
         }
-        out.name("metric_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricType());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsListItemTagsItemCodec.INSTANCE).write(out, v.tags());
+        java.lang.String v9 = v.metricType();
+        if (v9 != null) {
+            out.name("metric_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
+        java.lang.String v10 = v.name();
+        if (v10 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
+        java.util.List<com.watchtower15.api.models.CustomMetricsListItemTagsItem> v11 = v.tags();
+        if (v11 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsListItemTagsItemCodec.INSTANCE).write(out, v11);
+        }
         java.util.Optional<java.lang.String> v12 = v.unit();
         if (v12.isPresent()) {
             out.name("unit");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v12.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v13 = v.uuid();
+        if (v13 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

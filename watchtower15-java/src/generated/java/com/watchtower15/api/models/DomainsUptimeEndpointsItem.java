@@ -21,7 +21,7 @@ public final class DomainsUptimeEndpointsItem {
 
     /** The number of checks of the endpoint in the last 30 days. */
     public long checks30d() {
-        return checks30d;
+        return checks30d == null ? 0L : checks30d;
     }
 
     /** One of <code>https_www</code>, <code>https_non_www</code>, <code>http_www</code>, <code>http_non_www</code>. */

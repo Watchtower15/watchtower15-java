@@ -131,8 +131,11 @@ public final class ServicesTestRunsStartSavedResultResponseCodec implements com.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesTestRunsStartSavedResultResponse v) {
         out.beginObject();
-        out.name("assertion_results");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesTestRunsStartSavedResultResponseAssertionResultsItemCodec.INSTANCE).write(out, v.assertionResults());
+        java.util.List<com.watchtower15.api.models.ServicesTestRunsStartSavedResultResponseAssertionResultsItem> v0 = v.assertionResults();
+        if (v0 != null) {
+            out.name("assertion_results");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesTestRunsStartSavedResultResponseAssertionResultsItemCodec.INSTANCE).write(out, v0);
+        }
         java.util.Optional<java.lang.Boolean> v1 = v.bodyFormatValid();
         if (v1.isPresent()) {
             out.name("body_format_valid");
@@ -158,8 +161,11 @@ public final class ServicesTestRunsStartSavedResultResponseCodec implements com.
             out.name("error_message");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        out.name("expected_http_statuses");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.LONG).write(out, v.expectedHttpStatuses());
+        java.util.List<java.lang.Long> v6 = v.expectedHttpStatuses();
+        if (v6 != null) {
+            out.name("expected_http_statuses");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.LONG).write(out, v6);
+        }
         java.util.Optional<java.lang.Long> v7 = v.httpStatusCode();
         if (v7.isPresent()) {
             out.name("http_status_code");

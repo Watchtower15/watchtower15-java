@@ -51,22 +51,46 @@ public final class DomainsCreateDnsRecordsCodec implements com.watchtower15.inte
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DomainsCreateDnsRecords v) {
         out.beginObject();
-        out.name("a");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.a());
-        out.name("aaaa");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.aaaa());
-        out.name("caa");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.caa());
-        out.name("cname");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.cname());
-        out.name("mx");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.mx());
-        out.name("ns");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.ns());
-        out.name("soa");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.soa());
-        out.name("txt");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.txt());
+        java.util.List<java.lang.String> v0 = v.a();
+        if (v0 != null) {
+            out.name("a");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v0);
+        }
+        java.util.List<java.lang.String> v1 = v.aaaa();
+        if (v1 != null) {
+            out.name("aaaa");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v1);
+        }
+        java.util.List<java.lang.String> v2 = v.caa();
+        if (v2 != null) {
+            out.name("caa");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v2);
+        }
+        java.util.List<java.lang.String> v3 = v.cname();
+        if (v3 != null) {
+            out.name("cname");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v3);
+        }
+        java.util.List<java.lang.String> v4 = v.mx();
+        if (v4 != null) {
+            out.name("mx");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v4);
+        }
+        java.util.List<java.lang.String> v5 = v.ns();
+        if (v5 != null) {
+            out.name("ns");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v5);
+        }
+        java.util.List<java.lang.String> v6 = v.soa();
+        if (v6 != null) {
+            out.name("soa");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v6);
+        }
+        java.util.List<java.lang.String> v7 = v.txt();
+        if (v7 != null) {
+            out.name("txt");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v7);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

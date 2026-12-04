@@ -33,10 +33,16 @@ public final class HealthSummaryScansCodec implements com.watchtower15.internal.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.HealthSummaryScans v) {
         out.beginObject();
-        out.name("domains");
-        com.watchtower15.internal.generated.HealthSummaryScansDomainsCodec.INSTANCE.write(out, v.domains());
-        out.name("services");
-        com.watchtower15.internal.generated.HealthSummaryScansServicesCodec.INSTANCE.write(out, v.services());
+        com.watchtower15.api.models.HealthSummaryScansDomains v0 = v.domains();
+        if (v0 != null) {
+            out.name("domains");
+            com.watchtower15.internal.generated.HealthSummaryScansDomainsCodec.INSTANCE.write(out, v0);
+        }
+        com.watchtower15.api.models.HealthSummaryScansServices v1 = v.services();
+        if (v1 != null) {
+            out.name("services");
+            com.watchtower15.internal.generated.HealthSummaryScansServicesCodec.INSTANCE.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

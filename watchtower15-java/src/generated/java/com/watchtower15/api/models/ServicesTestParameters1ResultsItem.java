@@ -33,7 +33,7 @@ public final class ServicesTestParameters1ResultsItem {
 
     /** Whether the parameter was found. */
     public boolean found() {
-        return found;
+        return found == null ? false : found;
     }
 
     /** The length of the value that was found; null when it was not found. The value itself is never returned. */

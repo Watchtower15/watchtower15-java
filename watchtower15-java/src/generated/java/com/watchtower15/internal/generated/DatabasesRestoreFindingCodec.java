@@ -114,10 +114,16 @@ public final class DatabasesRestoreFindingCodec implements com.watchtower15.inte
             out.name("last_seen_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        out.name("object_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.objectKey());
-        out.name("object_kind");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.objectKind());
+        java.lang.String v4 = v.objectKey();
+        if (v4 != null) {
+            out.name("object_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.objectKind();
+        if (v5 != null) {
+            out.name("object_kind");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.util.Map<java.lang.String, java.lang.String>> v6 = v.objectNames();
         if (v6.isPresent()) {
             out.name("object_names");
@@ -128,19 +134,31 @@ public final class DatabasesRestoreFindingCodec implements com.watchtower15.inte
             out.name("resolved_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7.get());
         }
-        out.name("rule_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleKey());
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
+        java.lang.String v8 = v.ruleKey();
+        if (v8 != null) {
+            out.name("rule_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
+        java.lang.String v9 = v.severity();
+        if (v9 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.lang.String> v10 = v.statementText();
         if (v10.isPresent()) {
             out.name("statement_text");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v11 = v.status();
+        if (v11 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
+        java.lang.String v12 = v.uuid();
+        if (v12 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

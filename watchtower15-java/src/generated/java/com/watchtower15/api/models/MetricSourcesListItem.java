@@ -35,12 +35,12 @@ public final class MetricSourcesListItem {
 
     /** Whether the source is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** How many metrics the source owns. */
     public long customMetricsCount() {
-        return customMetricsCount;
+        return customMetricsCount == null ? 0L : customMetricsCount;
     }
 
     /** The source's description; null for none. */
@@ -50,7 +50,7 @@ public final class MetricSourcesListItem {
 
     /** Whether a usable ingest token exists: a source created and not yet given one, or whose token was revoked, accepts no pushes. */
     public boolean hasIngestToken() {
-        return hasIngestToken;
+        return hasIngestToken == null ? false : hasIngestToken;
     }
 
     /** One of <code>unknown</code>, <code>healthy</code>, <code>warning</code>, <code>critical</code>. */

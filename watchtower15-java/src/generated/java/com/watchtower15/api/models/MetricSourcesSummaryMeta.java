@@ -16,7 +16,7 @@ public final class MetricSourcesSummaryMeta {
 
     /** True when the window is longer than 31 days and was read from the daily summaries the platform keeps; false when it was read from the samples. */
     public boolean rolledUp() {
-        return rolledUp;
+        return rolledUp == null ? false : rolledUp;
     }
 
     /** The window the statistics cover: each metric's samples after <code>from</code> and up to <code>to</code>. */

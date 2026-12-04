@@ -51,7 +51,7 @@ public final class DatabasesListItem {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** Connections in use as a percentage of the maximum; null without a report in the last 2 minutes. */
@@ -91,7 +91,7 @@ public final class DatabasesListItem {
 
     /** Whether a collector holds more privilege than it needs. */
     public boolean overPrivileged() {
-        return overPrivileged;
+        return overPrivileged == null ? false : overPrivileged;
     }
 
     /** How much of the database's text the monitor keeps: <code>hashed</code>, <code>identifiers</code> or <code>counts</code>. */

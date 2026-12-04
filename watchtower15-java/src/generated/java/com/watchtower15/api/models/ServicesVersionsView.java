@@ -63,7 +63,7 @@ public final class ServicesVersionsView {
 
     /** The version's number. */
     public long version() {
-        return version;
+        return version == null ? 0L : version;
     }
 
     /** The properties the SDK does not know, as received. */

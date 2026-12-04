@@ -26,12 +26,12 @@ public final class MetricSourcesPreviewTagChangesAddedItem {
 
     /** How many of the source's metrics already carry the tag. */
     public long metricsAlready() {
-        return metricsAlready;
+        return metricsAlready == null ? 0L : metricsAlready;
     }
 
     /** How many of the source's metrics would gain the tag. */
     public long metricsGaining() {
-        return metricsGaining;
+        return metricsGaining == null ? 0L : metricsGaining;
     }
 
     /** The added tag's name; null when the tag no longer exists. */

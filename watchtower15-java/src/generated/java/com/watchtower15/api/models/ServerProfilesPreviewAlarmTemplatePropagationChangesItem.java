@@ -40,22 +40,22 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationChangesItem {
 
     /** How many servers would get a new alarm. */
     public long serversAdded() {
-        return serversAdded;
+        return serversAdded == null ? 0L : serversAdded;
     }
 
     /** How many servers keep no alarm of this rule because it was deleted on that server. */
     public long serversKeptDetached() {
-        return serversKeptDetached;
+        return serversKeptDetached == null ? 0L : serversKeptDetached;
     }
 
     /** How many servers keep their alarm because it was edited by hand. */
     public long serversKeptOverridden() {
-        return serversKeptOverridden;
+        return serversKeptOverridden == null ? 0L : serversKeptOverridden;
     }
 
     /** How many servers' alarms would change; only a propagation with <code>apply_to_all: true</code> does it. */
     public long serversUpdated() {
-        return serversUpdated;
+        return serversUpdated == null ? 0L : serversUpdated;
     }
 
     /** The properties the SDK does not know, as received. */

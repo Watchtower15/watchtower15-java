@@ -68,12 +68,18 @@ public final class AlarmPoliciesViewCodec implements com.watchtower15.internal.j
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allChannels());
         out.name("all_groups");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allGroups());
-        out.name("all_groups_channels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.allGroupsChannels());
+        java.util.List<java.lang.String> v2 = v.allGroupsChannels();
+        if (v2 != null) {
+            out.name("all_groups_channels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v2);
+        }
         out.name("all_users");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.allUsers());
-        out.name("all_users_channels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.allUsersChannels());
+        java.util.List<java.lang.String> v4 = v.allUsersChannels();
+        if (v4 != null) {
+            out.name("all_users_channels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v4);
+        }
         java.util.Optional<com.watchtower15.api.models.AlarmPoliciesViewCritical> v5 = v.critical();
         if (v5.isPresent()) {
             out.name("critical");
@@ -83,12 +89,21 @@ public final class AlarmPoliciesViewCodec implements com.watchtower15.internal.j
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.criticalUsesWarning());
         out.name("default");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.default_());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("notifies");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AlarmPoliciesViewNotifiesItemCodec.INSTANCE).write(out, v.notifies());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v8 = v.name();
+        if (v8 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
+        java.util.List<com.watchtower15.api.models.AlarmPoliciesViewNotifiesItem> v9 = v.notifies();
+        if (v9 != null) {
+            out.name("notifies");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.AlarmPoliciesViewNotifiesItemCodec.INSTANCE).write(out, v9);
+        }
+        java.lang.String v10 = v.uuid();
+        if (v10 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

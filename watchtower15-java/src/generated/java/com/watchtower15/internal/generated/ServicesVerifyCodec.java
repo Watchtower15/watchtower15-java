@@ -132,17 +132,26 @@ public final class ServicesVerifyCodec implements com.watchtower15.internal.json
             out.name("collector_last_result_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        out.name("collector_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.collectorStatus());
+        java.lang.String v4 = v.collectorStatus();
+        if (v4 != null) {
+            out.name("collector_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.String> v5 = v.collectorStatusReason();
         if (v5.isPresent()) {
             out.name("collector_status_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v6 = v.consoleUrl();
+        if (v6 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
+        java.lang.String v7 = v.healthStatus();
+        if (v7 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         java.util.Optional<com.watchtower15.api.models.ServicesVerifyLatestReachability> v8 = v.latestReachability();
         if (v8.isPresent()) {
             out.name("latest_reachability");
@@ -160,27 +169,51 @@ public final class ServicesVerifyCodec implements com.watchtower15.internal.json
             out.name("member_limit");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v11.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("pool_mode");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.poolMode());
+        java.lang.String v12 = v.name();
+        if (v12 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        java.lang.String v13 = v.poolMode();
+        if (v13 != null) {
+            out.name("pool_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         java.util.Optional<java.lang.Long> v14 = v.quorumN();
         if (v14.isPresent()) {
             out.name("quorum_n");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v14.get());
         }
-        out.name("run");
-        com.watchtower15.internal.generated.ServicesVerifyRunCodec.INSTANCE.write(out, v.run());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v.status());
-        out.name("steps");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.steps());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesVerifyTagsItemCodec.INSTANCE).write(out, v.tags());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
-        out.name("variables");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v.variables());
+        com.watchtower15.api.models.ServicesVerifyRun v15 = v.run();
+        if (v15 != null) {
+            out.name("run");
+            com.watchtower15.internal.generated.ServicesVerifyRunCodec.INSTANCE.write(out, v15);
+        }
+        com.watchtower15.api.models.Status v16 = v.status();
+        if (v16 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v16);
+        }
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v17 = v.steps();
+        if (v17 != null) {
+            out.name("steps");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v17);
+        }
+        java.util.List<com.watchtower15.api.models.ServicesVerifyTagsItem> v18 = v.tags();
+        if (v18 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesVerifyTagsItemCodec.INSTANCE).write(out, v18);
+        }
+        java.lang.String v19 = v.uuid();
+        if (v19 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v20 = v.variables();
+        if (v20 != null) {
+            out.name("variables");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v20);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -27,7 +27,7 @@ public final class DatabasesCollectorsCollectorsItem {
 
     /** Whether the server can take the collector's place right now. */
     public boolean eligible() {
-        return eligible;
+        return eligible == null ? false : eligible;
     }
 
     /** Why this member's server cannot collect right now, in words for a person, for example an agent that needs an upgrade, a heartbeat too old or a server that carries the most databases one collector takes; null when it can. Words, not a code: do not parse it. */
@@ -52,7 +52,7 @@ public final class DatabasesCollectorsCollectorsItem {
 
     /** Whether a probe has been requested and has not answered yet. */
     public boolean probePending() {
-        return probePending;
+        return probePending == null ? false : probePending;
     }
 
     /** <code>active</code> (collecting now), <code>standby</code> (next in line) or <code>cold</code> (a candidate that is neither). */

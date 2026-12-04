@@ -20,7 +20,7 @@ public final class ServersOsUpdatesReboot {
 
     /** How many packages asked for the reboot. */
     public long packageCount() {
-        return packageCount;
+        return packageCount == null ? 0L : packageCount;
     }
 
     /** Whether the host needs a reboot. */

@@ -150,8 +150,11 @@ public final class CustomMetricsUpdateCodec implements com.watchtower15.internal
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.autoCreated());
         out.name("backfill_tier_days");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.backfillTierDays());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        java.lang.String v5 = v.consoleUrl();
+        if (v5 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.time.Instant> v6 = v.createdAt();
         if (v6.isPresent()) {
             out.name("created_at");
@@ -167,17 +170,26 @@ public final class CustomMetricsUpdateCodec implements com.watchtower15.internal
             out.name("description");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v9 = v.healthStatus();
+        if (v9 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.time.Instant> v10 = v.lastReceivedAt();
         if (v10.isPresent()) {
             out.name("last_received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v10.get());
         }
-        out.name("linked_server_all_tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateLinkedServerAllTagsItemCodec.INSTANCE).write(out, v.linkedServerAllTags());
-        out.name("linked_server_any_tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateLinkedServerAnyTagsItemCodec.INSTANCE).write(out, v.linkedServerAnyTags());
+        java.util.List<com.watchtower15.api.models.CustomMetricsUpdateLinkedServerAllTagsItem> v11 = v.linkedServerAllTags();
+        if (v11 != null) {
+            out.name("linked_server_all_tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateLinkedServerAllTagsItemCodec.INSTANCE).write(out, v11);
+        }
+        java.util.List<com.watchtower15.api.models.CustomMetricsUpdateLinkedServerAnyTagsItem> v12 = v.linkedServerAnyTags();
+        if (v12 != null) {
+            out.name("linked_server_any_tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateLinkedServerAnyTagsItemCodec.INSTANCE).write(out, v12);
+        }
         java.util.Optional<java.util.List<com.watchtower15.api.models.CustomMetricsUpdateLinkedServersItem>> v13 = v.linkedServers();
         if (v13.isPresent()) {
             out.name("linked_servers");
@@ -189,30 +201,48 @@ public final class CustomMetricsUpdateCodec implements com.watchtower15.internal
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.maxBackfillPointsPerDay());
         out.name("max_points_per_day");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.maxPointsPerDay());
-        out.name("metric_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricKey());
+        java.lang.String v17 = v.metricKey();
+        if (v17 != null) {
+            out.name("metric_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         java.util.Optional<com.watchtower15.api.models.CustomMetricsUpdateMetricSource> v18 = v.metricSource();
         if (v18.isPresent()) {
             out.name("metric_source");
             com.watchtower15.internal.generated.CustomMetricsUpdateMetricSourceCodec.INSTANCE.write(out, v18.get());
         }
-        out.name("metric_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricType());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v19 = v.metricType();
+        if (v19 != null) {
+            out.name("metric_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
+        java.lang.String v20 = v.name();
+        if (v20 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v20);
+        }
         out.name("retention_days");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.retentionDays());
-        out.name("supported_aggregations");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.supportedAggregations());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateTagsItemCodec.INSTANCE).write(out, v.tags());
+        java.util.List<java.lang.String> v22 = v.supportedAggregations();
+        if (v22 != null) {
+            out.name("supported_aggregations");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v22);
+        }
+        java.util.List<com.watchtower15.api.models.CustomMetricsUpdateTagsItem> v23 = v.tags();
+        if (v23 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.CustomMetricsUpdateTagsItemCodec.INSTANCE).write(out, v23);
+        }
         java.util.Optional<java.lang.String> v24 = v.unit();
         if (v24.isPresent()) {
             out.name("unit");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v24.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v25 = v.uuid();
+        if (v25 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v25);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

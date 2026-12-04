@@ -84,7 +84,7 @@ public final class ServersUpdateVolume {
 
     /** Whether the volume is monitored. */
     public boolean monitored() {
-        return monitored;
+        return monitored == null ? false : monitored;
     }
 
     /** The mount point of the volume. */

@@ -88,7 +88,7 @@ public final class DomainsChangesItem {
 
     /** Whether this is the first scan, or one whose previous scan was pruned, so nothing was compared. */
     public boolean isBaseline() {
-        return isBaseline;
+        return isBaseline == null ? false : isBaseline;
     }
 
     /** Whether the registration or the certificate has expired; null when unknown. */

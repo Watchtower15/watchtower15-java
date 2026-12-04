@@ -8,6 +8,7 @@ import com.watchtower15.JsonObject;
 import com.watchtower15.JsonValue;
 import com.watchtower15.errors.ConfigurationException;
 import com.watchtower15.errors.UnexpectedResponseException;
+import com.watchtower15.internal.Require;
 import java.io.IOException;
 import java.io.StringWriter;
 import org.jspecify.annotations.Nullable;
@@ -58,6 +59,7 @@ public final class Json {
      * UnexpectedResponseException.
      */
     public static <T> T read(Codec<T> codec, byte[] bytes) {
+        boolean before = Require.beginReading();
         try (JacksonReader in = new JacksonReader(parser(bytes))) {
             T value = codec.read(in);
             in.expectEnd();
@@ -69,6 +71,8 @@ public final class Json {
         } catch (ConfigurationException e) {
             throw new UnexpectedResponseException(
                     "the body does not match the schema: " + e.getMessage());
+        } finally {
+            Require.endReading(before);
         }
     }
 
@@ -141,6 +145,7 @@ public final class Json {
      * codec or the bounds refuse is an UnexpectedResponseException.
      */
     public static <T> Envelope<T> readEnvelope(byte[] bytes, Codec<T> data) {
+        boolean before = Require.beginReading();
         try (JacksonReader in = new JacksonReader(parser(bytes))) {
             T value = null;
             JsonObject meta = null;
@@ -185,6 +190,8 @@ public final class Json {
         } catch (ConfigurationException e) {
             throw new UnexpectedResponseException(
                     "the body does not match the schema: " + e.getMessage());
+        } finally {
+            Require.endReading(before);
         }
     }
 

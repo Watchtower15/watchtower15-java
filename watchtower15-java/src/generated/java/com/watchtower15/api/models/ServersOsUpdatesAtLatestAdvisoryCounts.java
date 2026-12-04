@@ -24,32 +24,32 @@ public final class ServersOsUpdatesAtLatestAdvisoryCounts {
 
     /** Critical advisories. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Important advisories. */
     public long important() {
-        return important;
+        return important == null ? 0L : important;
     }
 
     /** Low advisories. */
     public long low() {
-        return low;
+        return low == null ? 0L : low;
     }
 
     /** Moderate advisories. */
     public long moderate() {
-        return moderate;
+        return moderate == null ? 0L : moderate;
     }
 
     /** All of them. */
     public long total() {
-        return total;
+        return total == null ? 0L : total;
     }
 
     /** Advisories with none of the four severities. */
     public long unknown() {
-        return unknown;
+        return unknown == null ? 0L : unknown;
     }
 
     /** The properties the SDK does not know, as received. */

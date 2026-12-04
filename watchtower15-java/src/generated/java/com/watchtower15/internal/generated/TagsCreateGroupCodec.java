@@ -41,12 +41,21 @@ public final class TagsCreateGroupCodec implements com.watchtower15.internal.jso
         out.beginObject();
         out.name("editable");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.editable());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("service_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.serviceType());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.serviceType();
+        if (v2 != null) {
+            out.name("service_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.lang.String v3 = v.uuid();
+        if (v3 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

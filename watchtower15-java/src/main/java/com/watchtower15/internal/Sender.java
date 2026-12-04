@@ -341,7 +341,7 @@ public final class Sender {
                         || request.method.equals("DELETE");
         if (!write && key != null) {
             throw new ConfigurationException(
-                    "an idempotency key belongs to a POST, PUT or DELETE, and "
+                    "an idempotencyKey (idempotency_key) belongs to a POST, PUT or DELETE, and "
                             + request.operation
                             + " is not one");
         }

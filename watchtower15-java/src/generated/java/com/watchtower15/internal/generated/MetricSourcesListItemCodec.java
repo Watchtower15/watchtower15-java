@@ -86,8 +86,11 @@ public final class MetricSourcesListItemCodec implements com.watchtower15.intern
         }
         out.name("has_ingest_token");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.hasIngestToken());
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v4 = v.healthStatus();
+        if (v4 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.String> v5 = v.ingestTokenLastFour();
         if (v5.isPresent()) {
             out.name("ingest_token_last_four");
@@ -98,16 +101,31 @@ public final class MetricSourcesListItemCodec implements com.watchtower15.intern
             out.name("last_received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.slug());
-        out.name("source_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.sourceType());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesListItemTagsItemCodec.INSTANCE).write(out, v.tags());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v7 = v.name();
+        if (v7 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
+        java.lang.String v8 = v.slug();
+        if (v8 != null) {
+            out.name("slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
+        java.lang.String v9 = v.sourceType();
+        if (v9 != null) {
+            out.name("source_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
+        java.util.List<com.watchtower15.api.models.MetricSourcesListItemTagsItem> v10 = v.tags();
+        if (v10 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesListItemTagsItemCodec.INSTANCE).write(out, v10);
+        }
+        java.lang.String v11 = v.uuid();
+        if (v11 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

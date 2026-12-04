@@ -82,14 +82,26 @@ public final class ServersContainerCodec implements com.watchtower15.internal.js
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersContainer v) {
         out.beginObject();
-        out.name("container_id");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.containerId());
-        out.name("findings");
-        com.watchtower15.internal.generated.ServersContainerFindingsCodec.INSTANCE.write(out, v.findings());
-        out.name("findings_by_source");
-        com.watchtower15.internal.generated.ServersContainerFindingsBySourceCodec.INSTANCE.write(out, v.findingsBySource());
-        out.name("first_seen_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.firstSeenAt());
+        java.lang.String v0 = v.containerId();
+        if (v0 != null) {
+            out.name("container_id");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        com.watchtower15.api.models.ServersContainerFindings v1 = v.findings();
+        if (v1 != null) {
+            out.name("findings");
+            com.watchtower15.internal.generated.ServersContainerFindingsCodec.INSTANCE.write(out, v1);
+        }
+        com.watchtower15.api.models.ServersContainerFindingsBySource v2 = v.findingsBySource();
+        if (v2 != null) {
+            out.name("findings_by_source");
+            com.watchtower15.internal.generated.ServersContainerFindingsBySourceCodec.INSTANCE.write(out, v2);
+        }
+        java.time.Instant v3 = v.firstSeenAt();
+        if (v3 != null) {
+            out.name("first_seen_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3);
+        }
         java.util.Optional<java.time.Instant> v4 = v.goneAt();
         if (v4.isPresent()) {
             out.name("gone_at");
@@ -105,21 +117,36 @@ public final class ServersContainerCodec implements com.watchtower15.internal.js
             out.name("image_ref");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v6.get());
         }
-        out.name("inventory");
-        com.watchtower15.internal.generated.ServersContainerInventoryCodec.INSTANCE.write(out, v.inventory());
-        out.name("last_seen_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.lastSeenAt());
-        out.name("runtime");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.runtime());
+        com.watchtower15.api.models.ServersContainerInventory v7 = v.inventory();
+        if (v7 != null) {
+            out.name("inventory");
+            com.watchtower15.internal.generated.ServersContainerInventoryCodec.INSTANCE.write(out, v7);
+        }
+        java.time.Instant v8 = v.lastSeenAt();
+        if (v8 != null) {
+            out.name("last_seen_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v8);
+        }
+        java.lang.String v9 = v.runtime();
+        if (v9 != null) {
+            out.name("runtime");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.time.Instant> v10 = v.startedAt();
         if (v10.isPresent()) {
             out.name("started_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v10.get());
         }
-        out.name("state");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.state());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v11 = v.state();
+        if (v11 != null) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
+        java.lang.String v12 = v.uuid();
+        if (v12 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

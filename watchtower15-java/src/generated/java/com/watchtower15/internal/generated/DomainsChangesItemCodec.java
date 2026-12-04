@@ -253,8 +253,11 @@ public final class DomainsChangesItemCodec implements com.watchtower15.internal.
             out.name("updated_date");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v17.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v18 = v.uuid();
+        if (v18 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
+        }
         java.util.Optional<java.time.Instant> v19 = v.validFrom();
         if (v19.isPresent()) {
             out.name("valid_from");

@@ -26,12 +26,12 @@ public final class MetricSourcesPreviewTagChangesRemovedItem {
 
     /** How many of the source's metrics would lose the tag. */
     public long metricsLosing() {
-        return metricsLosing;
+        return metricsLosing == null ? 0L : metricsLosing;
     }
 
     /** How many of the source's metrics do not carry the tag. */
     public long metricsWithout() {
-        return metricsWithout;
+        return metricsWithout == null ? 0L : metricsWithout;
     }
 
     /** The removed tag's name; null when the tag no longer exists. */

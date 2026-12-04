@@ -23,12 +23,12 @@ public final class OrganisationViewLimitsApi {
 
     /** The calls one key may make in a minute. */
     public long perKeyPerMinute() {
-        return perKeyPerMinute;
+        return perKeyPerMinute == null ? 0L : perKeyPerMinute;
     }
 
     /** The calls the organisation's keys may make in a minute, all together. */
     public long perOrganisationPerMinute() {
-        return perOrganisationPerMinute;
+        return perOrganisationPerMinute == null ? 0L : perOrganisationPerMinute;
     }
 
     /** The properties the SDK does not know, as received. */

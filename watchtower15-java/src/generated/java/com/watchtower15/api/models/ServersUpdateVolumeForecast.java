@@ -80,7 +80,7 @@ public final class ServersUpdateVolumeForecast {
 
     /** The days of the fit's window: the history after the last clean-up, or the last 30 days when the growth changed. */
     public long fitWindowDays() {
-        return fitWindowDays;
+        return fitWindowDays == null ? 0L : fitWindowDays;
     }
 
     /** The growth in bytes a day; null without a fit, and zero or negative when the volume is not growing. */
@@ -100,7 +100,7 @@ public final class ServersUpdateVolumeForecast {
 
     /** The days of history the fit read, at most 90. */
     public long historyDays() {
-        return historyDays;
+        return historyDays == null ? 0L : historyDays;
     }
 
     /** The fitted bytes used 180 days from now, never below 0; null without a fit. */

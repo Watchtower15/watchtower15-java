@@ -31,7 +31,7 @@ public final class ServicesVersionsItem {
 
     /** How many steps the version held. */
     public long stepCount() {
-        return stepCount;
+        return stepCount == null ? 0L : stepCount;
     }
 
     /** The version's uuid. */
@@ -41,7 +41,7 @@ public final class ServicesVersionsItem {
 
     /** The version's number: 1 for the first save, one more for each save after. */
     public long version() {
-        return version;
+        return version == null ? 0L : version;
     }
 
     /** The properties the SDK does not know, as received. */

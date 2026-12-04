@@ -36,12 +36,21 @@ public final class DatabasesUpdateCredentialsKeysCodec implements com.watchtower
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesUpdateCredentialsKeys v) {
         out.beginObject();
-        out.name("password");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.password());
-        out.name("redaction_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.redactionKey());
-        out.name("user");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.user());
+        java.lang.String v0 = v.password();
+        if (v0 != null) {
+            out.name("password");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.redactionKey();
+        if (v1 != null) {
+            out.name("redaction_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.user();
+        if (v2 != null) {
+            out.name("user");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -99,8 +99,11 @@ public final class ServersRecheckPostureDisksItemCodec implements com.watchtower
             out.name("inodes_used_percent");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v3.get());
         }
-        out.name("mount_point");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.mountPoint());
+        java.lang.String v4 = v.mountPoint();
+        if (v4 != null) {
+            out.name("mount_point");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.Double> v5 = v.totalGb();
         if (v5.isPresent()) {
             out.name("total_gb");

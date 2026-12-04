@@ -40,7 +40,7 @@ public final class DomainsUpdate {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The latest completed certificate scan; null until one completes. */

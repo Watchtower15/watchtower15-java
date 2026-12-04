@@ -33,10 +33,16 @@ public final class ServicesImportParametersNeededItemCodec implements com.watcht
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesImportParametersNeededItem v) {
         out.beginObject();
-        out.name("for");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.for_());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v0 = v.for_();
+        if (v0 != null) {
+            out.name("for");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

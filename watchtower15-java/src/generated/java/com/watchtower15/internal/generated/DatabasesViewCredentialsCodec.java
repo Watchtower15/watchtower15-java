@@ -70,8 +70,11 @@ public final class DatabasesViewCredentialsCodec implements com.watchtower15.int
             out.name("keys");
             com.watchtower15.internal.generated.DatabasesViewCredentialsKeysCodec.INSTANCE.write(out, v0.get());
         }
-        out.name("method");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.method());
+        java.lang.String v1 = v.method();
+        if (v1 != null) {
+            out.name("method");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.passwordParameter();
         if (v2.isPresent()) {
             out.name("password_parameter");

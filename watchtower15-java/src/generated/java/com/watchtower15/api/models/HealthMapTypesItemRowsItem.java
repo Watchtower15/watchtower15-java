@@ -47,7 +47,7 @@ public final class HealthMapTypesItemRowsItem {
 
     /** How many incidents are firing on the resource. */
     public long issueCount() {
-        return issueCount;
+        return issueCount == null ? 0L : issueCount;
     }
 
     /** The firing incidents, critical first and oldest first within a severity, cut to a fixed number; empty when the key may not view incidents. */

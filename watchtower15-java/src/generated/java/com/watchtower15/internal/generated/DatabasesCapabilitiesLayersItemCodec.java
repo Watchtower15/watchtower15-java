@@ -47,10 +47,16 @@ public final class DatabasesCapabilitiesLayersItemCodec implements com.watchtowe
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCapabilitiesLayersItem v) {
         out.beginObject();
-        out.name("availability");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.availability());
-        out.name("key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.key());
+        java.lang.String v0 = v.availability();
+        if (v0 != null) {
+            out.name("availability");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.key();
+        if (v1 != null) {
+            out.name("key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.remedy();
         if (v2.isPresent()) {
             out.name("remedy");

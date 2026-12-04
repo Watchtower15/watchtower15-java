@@ -33,10 +33,16 @@ public final class LogsGroupsCodec implements com.watchtower15.internal.json.Cod
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.LogsGroups v) {
         out.beginObject();
-        out.name("groups");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsGroupsGroupsItemCodec.INSTANCE).write(out, v.groups());
-        out.name("window");
-        com.watchtower15.internal.generated.LogsGroupsWindowCodec.INSTANCE.write(out, v.window());
+        java.util.List<com.watchtower15.api.models.LogsGroupsGroupsItem> v0 = v.groups();
+        if (v0 != null) {
+            out.name("groups");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsGroupsGroupsItemCodec.INSTANCE).write(out, v0);
+        }
+        com.watchtower15.api.models.LogsGroupsWindow v1 = v.window();
+        if (v1 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.LogsGroupsWindowCodec.INSTANCE.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

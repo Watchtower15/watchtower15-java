@@ -40,15 +40,21 @@ public final class ServersIncidentsItemNotificationsItemCodec implements com.wat
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersIncidentsItemNotificationsItem v) {
         out.beginObject();
-        out.name("channel");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.channel());
+        java.lang.String v0 = v.channel();
+        if (v0 != null) {
+            out.name("channel");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.time.Instant> v1 = v.sentAt();
         if (v1.isPresent()) {
             out.name("sent_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v2 = v.status();
+        if (v2 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

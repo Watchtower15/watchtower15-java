@@ -53,32 +53,32 @@ public final class DatabasesQueriesOther {
 
     /** The number of executions of all the other statements in the window. */
     public long calls() {
-        return calls;
+        return calls == null ? 0L : calls;
     }
 
     /** The number of executions of all the other statements in the window that raised an error. */
     public long errors() {
-        return errors;
+        return errors == null ? 0L : errors;
     }
 
     /** The number of joins of all the other statements in the window that read a table in full because no index served them. */
     public long fullJoins() {
-        return fullJoins;
+        return fullJoins == null ? 0L : fullJoins;
     }
 
     /** The number of full table scans made by all the other statements in the window. */
     public long fullScans() {
-        return fullScans;
+        return fullScans == null ? 0L : fullScans;
     }
 
     /** The total time all the other statements in the window spent waiting for locks, in microseconds. */
     public long lockTimeUs() {
-        return lockTimeUs;
+        return lockTimeUs == null ? 0L : lockTimeUs;
     }
 
     /** The number of executions of all the other statements in the window that used no good index. */
     public long noGoodIndexUsed() {
-        return noGoodIndexUsed;
+        return noGoodIndexUsed == null ? 0L : noGoodIndexUsed;
     }
 
     /** The share of the executions of all the other statements in the window that used no index, as a fraction with four decimals; null without a call. */
@@ -88,17 +88,17 @@ public final class DatabasesQueriesOther {
 
     /** The number of executions of all the other statements in the window that used no index. */
     public long noIndexUsed() {
-        return noIndexUsed;
+        return noIndexUsed == null ? 0L : noIndexUsed;
     }
 
     /** The number of rows changed by all the other statements in the window. */
     public long rowsAffected() {
-        return rowsAffected;
+        return rowsAffected == null ? 0L : rowsAffected;
     }
 
     /** The number of rows read by all the other statements in the window. */
     public long rowsExamined() {
-        return rowsExamined;
+        return rowsExamined == null ? 0L : rowsExamined;
     }
 
     /** The rows read for each row returned by all the other statements in the window, with two decimals; null when no row was returned. */
@@ -108,32 +108,32 @@ public final class DatabasesQueriesOther {
 
     /** The number of rows returned by all the other statements in the window. */
     public long rowsSent() {
-        return rowsSent;
+        return rowsSent == null ? 0L : rowsSent;
     }
 
     /** The number of merge passes the sorts of all the other statements in the window needed. */
     public long sortMergePasses() {
-        return sortMergePasses;
+        return sortMergePasses == null ? 0L : sortMergePasses;
     }
 
     /** The number of temporary tables all the other statements in the window created on disk. */
     public long tmpDiskTables() {
-        return tmpDiskTables;
+        return tmpDiskTables == null ? 0L : tmpDiskTables;
     }
 
     /** The number of temporary tables all the other statements in the window created. */
     public long tmpTables() {
-        return tmpTables;
+        return tmpTables == null ? 0L : tmpTables;
     }
 
     /** The total execution time of all the other statements in the window, in microseconds. */
     public long totalWaitUs() {
-        return totalWaitUs;
+        return totalWaitUs == null ? 0L : totalWaitUs;
     }
 
     /** The number of warnings raised by all the other statements in the window. */
     public long warnings() {
-        return warnings;
+        return warnings == null ? 0L : warnings;
     }
 
     /** The properties the SDK does not know, as received. */

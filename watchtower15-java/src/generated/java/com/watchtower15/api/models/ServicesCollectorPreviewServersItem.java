@@ -37,7 +37,7 @@ public final class ServicesCollectorPreviewServersItem {
 
     /** How many services the server already checks. */
     public long carries() {
-        return carries;
+        return carries == null ? 0L : carries;
     }
 
     /** Why the server is left out; null when it is picked. */
@@ -57,7 +57,7 @@ public final class ServicesCollectorPreviewServersItem {
 
     /** Whether the server can run this check. */
     public boolean serviceCapability() {
-        return serviceCapability;
+        return serviceCapability == null ? false : serviceCapability;
     }
 
     /** The uuid of the server. */

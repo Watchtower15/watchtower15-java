@@ -32,7 +32,7 @@ public final class IncidentsAcknowledge {
 
     /** Whether this call changed the status: false for an incident that was no longer open. */
     public boolean changed() {
-        return changed;
+        return changed == null ? false : changed;
     }
 
     /** One of <code>open</code>, <code>acknowledged</code>, <code>resolved</code>. */

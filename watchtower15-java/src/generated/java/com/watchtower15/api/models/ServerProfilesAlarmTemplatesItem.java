@@ -57,7 +57,7 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** Whether the template's alarms are switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** How the readings in a window are combined before the comparison; null when the template sets none. */
@@ -87,7 +87,7 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** Consecutive evaluations before a critical: the template's own count, else the rule's default. */
     public long criticalConsecutiveFailuresCount() {
-        return criticalConsecutiveFailuresCount;
+        return criticalConsecutiveFailuresCount == null ? 0L : criticalConsecutiveFailuresCount;
     }
 
     /** The template's own value, else the rule's default. */
@@ -107,7 +107,7 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** How many servers' alarms still follow this template: a propagation with <code>apply_to_all</code> changes them. */
     public long inheritedCount() {
-        return inheritedCount;
+        return inheritedCount == null ? 0L : inheritedCount;
     }
 
     /** The catalogue rule's name. */
@@ -122,17 +122,17 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** Whether acknowledging an incident of the template's alarms notifies: the template's own flag, else the catalogue's. */
     public boolean notifyOnAcknowledge() {
-        return notifyOnAcknowledge;
+        return notifyOnAcknowledge == null ? false : notifyOnAcknowledge;
     }
 
     /** Whether resolving an incident of the template's alarms notifies: the template's own flag, else the catalogue's. */
     public boolean notifyOnResolve() {
-        return notifyOnResolve;
+        return notifyOnResolve == null ? false : notifyOnResolve;
     }
 
     /** How many servers' alarms were edited by hand and no longer follow this template: a propagation leaves them alone. */
     public long overriddenCount() {
-        return overriddenCount;
+        return overriddenCount == null ? 0L : overriddenCount;
     }
 
     /** The catalogue rule's slug. */
@@ -142,7 +142,7 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** Whether the alarm clears itself when the condition ends (it sends no resolve notification). */
     public boolean selfResolving() {
-        return selfResolving;
+        return selfResolving == null ? false : selfResolving;
     }
 
     /** The unit of the thresholds; null when the rule has none. */
@@ -157,7 +157,7 @@ public final class ServerProfilesAlarmTemplatesItem {
 
     /** Consecutive evaluations before a warning: the template's own count, else the rule's default. */
     public long warningConsecutiveFailuresCount() {
-        return warningConsecutiveFailuresCount;
+        return warningConsecutiveFailuresCount == null ? 0L : warningConsecutiveFailuresCount;
     }
 
     /** The template's own value, else the rule's default. */

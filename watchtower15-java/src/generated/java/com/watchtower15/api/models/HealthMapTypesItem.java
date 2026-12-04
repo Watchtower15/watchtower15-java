@@ -23,7 +23,7 @@ public final class HealthMapTypesItem {
 
     /** Whether the key may view this type; when false, no other field of the section is present. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** How many resources are in each bucket, over all <code>total</code> resources. */

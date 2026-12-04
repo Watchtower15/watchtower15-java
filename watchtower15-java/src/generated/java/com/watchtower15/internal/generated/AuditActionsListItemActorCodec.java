@@ -61,8 +61,11 @@ public final class AuditActionsListItemActorCodec implements com.watchtower15.in
             out.name("name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v2 = v.type();
+        if (v2 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.uuid();
         if (v3.isPresent()) {
             out.name("uuid");

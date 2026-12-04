@@ -112,12 +112,21 @@ public final class AlarmRulesListItemCodec implements com.watchtower15.internal.
             out.name("alarm_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("applies_to_os");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.appliesToOs());
-        out.name("classification");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.classification());
-        out.name("comparison_operator");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.comparisonOperator());
+        java.lang.String v1 = v.appliesToOs();
+        if (v1 != null) {
+            out.name("applies_to_os");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.classification();
+        if (v2 != null) {
+            out.name("classification");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.lang.String v3 = v.comparisonOperator();
+        if (v3 != null) {
+            out.name("comparison_operator");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         out.name("consecutive_configurable");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.consecutiveConfigurable());
         out.name("critical_consecutive_failures_count");
@@ -132,22 +141,34 @@ public final class AlarmRulesListItemCodec implements com.watchtower15.internal.
             out.name("description");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
         }
-        out.name("entity_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.entityType());
+        java.lang.String v8 = v.entityType();
+        if (v8 != null) {
+            out.name("entity_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         out.name("is_default");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.isDefault());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v10 = v.name();
+        if (v10 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         out.name("notify_on_acknowledge");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.notifyOnAcknowledge());
         out.name("notify_on_resolve");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.notifyOnResolve());
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleSlug());
+        java.lang.String v13 = v.ruleSlug();
+        if (v13 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         out.name("self_resolving");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.selfResolving());
-        out.name("supported_aggregations");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.supportedAggregations());
+        java.util.List<java.lang.String> v15 = v.supportedAggregations();
+        if (v15 != null) {
+            out.name("supported_aggregations");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v15);
+        }
         out.name("supports_window");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.supportsWindow());
         java.util.Optional<java.lang.String> v17 = v.unit();

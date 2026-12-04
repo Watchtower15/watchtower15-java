@@ -103,17 +103,26 @@ public final class ServicesListItemCodec implements com.watchtower15.internal.js
         }
         out.name("check_interval_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.checkIntervalSeconds());
-        out.name("collector_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.collectorStatus());
+        java.lang.String v3 = v.collectorStatus();
+        if (v3 != null) {
+            out.name("collector_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<java.lang.String> v4 = v.collectorStatusReason();
         if (v4.isPresent()) {
             out.name("collector_status_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v5 = v.consoleUrl();
+        if (v5 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.healthStatus();
+        if (v6 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.time.Instant> v7 = v.latestCheckedAt();
         if (v7.isPresent()) {
             out.name("latest_checked_at");
@@ -126,20 +135,35 @@ public final class ServicesListItemCodec implements com.watchtower15.internal.js
         }
         out.name("member_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.memberCount());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("pool_mode");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.poolMode());
+        java.lang.String v10 = v.name();
+        if (v10 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
+        java.lang.String v11 = v.poolMode();
+        if (v11 != null) {
+            out.name("pool_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         out.name("run_budget_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.runBudgetSeconds());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v.status());
+        com.watchtower15.api.models.Status v13 = v.status();
+        if (v13 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v13);
+        }
         out.name("step_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepCount());
-        out.name("step_types");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.stepTypes());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.util.List<java.lang.String> v15 = v.stepTypes();
+        if (v15 != null) {
+            out.name("step_types");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v15);
+        }
+        java.lang.String v16 = v.uuid();
+        if (v16 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -52,8 +52,11 @@ public final class ServersOsUpdatesPackagesMetaCodec implements com.watchtower15
             out.name("release");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("scope");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.scope());
+        java.lang.String v1 = v.scope();
+        if (v1 != null) {
+            out.name("scope");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         out.name("truncated");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.truncated());
         java.util.Optional<java.lang.Long> v3 = v.updatesTotal();

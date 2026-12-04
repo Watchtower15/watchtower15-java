@@ -54,7 +54,7 @@ public final class ServicesPause {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The service's own alarm snooze, which holds the alarm notifications of every alarm on the service; null when none is live. See <code>PUT /v1/services/{service_uuid}/alarm-snooze</code>. */
@@ -64,7 +64,7 @@ public final class ServicesPause {
 
     /** Seconds between two checks. */
     public long checkIntervalSeconds() {
-        return checkIntervalSeconds;
+        return checkIntervalSeconds == null ? 0L : checkIntervalSeconds;
     }
 
     /** Epoch milliseconds. When a collector last reported a result; null when none has. */
@@ -104,7 +104,7 @@ public final class ServicesPause {
 
     /** The number of the version that is live: every save writes a new one, kept for ever. */
     public long liveVersion() {
-        return liveVersion;
+        return liveVersion == null ? 0L : liveVersion;
     }
 
     /** How many collectors report, in <code>all_members</code> mode; null otherwise. */

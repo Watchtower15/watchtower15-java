@@ -236,8 +236,11 @@ public final class ServersLatestSampleCodec implements com.watchtower15.internal
             out.name("process_count");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v15.get());
         }
-        out.name("sampled_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.sampledAt());
+        java.time.Instant v16 = v.sampledAt();
+        if (v16 != null) {
+            out.name("sampled_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v16);
+        }
         java.util.Optional<java.lang.Double> v17 = v.swapUsagePercent();
         if (v17.isPresent()) {
             out.name("swap_usage_percent");

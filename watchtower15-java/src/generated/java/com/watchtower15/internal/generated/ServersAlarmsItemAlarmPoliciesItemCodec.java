@@ -42,8 +42,11 @@ public final class ServersAlarmsItemAlarmPoliciesItemCodec implements com.watcht
             out.name("name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v1 = v.uuid();
+        if (v1 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

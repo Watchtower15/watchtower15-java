@@ -61,8 +61,11 @@ public final class DomainsUptimeBucketsItemCodec implements com.watchtower15.int
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DomainsUptimeBucketsItem v) {
         out.beginObject();
-        out.name("bucket");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.bucket());
+        java.time.Instant v0 = v.bucket();
+        if (v0 != null) {
+            out.name("bucket");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0);
+        }
         java.util.Optional<java.lang.Double> v1 = v.httpNonWww();
         if (v1.isPresent()) {
             out.name("http_non_www");

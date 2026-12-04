@@ -26,37 +26,37 @@ public final class ServerProfilesPropagateAlarmTemplates {
 
     /** How many alarms were added. */
     public long added() {
-        return added;
+        return added == null ? 0L : added;
     }
 
     /** Whether the propagation also updated and removed alarms (<code>apply_to_all</code> was true). */
     public boolean applyToAll() {
-        return applyToAll;
+        return applyToAll == null ? false : applyToAll;
     }
 
     /** How many alarms were left deleted because they were deleted on that server. */
     public long keptDetached() {
-        return keptDetached;
+        return keptDetached == null ? 0L : keptDetached;
     }
 
     /** How many alarms were left as they are because they were edited by hand. */
     public long keptOverridden() {
-        return keptOverridden;
+        return keptOverridden == null ? 0L : keptOverridden;
     }
 
     /** How many alarms were removed because their template is gone. */
     public long removed() {
-        return removed;
+        return removed == null ? 0L : removed;
     }
 
     /** How many servers are on the profile. */
     public long resourceCount() {
-        return resourceCount;
+        return resourceCount == null ? 0L : resourceCount;
     }
 
     /** How many alarms were changed to the template's values. */
     public long updated() {
-        return updated;
+        return updated == null ? 0L : updated;
     }
 
     /** The properties the SDK does not know, as received. */

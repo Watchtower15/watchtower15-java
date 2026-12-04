@@ -54,8 +54,11 @@ public final class DatabasesStorageTablesItemCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesStorageTablesItem v) {
         out.beginObject();
-        out.name("key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.key());
+        java.lang.String v0 = v.key();
+        if (v0 != null) {
+            out.name("key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.name();
         if (v1.isPresent()) {
             out.name("name");

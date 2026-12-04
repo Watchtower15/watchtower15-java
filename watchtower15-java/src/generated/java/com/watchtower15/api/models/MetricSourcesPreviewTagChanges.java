@@ -32,12 +32,12 @@ public final class MetricSourcesPreviewTagChanges {
 
     /** How many of the source's metrics would change tags. */
     public long metricsChanging() {
-        return metricsChanging;
+        return metricsChanging == null ? 0L : metricsChanging;
     }
 
     /** How many metrics the source owns. */
     public long metricsCount() {
-        return metricsCount;
+        return metricsCount == null ? 0L : metricsCount;
     }
 
     /** The tags the change removes from the source, ordered by group then name, each with how many metrics it changes. */

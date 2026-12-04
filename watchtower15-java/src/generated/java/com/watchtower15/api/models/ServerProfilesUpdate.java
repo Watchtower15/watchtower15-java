@@ -68,7 +68,7 @@ public final class ServerProfilesUpdate {
 
     /** Whether the agent collects no logs. */
     public boolean loggingDisabled() {
-        return loggingDisabled;
+        return loggingDisabled == null ? false : loggingDisabled;
     }
 
     /** The profile's name. */
@@ -98,12 +98,12 @@ public final class ServerProfilesUpdate {
 
     /** Whether servers of this profile take tags from the profile's own tag groups. */
     public boolean serverLedTagging() {
-        return serverLedTagging;
+        return serverLedTagging == null ? false : serverLedTagging;
     }
 
     /** How many servers use the profile. */
     public long serversCount() {
-        return serversCount;
+        return serversCount == null ? 0L : serversCount;
     }
 
     /** Fixed at creation: the value of an install command's <code>--profile=</code>. */
@@ -118,12 +118,12 @@ public final class ServerProfilesUpdate {
 
     /** Whether every telemetry option is collected. */
     public boolean telemetryCaptureAll() {
-        return telemetryCaptureAll;
+        return telemetryCaptureAll == null ? false : telemetryCaptureAll;
     }
 
     /** Whether the agent collects no telemetry. */
     public boolean telemetryDisabled() {
-        return telemetryDisabled;
+        return telemetryDisabled == null ? false : telemetryDisabled;
     }
 
     /** The telemetry options collected when <code>telemetry_capture_all</code> is false: any of <code>cpu</code>, <code>memory</code>, <code>swap</code>, <code>disk</code>, <code>disk_io</code>, <code>network</code>, <code>load</code>, <code>processes</code> and <code>systemd</code>. */

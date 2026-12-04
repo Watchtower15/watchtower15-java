@@ -61,8 +61,11 @@ public final class ServersRecheckPostureAlarmSnoozeCodec implements com.watchtow
             out.name("server");
             com.watchtower15.internal.generated.ServersRecheckPostureAlarmSnoozeServerCodec.INSTANCE.write(out, v1.get());
         }
-        out.name("source");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.source());
+        java.lang.String v2 = v.source();
+        if (v2 != null) {
+            out.name("source");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.time.Instant> v3 = v.until();
         if (v3.isPresent()) {
             out.name("until");

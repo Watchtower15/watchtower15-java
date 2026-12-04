@@ -51,8 +51,11 @@ public final class DatabasesCoverageCodec implements com.watchtower15.internal.j
         out.beginObject();
         out.name("available");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.available());
-        out.name("bands");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCoverageBandsItemCodec.INSTANCE).write(out, v.bands());
+        java.util.List<com.watchtower15.api.models.DatabasesCoverageBandsItem> v1 = v.bands();
+        if (v1 != null) {
+            out.name("bands");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesCoverageBandsItemCodec.INSTANCE).write(out, v1);
+        }
         out.name("covered_minutes");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.coveredMinutes());
         out.name("expected_minutes");
@@ -62,8 +65,11 @@ public final class DatabasesCoverageCodec implements com.watchtower15.internal.j
             out.name("share");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v4.get());
         }
-        out.name("window");
-        com.watchtower15.internal.generated.DatabasesCoverageWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.DatabasesCoverageWindow v5 = v.window();
+        if (v5 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.DatabasesCoverageWindowCodec.INSTANCE.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

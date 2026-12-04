@@ -35,8 +35,11 @@ public final class LogsFacetsLevelsItemCodec implements com.watchtower15.interna
         out.beginObject();
         out.name("count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.count());
-        out.name("level");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.level());
+        java.lang.String v1 = v.level();
+        if (v1 != null) {
+            out.name("level");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

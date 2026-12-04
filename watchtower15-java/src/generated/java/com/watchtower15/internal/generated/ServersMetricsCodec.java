@@ -71,8 +71,11 @@ public final class ServersMetricsCodec implements com.watchtower15.internal.json
             out.name("conntrack_loaded");
             com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v0.get());
         }
-        out.name("family");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.family());
+        java.lang.String v1 = v.family();
+        if (v1 != null) {
+            out.name("family");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.Boolean> v2 = v.filesHostLimited();
         if (v2.isPresent()) {
             out.name("files_host_limited");
@@ -83,16 +86,28 @@ public final class ServersMetricsCodec implements com.watchtower15.internal.json
             out.name("oom_kills_in_window");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v3.get());
         }
-        out.name("series");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersMetricsSeriesItemCodec.INSTANCE).write(out, v.series());
-        out.name("server");
-        com.watchtower15.internal.generated.ServersMetricsServerCodec.INSTANCE.write(out, v.server());
-        out.name("source");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.source());
+        java.util.List<com.watchtower15.api.models.ServersMetricsSeriesItem> v4 = v.series();
+        if (v4 != null) {
+            out.name("series");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersMetricsSeriesItemCodec.INSTANCE).write(out, v4);
+        }
+        com.watchtower15.api.models.ServersMetricsServer v5 = v.server();
+        if (v5 != null) {
+            out.name("server");
+            com.watchtower15.internal.generated.ServersMetricsServerCodec.INSTANCE.write(out, v5);
+        }
+        java.lang.String v6 = v.source();
+        if (v6 != null) {
+            out.name("source");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         out.name("step_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepSeconds());
-        out.name("window");
-        com.watchtower15.internal.generated.ServersMetricsWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.ServersMetricsWindow v8 = v.window();
+        if (v8 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.ServersMetricsWindowCodec.INSTANCE.write(out, v8);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

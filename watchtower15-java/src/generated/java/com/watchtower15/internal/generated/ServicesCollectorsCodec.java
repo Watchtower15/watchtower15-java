@@ -57,22 +57,31 @@ public final class ServicesCollectorsCodec implements com.watchtower15.internal.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesCollectors v) {
         out.beginObject();
-        out.name("collector_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.collectorStatus());
+        java.lang.String v0 = v.collectorStatus();
+        if (v0 != null) {
+            out.name("collector_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.collectorStatusReason();
         if (v1.isPresent()) {
             out.name("collector_status_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("collectors");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorsCollectorsItemCodec.INSTANCE).write(out, v.collectors());
+        java.util.List<com.watchtower15.api.models.ServicesCollectorsCollectorsItem> v2 = v.collectors();
+        if (v2 != null) {
+            out.name("collectors");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesCollectorsCollectorsItemCodec.INSTANCE).write(out, v2);
+        }
         java.util.Optional<java.lang.Long> v3 = v.memberLimit();
         if (v3.isPresent()) {
             out.name("member_limit");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v3.get());
         }
-        out.name("pool_mode");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.poolMode());
+        java.lang.String v4 = v.poolMode();
+        if (v4 != null) {
+            out.name("pool_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.Long> v5 = v.quorumN();
         if (v5.isPresent()) {
             out.name("quorum_n");

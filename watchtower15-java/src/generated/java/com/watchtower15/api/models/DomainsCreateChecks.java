@@ -20,22 +20,22 @@ public final class DomainsCreateChecks {
 
     /** Whether <code>http://</code> on the bare domain is checked. */
     public boolean httpNonWww() {
-        return httpNonWww;
+        return httpNonWww == null ? false : httpNonWww;
     }
 
     /** Whether <code>http://www.</code> is checked. */
     public boolean httpWww() {
-        return httpWww;
+        return httpWww == null ? false : httpWww;
     }
 
     /** Whether <code>https://</code> on the bare domain is checked. */
     public boolean httpsNonWww() {
-        return httpsNonWww;
+        return httpsNonWww == null ? false : httpsNonWww;
     }
 
     /** Whether <code>https://www.</code> is checked. */
     public boolean httpsWww() {
-        return httpsWww;
+        return httpsWww == null ? false : httpsWww;
     }
 
     /** The properties the SDK does not know, as received. */

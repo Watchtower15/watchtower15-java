@@ -33,7 +33,7 @@ public final class UserApiKeysListItem {
 
     /** How many calls the key made today (UTC); 0 for a key that is not active. */
     public long callsToday() {
-        return callsToday;
+        return callsToday == null ? 0L : callsToday;
     }
 
     /** Epoch milliseconds. When the key was made. */

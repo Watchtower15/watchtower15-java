@@ -62,8 +62,11 @@ public final class CustomMetricsSamplesCodec implements com.watchtower15.interna
         out.beginObject();
         out.name("available");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.available());
-        out.name("metric");
-        com.watchtower15.internal.generated.CustomMetricsSamplesMetricCodec.INSTANCE.write(out, v.metric());
+        com.watchtower15.api.models.CustomMetricsSamplesMetric v1 = v.metric();
+        if (v1 != null) {
+            out.name("metric");
+            com.watchtower15.internal.generated.CustomMetricsSamplesMetricCodec.INSTANCE.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.nextCursor();
         if (v2.isPresent()) {
             out.name("next_cursor");
@@ -74,15 +77,21 @@ public final class CustomMetricsSamplesCodec implements com.watchtower15.interna
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("samples");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.DOUBLE)).write(out, v.samples());
+        java.util.List<java.util.List<java.lang.Double>> v4 = v.samples();
+        if (v4 != null) {
+            out.name("samples");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.DOUBLE)).write(out, v4);
+        }
         java.util.Optional<java.lang.Long> v5 = v.total();
         if (v5.isPresent()) {
             out.name("total");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v5.get());
         }
-        out.name("window");
-        com.watchtower15.internal.generated.CustomMetricsSamplesWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.CustomMetricsSamplesWindow v6 = v.window();
+        if (v6 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.CustomMetricsSamplesWindowCodec.INSTANCE.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

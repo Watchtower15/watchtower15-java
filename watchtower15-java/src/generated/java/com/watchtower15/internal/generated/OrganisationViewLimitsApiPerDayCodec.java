@@ -45,8 +45,11 @@ public final class OrganisationViewLimitsApiPerDayCodec implements com.watchtowe
             out.name("limit");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v0.get());
         }
-        out.name("resets_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.resetsAt());
+        java.time.Instant v1 = v.resetsAt();
+        if (v1 != null) {
+            out.name("resets_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         out.name("used");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.used());
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

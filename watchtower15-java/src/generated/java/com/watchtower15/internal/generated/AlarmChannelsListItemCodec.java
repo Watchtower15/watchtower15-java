@@ -56,14 +56,23 @@ public final class AlarmChannelsListItemCodec implements com.watchtower15.intern
             out.name("created_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         out.name("signing_secret_set");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.signingSecretSet());
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.type();
+        if (v4 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.uuid();
+        if (v5 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

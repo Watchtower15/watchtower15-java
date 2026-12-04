@@ -27,7 +27,7 @@ public final class SecurityImagesListItem {
 
     /** How many running containers run the image. */
     public long containerCount() {
-        return containerCount;
+        return containerCount == null ? 0L : containerCount;
     }
 
     /** The image's open vulnerability findings, each vulnerability in each package counted once however many of its containers carry it. */
@@ -57,7 +57,7 @@ public final class SecurityImagesListItem {
 
     /** How many monitored servers run the image. */
     public long serverCount() {
-        return serverCount;
+        return serverCount == null ? 0L : serverCount;
     }
 
     /** Up to ten of the servers that run the image, by name. */

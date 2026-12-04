@@ -63,19 +63,31 @@ public final class ServersSystemServicesItemAlarmsItemCodec implements com.watch
             out.name("incident_uuid");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleSlug());
-        out.name("state");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.state());
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.lang.String v3 = v.ruleSlug();
+        if (v3 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        java.lang.String v4 = v.state();
+        if (v4 != null) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.time.Instant> v5 = v.stateSince();
         if (v5.isPresent()) {
             out.name("state_since");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v5.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v6 = v.uuid();
+        if (v6 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

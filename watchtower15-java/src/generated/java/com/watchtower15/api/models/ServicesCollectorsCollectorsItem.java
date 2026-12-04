@@ -25,7 +25,7 @@ public final class ServicesCollectorsCollectorsItem {
 
     /** Whether the server can be a collector of this service. */
     public boolean eligible() {
-        return eligible;
+        return eligible == null ? false : eligible;
     }
 
     /** Why the server cannot check right now; null when it can. */

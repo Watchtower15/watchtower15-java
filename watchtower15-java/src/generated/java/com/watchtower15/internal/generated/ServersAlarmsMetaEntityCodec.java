@@ -45,10 +45,16 @@ public final class ServersAlarmsMetaEntityCodec implements com.watchtower15.inte
             out.name("name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v1 = v.type();
+        if (v1 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.uuid();
+        if (v2 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

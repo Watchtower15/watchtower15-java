@@ -24,7 +24,7 @@ public final class ServersOsUpdatesHost {
 
     /** Whether the stored list stopped at 500 packages. */
     public boolean packagesTruncated() {
-        return packagesTruncated;
+        return packagesTruncated == null ? false : packagesTruncated;
     }
 
     /** The security updates by severity; null unless all five levels are stored, and always null on an apt server. */

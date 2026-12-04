@@ -66,8 +66,11 @@ public final class ServersContainerInventoryCodec implements com.watchtower15.in
             out.name("reported_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v3 = v.status();
+        if (v3 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

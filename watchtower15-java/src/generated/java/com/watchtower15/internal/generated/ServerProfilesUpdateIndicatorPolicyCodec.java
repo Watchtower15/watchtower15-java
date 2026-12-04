@@ -76,18 +76,33 @@ public final class ServerProfilesUpdateIndicatorPolicyCodec implements com.watch
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServerProfilesUpdateIndicatorPolicy v) {
         out.beginObject();
-        out.name("indicator");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.indicator());
-        out.name("known_folders");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.knownFolders());
-        out.name("reason");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.reason());
+        java.lang.String v0 = v.indicator();
+        if (v0 != null) {
+            out.name("indicator");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.util.List<java.lang.String> v1 = v.knownFolders();
+        if (v1 != null) {
+            out.name("known_folders");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v1);
+        }
+        java.lang.String v2 = v.reason();
+        if (v2 != null) {
+            out.name("reason");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         out.name("review_due");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.reviewDue());
-        out.name("review_on");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.reviewOn());
-        out.name("scope");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.scope());
+        java.lang.String v4 = v.reviewOn();
+        if (v4 != null) {
+            out.name("review_on");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.scope();
+        if (v5 != null) {
+            out.name("scope");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.lang.String> v6 = v.severity();
         if (v6.isPresent()) {
             out.name("severity");
@@ -108,8 +123,11 @@ public final class ServerProfilesUpdateIndicatorPolicyCodec implements com.watch
             out.name("updated_by");
             com.watchtower15.internal.generated.ServerProfilesUpdateIndicatorPolicyUpdatedByCodec.INSTANCE.write(out, v9.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v10 = v.uuid();
+        if (v10 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

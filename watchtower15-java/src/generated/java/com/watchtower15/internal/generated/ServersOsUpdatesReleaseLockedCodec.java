@@ -65,8 +65,11 @@ public final class ServersOsUpdatesReleaseLockedCodec implements com.watchtower1
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersOsUpdatesReleaseLocked v) {
         out.beginObject();
-        out.name("current");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.current());
+        java.lang.String v0 = v.current();
+        if (v0 != null) {
+            out.name("current");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.Long> v1 = v.daysBehind();
         if (v1.isPresent()) {
             out.name("days_behind");

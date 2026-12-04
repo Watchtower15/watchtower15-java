@@ -265,8 +265,11 @@ public final class DomainsScansItemCodec implements com.watchtower15.internal.js
             out.name("registration_date");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v16.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v17 = v.status();
+        if (v17 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         java.util.Optional<java.util.List<java.lang.String>> v18 = v.statusCodes();
         if (v18.isPresent()) {
             out.name("status_codes");
@@ -277,8 +280,11 @@ public final class DomainsScansItemCodec implements com.watchtower15.internal.js
             out.name("updated_date");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v19.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v20 = v.uuid();
+        if (v20 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v20);
+        }
         java.util.Optional<java.time.Instant> v21 = v.validFrom();
         if (v21.isPresent()) {
             out.name("valid_from");

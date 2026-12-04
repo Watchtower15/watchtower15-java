@@ -103,41 +103,71 @@ public final class ServerProfilesUpdateCodec implements com.watchtower15.interna
             out.name("description");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("log_files");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateLogFilesItemCodec.INSTANCE).write(out, v.logFiles());
-        out.name("log_folders");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateLogFoldersItemCodec.INSTANCE).write(out, v.logFolders());
+        java.util.List<com.watchtower15.api.models.ServerProfilesUpdateLogFilesItem> v2 = v.logFiles();
+        if (v2 != null) {
+            out.name("log_files");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateLogFilesItemCodec.INSTANCE).write(out, v2);
+        }
+        java.util.List<com.watchtower15.api.models.ServerProfilesUpdateLogFoldersItem> v3 = v.logFolders();
+        if (v3 != null) {
+            out.name("log_folders");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateLogFoldersItemCodec.INSTANCE).write(out, v3);
+        }
         out.name("logging_disabled");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.loggingDisabled());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("os");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.os());
-        out.name("profile_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.profileType());
+        java.lang.String v5 = v.name();
+        if (v5 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.os();
+        if (v6 != null) {
+            out.name("os");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
+        java.lang.String v7 = v.profileType();
+        if (v7 != null) {
+            out.name("profile_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         java.util.Optional<java.lang.String> v8 = v.serverLedTagFilterMode();
         if (v8.isPresent()) {
             out.name("server_led_tag_filter_mode");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        out.name("server_led_tag_groups");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateServerLedTagGroupsItemCodec.INSTANCE).write(out, v.serverLedTagGroups());
+        java.util.List<com.watchtower15.api.models.ServerProfilesUpdateServerLedTagGroupsItem> v9 = v.serverLedTagGroups();
+        if (v9 != null) {
+            out.name("server_led_tag_groups");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateServerLedTagGroupsItemCodec.INSTANCE).write(out, v9);
+        }
         out.name("server_led_tagging");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.serverLedTagging());
         out.name("servers_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.serversCount());
-        out.name("slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.slug());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateTagsItemCodec.INSTANCE).write(out, v.tags());
+        java.lang.String v12 = v.slug();
+        if (v12 != null) {
+            out.name("slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        java.util.List<com.watchtower15.api.models.ServerProfilesUpdateTagsItem> v13 = v.tags();
+        if (v13 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServerProfilesUpdateTagsItemCodec.INSTANCE).write(out, v13);
+        }
         out.name("telemetry_capture_all");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.telemetryCaptureAll());
         out.name("telemetry_disabled");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.telemetryDisabled());
-        out.name("telemetry_options");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.telemetryOptions());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.util.List<java.lang.String> v16 = v.telemetryOptions();
+        if (v16 != null) {
+            out.name("telemetry_options");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v16);
+        }
+        java.lang.String v17 = v.uuid();
+        if (v17 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

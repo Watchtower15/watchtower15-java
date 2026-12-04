@@ -150,8 +150,11 @@ public final class ServersDiskReportReportCodec implements com.watchtower15.inte
             out.name("requested_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v8 = v.status();
+        if (v8 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         java.util.Optional<java.lang.String> v9 = v.trigger();
         if (v9.isPresent()) {
             out.name("trigger");

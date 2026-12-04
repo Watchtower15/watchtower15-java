@@ -129,8 +129,11 @@ public final class ServersVolumesItemCodec implements com.watchtower15.internal.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersVolumesItem v) {
         out.beginObject();
-        out.name("classification");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.classification());
+        java.lang.String v0 = v.classification();
+        if (v0 != null) {
+            out.name("classification");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.device();
         if (v1.isPresent()) {
             out.name("device");
@@ -156,8 +159,11 @@ public final class ServersVolumesItemCodec implements com.watchtower15.internal.
             out.name("free_bytes");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v5.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v6 = v.healthStatus();
+        if (v6 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.lang.Long> v7 = v.inodesFree();
         if (v7.isPresent()) {
             out.name("inodes_free");
@@ -175,10 +181,16 @@ public final class ServersVolumesItemCodec implements com.watchtower15.internal.
         }
         out.name("monitored");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.monitored());
-        out.name("mount_point");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.mountPoint());
-        out.name("open_incidents");
-        com.watchtower15.internal.generated.ServersVolumesItemOpenIncidentsCodec.INSTANCE.write(out, v.openIncidents());
+        java.lang.String v11 = v.mountPoint();
+        if (v11 != null) {
+            out.name("mount_point");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
+        com.watchtower15.api.models.ServersVolumesItemOpenIncidents v12 = v.openIncidents();
+        if (v12 != null) {
+            out.name("open_incidents");
+            com.watchtower15.internal.generated.ServersVolumesItemOpenIncidentsCodec.INSTANCE.write(out, v12);
+        }
         java.util.Optional<java.lang.Boolean> v13 = v.readOnly();
         if (v13.isPresent()) {
             out.name("read_only");
@@ -199,8 +211,11 @@ public final class ServersVolumesItemCodec implements com.watchtower15.internal.
             out.name("used_percent");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v16.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v17 = v.uuid();
+        if (v17 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

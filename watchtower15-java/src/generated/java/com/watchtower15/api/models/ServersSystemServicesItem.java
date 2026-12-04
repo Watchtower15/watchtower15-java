@@ -87,7 +87,7 @@ public final class ServersSystemServicesItem {
 
     /** Whether the unit's alarms are armed: only a monitored unit the agent found healthy has any. */
     public boolean alarmsArmed() {
-        return alarmsArmed;
+        return alarmsArmed == null ? false : alarmsArmed;
     }
 
     /** The latest CPU as a percentage of one core, two decimals; null where not reported (not running, CPU accounting off, an older agent). */
@@ -112,7 +112,7 @@ public final class ServersSystemServicesItem {
 
     /** Whether the agent finds the unit healthy: it reads up, or it ended by itself the way its own unit file lists as a success. */
     public boolean healthy() {
-        return healthy;
+        return healthy == null ? false : healthy;
     }
 
     /** systemd's <code>LoadState</code>. */
@@ -132,7 +132,7 @@ public final class ServersSystemServicesItem {
 
     /** Whether the unit is monitored: only a monitored unit has alarms and store figures. */
     public boolean monitored() {
-        return monitored;
+        return monitored == null ? false : monitored;
     }
 
     /** Restarts in the range; null where the store has none. */

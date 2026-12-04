@@ -150,8 +150,11 @@ public final class ServersOsUpdatesCodec implements com.watchtower15.internal.js
             out.name("reboot");
             com.watchtower15.internal.generated.ServersOsUpdatesRebootCodec.INSTANCE.write(out, v7.get());
         }
-        out.name("recheck");
-        com.watchtower15.internal.generated.ServersOsUpdatesRecheckCodec.INSTANCE.write(out, v.recheck());
+        com.watchtower15.api.models.ServersOsUpdatesRecheck v8 = v.recheck();
+        if (v8 != null) {
+            out.name("recheck");
+            com.watchtower15.internal.generated.ServersOsUpdatesRecheckCodec.INSTANCE.write(out, v8);
+        }
         java.util.Optional<com.watchtower15.api.models.ServersOsUpdatesReleaseLocked> v9 = v.releaseLocked();
         if (v9.isPresent()) {
             out.name("release_locked");
@@ -167,8 +170,11 @@ public final class ServersOsUpdatesCodec implements com.watchtower15.internal.js
             out.name("stale");
             com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v11.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v12 = v.status();
+        if (v12 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

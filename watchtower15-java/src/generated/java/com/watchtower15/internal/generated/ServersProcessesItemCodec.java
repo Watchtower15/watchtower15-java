@@ -76,15 +76,21 @@ public final class ServersProcessesItemCodec implements com.watchtower15.interna
             out.name("open_files_percent");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v2.get());
         }
-        out.name("owner");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.owner());
+        java.lang.String v3 = v.owner();
+        if (v3 != null) {
+            out.name("owner");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<java.lang.Long> v4 = v.processCount();
         if (v4.isPresent()) {
             out.name("process_count");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v4.get());
         }
-        out.name("process_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.processName());
+        java.lang.String v5 = v.processName();
+        if (v5 != null) {
+            out.name("process_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

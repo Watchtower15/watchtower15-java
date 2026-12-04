@@ -34,7 +34,7 @@ public final class UserAiClientsListItem {
 
     /** How many calls the client made today (UTC); 0 for a connection that is not active. */
     public long callsToday() {
-        return callsToday;
+        return callsToday == null ? 0L : callsToday;
     }
 
     /** The name the AI client gave itself when it connected. */

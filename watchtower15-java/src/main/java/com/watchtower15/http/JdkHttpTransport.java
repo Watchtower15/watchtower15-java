@@ -233,6 +233,12 @@ public final class JdkHttpTransport implements HttpTransport {
         if (cause instanceof ApiConnectionException) {
             return cause;
         }
+        // The JDK client wraps what it gave up on in an IOException("Too many retries").
+        if (cause instanceof IOException wrapper
+                && wrapper.getCause() != null
+                && "Too many retries".equals(wrapper.getMessage())) {
+            cause = wrapper.getCause();
+        }
         if (cause instanceof HttpConnectTimeoutException) {
             return new ApiConnectionException(
                     "the connection timed out", cause, false, true, false);

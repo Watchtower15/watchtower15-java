@@ -53,7 +53,7 @@ public final class ServersListItem {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** Epoch milliseconds. When the agent last reported; null when it never did. */

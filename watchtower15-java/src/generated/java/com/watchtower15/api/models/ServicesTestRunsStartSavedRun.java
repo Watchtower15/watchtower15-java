@@ -24,12 +24,12 @@ public final class ServicesTestRunsStartSavedRun {
 
     /** How many times the run was tried: 1 plus its fast retries. */
     public long attempts() {
-        return attempts;
+        return attempts == null ? 0L : attempts;
     }
 
     /** How long the whole run took, in milliseconds. */
     public long durationMs() {
-        return durationMs;
+        return durationMs == null ? 0L : durationMs;
     }
 
     /** A short name for why a <code>budget_exceeded</code> or <code>refused</code> run ended so; null otherwise. */

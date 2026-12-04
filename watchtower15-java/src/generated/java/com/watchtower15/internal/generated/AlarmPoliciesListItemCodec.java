@@ -73,12 +73,18 @@ public final class AlarmPoliciesListItemCodec implements com.watchtower15.intern
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.criticalUsesWarning());
         out.name("default");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.default_());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v6 = v.name();
+        if (v6 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         out.name("notifies_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.notifiesCount());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v8 = v.uuid();
+        if (v8 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

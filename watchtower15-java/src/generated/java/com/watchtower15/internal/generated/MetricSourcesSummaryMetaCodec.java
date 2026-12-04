@@ -35,8 +35,11 @@ public final class MetricSourcesSummaryMetaCodec implements com.watchtower15.int
         out.beginObject();
         out.name("rolled_up");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.rolledUp());
-        out.name("window");
-        com.watchtower15.internal.generated.MetricSourcesSummaryMetaWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.MetricSourcesSummaryMetaWindow v1 = v.window();
+        if (v1 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.MetricSourcesSummaryMetaWindowCodec.INSTANCE.write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

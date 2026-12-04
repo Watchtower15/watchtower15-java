@@ -33,10 +33,16 @@ public final class OrganisationViewLimitsCodec implements com.watchtower15.inter
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.OrganisationViewLimits v) {
         out.beginObject();
-        out.name("api");
-        com.watchtower15.internal.generated.OrganisationViewLimitsApiCodec.INSTANCE.write(out, v.api());
-        out.name("resources");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.generated.OrganisationLimitCodec.INSTANCE).write(out, v.resources());
+        com.watchtower15.api.models.OrganisationViewLimitsApi v0 = v.api();
+        if (v0 != null) {
+            out.name("api");
+            com.watchtower15.internal.generated.OrganisationViewLimitsApiCodec.INSTANCE.write(out, v0);
+        }
+        java.util.Map<java.lang.String, com.watchtower15.api.models.OrganisationLimit> v1 = v.resources();
+        if (v1 != null) {
+            out.name("resources");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.generated.OrganisationLimitCodec.INSTANCE).write(out, v1);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

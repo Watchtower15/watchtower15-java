@@ -37,7 +37,7 @@ public final class LogsContextItemsItemHttp {
 
     /** The HTTP status code. */
     public long status() {
-        return status;
+        return status == null ? 0L : status;
     }
 
     /** The upstream's status as nginx wrote it (<code>502, 502</code> when it tried twice); null when there was none, and for every format but <code>wt15_relay</code>. */

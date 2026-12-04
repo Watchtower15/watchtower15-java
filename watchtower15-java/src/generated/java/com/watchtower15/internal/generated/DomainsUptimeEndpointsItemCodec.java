@@ -56,8 +56,11 @@ public final class DomainsUptimeEndpointsItemCodec implements com.watchtower15.i
         out.beginObject();
         out.name("checks_30d");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.checks30d());
-        out.name("endpoint");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.endpoint());
+        java.lang.String v1 = v.endpoint();
+        if (v1 != null) {
+            out.name("endpoint");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.Double> v2 = v.uptime24hPercent();
         if (v2.isPresent()) {
             out.name("uptime_24h_percent");

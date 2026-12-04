@@ -20,12 +20,12 @@ public final class ServersForgetPort {
 
     /** Whether the port was removed rather than retired, which happens to an ephemeral port that was not tracked. */
     public boolean deleted() {
-        return deleted;
+        return deleted == null ? false : deleted;
     }
 
     /** How many open incidents of the port's alarms were resolved silently. */
     public long incidentsResolved() {
-        return incidentsResolved;
+        return incidentsResolved == null ? 0L : incidentsResolved;
     }
 
     /** Epoch milliseconds. When the port was retired; null when it was removed instead. */

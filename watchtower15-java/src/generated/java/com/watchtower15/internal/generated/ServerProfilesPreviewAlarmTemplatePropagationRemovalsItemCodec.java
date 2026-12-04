@@ -49,12 +49,18 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationRemovalsItemCode
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServerProfilesPreviewAlarmTemplatePropagationRemovalsItem v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         out.name("open_incidents_resolved");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.openIncidentsResolved());
-        out.name("operation");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.operation());
+        java.lang.String v2 = v.operation();
+        if (v2 != null) {
+            out.name("operation");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.ruleSlug();
         if (v3.isPresent()) {
             out.name("rule_slug");

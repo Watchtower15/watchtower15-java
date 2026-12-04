@@ -74,35 +74,56 @@ public final class UserApiKeysListItemCodec implements com.watchtower15.internal
         out.beginObject();
         out.name("calls_today");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.callsToday());
-        out.name("created_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.createdAt());
+        java.time.Instant v1 = v.createdAt();
+        if (v1 != null) {
+            out.name("created_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         java.util.Optional<java.time.Instant> v2 = v.expiresAt();
         if (v2.isPresent()) {
             out.name("expires_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        out.name("last_four");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.lastFour());
+        java.lang.String v3 = v.lastFour();
+        if (v3 != null) {
+            out.name("last_four");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<java.time.Instant> v4 = v.lastUsedAt();
         if (v4.isPresent()) {
             out.name("last_used_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("redacted_key");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.redactedKey());
+        java.lang.String v5 = v.name();
+        if (v5 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.redactedKey();
+        if (v6 != null) {
+            out.name("redacted_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.time.Instant> v7 = v.revokedAt();
         if (v7.isPresent()) {
             out.name("revoked_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7.get());
         }
-        out.name("scopes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.scopes());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.UserAiClientsListStatus::of).write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.util.List<java.lang.String> v8 = v.scopes();
+        if (v8 != null) {
+            out.name("scopes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v8);
+        }
+        com.watchtower15.api.models.UserAiClientsListStatus v9 = v.status();
+        if (v9 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.UserAiClientsListStatus::of).write(out, v9);
+        }
+        java.lang.String v10 = v.uuid();
+        if (v10 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

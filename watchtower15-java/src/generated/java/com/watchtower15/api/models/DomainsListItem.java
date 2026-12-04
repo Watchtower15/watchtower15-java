@@ -39,7 +39,7 @@ public final class DomainsListItem {
 
     /** Whether monitoring is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The domain's page in the console. */

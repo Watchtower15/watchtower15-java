@@ -88,7 +88,7 @@ public final class ServersDiskReportReport {
 
     /** Whether a limit cut the walk short. */
     public boolean truncated() {
-        return truncated;
+        return truncated == null ? false : truncated;
     }
 
     /** Used space the walk could not attribute to a path, in bytes; can be negative. Null until one has finished. */

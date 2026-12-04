@@ -97,7 +97,7 @@ class LogShipperTest {
         offer(shipper, 1);
         LogFlushReport report = shipper.flush();
         assertEquals("volume_limit", report.failure().orElseThrow());
-        assertEquals(1L, report.notSent().get("failed"));
+        assertEquals(1L, report.notSent().get("volume_limit"));
         assertFalse(shipper.offer(line(1)));
         clock.advance(Duration.ofMinutes(59));
         assertFalse(shipper.offer(line(2)));

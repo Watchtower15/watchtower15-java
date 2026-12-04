@@ -16,7 +16,7 @@ public final class AlarmChannelsSendTest {
 
     /** Always true: the call is refused when the message could not be sent. */
     public boolean sent() {
-        return sent;
+        return sent == null ? false : sent;
     }
 
     /** The channel's uuid. */

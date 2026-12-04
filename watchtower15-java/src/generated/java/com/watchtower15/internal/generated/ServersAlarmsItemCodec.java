@@ -161,17 +161,26 @@ public final class ServersAlarmsItemCodec implements com.watchtower15.internal.j
             out.name("aggregation");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("alarm_policies");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersAlarmsItemAlarmPoliciesItemCodec.INSTANCE).write(out, v.alarmPolicies());
+        java.util.List<com.watchtower15.api.models.ServersAlarmsItemAlarmPoliciesItem> v3 = v.alarmPolicies();
+        if (v3 != null) {
+            out.name("alarm_policies");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersAlarmsItemAlarmPoliciesItemCodec.INSTANCE).write(out, v3);
+        }
         java.util.Optional<java.lang.String> v4 = v.alarmType();
         if (v4.isPresent()) {
             out.name("alarm_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("classification");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.classification());
-        out.name("comparison_operator");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.comparisonOperator());
+        java.lang.String v5 = v.classification();
+        if (v5 != null) {
+            out.name("classification");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.comparisonOperator();
+        if (v6 != null) {
+            out.name("comparison_operator");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         out.name("critical_consecutive_failures_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.criticalConsecutiveFailuresCount());
         java.util.Optional<java.lang.Double> v8 = v.criticalThreshold();
@@ -189,17 +198,26 @@ public final class ServersAlarmsItemCodec implements com.watchtower15.internal.j
             out.name("description");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        out.name("entity");
-        com.watchtower15.internal.generated.ServersAlarmsItemEntityCodec.INSTANCE.write(out, v.entity());
+        com.watchtower15.api.models.ServersAlarmsItemEntity v11 = v.entity();
+        if (v11 != null) {
+            out.name("entity");
+            com.watchtower15.internal.generated.ServersAlarmsItemEntityCodec.INSTANCE.write(out, v11);
+        }
         java.util.Optional<java.lang.String> v12 = v.inactiveReason();
         if (v12.isPresent()) {
             out.name("inactive_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v12.get());
         }
-        out.name("metric_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.metricName());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v13 = v.metricName();
+        if (v13 != null) {
+            out.name("metric_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
+        java.lang.String v14 = v.name();
+        if (v14 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v14);
+        }
         out.name("notify_on_acknowledge");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.notifyOnAcknowledge());
         out.name("notify_on_resolve");
@@ -209,12 +227,18 @@ public final class ServersAlarmsItemCodec implements com.watchtower15.internal.j
             out.name("parent_entity");
             com.watchtower15.internal.generated.ServersAlarmsItemParentEntityCodec.INSTANCE.write(out, v17.get());
         }
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleSlug());
+        java.lang.String v18 = v.ruleSlug();
+        if (v18 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
+        }
         out.name("self_resolving");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.selfResolving());
-        out.name("state");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.State::of).write(out, v.state());
+        com.watchtower15.api.models.State v20 = v.state();
+        if (v20 != null) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.State::of).write(out, v20);
+        }
         java.util.Optional<java.time.Instant> v21 = v.stateSince();
         if (v21.isPresent()) {
             out.name("state_since");
@@ -225,8 +249,11 @@ public final class ServersAlarmsItemCodec implements com.watchtower15.internal.j
             out.name("unit");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v22.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v23 = v.uuid();
+        if (v23 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v23);
+        }
         out.name("warning_consecutive_failures_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.warningConsecutiveFailuresCount());
         java.util.Optional<java.lang.Double> v25 = v.warningThreshold();

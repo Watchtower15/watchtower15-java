@@ -54,7 +54,7 @@ public final class LogsContextItemsItem {
 
     /** True on the line asked for, false on the others. */
     public boolean isAnchor() {
-        return isAnchor;
+        return isAnchor == null ? false : isAnchor;
     }
 
     /** One of <code>debug</code>, <code>info</code>, <code>notice</code>, <code>warning</code>, <code>error</code>, <code>critical</code>, <code>alert</code>, <code>emergency</code>; null for a line with no level. */

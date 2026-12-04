@@ -54,8 +54,11 @@ public final class ServersUpdateAlarmSnoozeProfileCodec implements com.watchtowe
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersUpdateAlarmSnoozeProfile v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.reason();
         if (v1.isPresent()) {
             out.name("reason");
@@ -71,8 +74,11 @@ public final class ServersUpdateAlarmSnoozeProfileCodec implements com.watchtowe
             out.name("until");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.uuid();
+        if (v4 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

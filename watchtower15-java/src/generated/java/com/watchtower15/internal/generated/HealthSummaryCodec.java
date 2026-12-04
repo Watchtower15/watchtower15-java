@@ -45,18 +45,36 @@ public final class HealthSummaryCodec implements com.watchtower15.internal.json.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.HealthSummary v) {
         out.beginObject();
-        out.name("domains");
-        com.watchtower15.internal.generated.HealthSummaryDomainsCodec.INSTANCE.write(out, v.domains());
-        out.name("generated_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.generatedAt());
-        out.name("log_sources");
-        com.watchtower15.internal.generated.HealthSummaryLogSourcesCodec.INSTANCE.write(out, v.logSources());
-        out.name("scans");
-        com.watchtower15.internal.generated.HealthSummaryScansCodec.INSTANCE.write(out, v.scans());
-        out.name("servers");
-        com.watchtower15.internal.generated.HealthSummaryServersCodec.INSTANCE.write(out, v.servers());
-        out.name("services");
-        com.watchtower15.internal.generated.HealthSummaryServicesCodec.INSTANCE.write(out, v.services());
+        com.watchtower15.api.models.HealthSummaryDomains v0 = v.domains();
+        if (v0 != null) {
+            out.name("domains");
+            com.watchtower15.internal.generated.HealthSummaryDomainsCodec.INSTANCE.write(out, v0);
+        }
+        java.time.Instant v1 = v.generatedAt();
+        if (v1 != null) {
+            out.name("generated_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
+        com.watchtower15.api.models.HealthSummaryLogSources v2 = v.logSources();
+        if (v2 != null) {
+            out.name("log_sources");
+            com.watchtower15.internal.generated.HealthSummaryLogSourcesCodec.INSTANCE.write(out, v2);
+        }
+        com.watchtower15.api.models.HealthSummaryScans v3 = v.scans();
+        if (v3 != null) {
+            out.name("scans");
+            com.watchtower15.internal.generated.HealthSummaryScansCodec.INSTANCE.write(out, v3);
+        }
+        com.watchtower15.api.models.HealthSummaryServers v4 = v.servers();
+        if (v4 != null) {
+            out.name("servers");
+            com.watchtower15.internal.generated.HealthSummaryServersCodec.INSTANCE.write(out, v4);
+        }
+        com.watchtower15.api.models.HealthSummaryServices v5 = v.services();
+        if (v5 != null) {
+            out.name("services");
+            com.watchtower15.internal.generated.HealthSummaryServicesCodec.INSTANCE.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

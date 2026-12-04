@@ -7,12 +7,32 @@ import org.jspecify.annotations.Nullable;
 public final class Require {
     private Require() {}
 
+    private static final ThreadLocal<Boolean> READING = ThreadLocal.withInitial(() -> false);
+
     /**
-     * A required response field: a field the answer lacked is an UnexpectedResponseException's
-     * cause, here a ConfigurationException naming it.
+     * Starts reading a response: a required field the answer lacks is then left unset (a <code>null
+     * </code> member) and never an error, since the server may omit what an older or newer API does
+     * not send, and the fields it did send stay usable; a wrong type is still refused. Answers the
+     * state to give back to {@link #endReading}.
      */
+    public static boolean beginReading() {
+        boolean before = READING.get();
+        READING.set(true);
+        return before;
+    }
+
+    /** Ends what {@link #beginReading} began. */
+    public static void endReading(boolean before) {
+        READING.set(before);
+    }
+
+    /**
+     * A required field: built by a caller, one that is not set is a ConfigurationException naming
+     * it; read from an answer, one the answer lacked is left unset.
+     */
+    @SuppressWarnings("NullAway")
     public static <T> T field(@Nullable T value, String wireName) {
-        if (value == null) {
+        if (value == null && !READING.get()) {
             throw new ConfigurationException("the required field " + wireName + " is not set");
         }
         return value;

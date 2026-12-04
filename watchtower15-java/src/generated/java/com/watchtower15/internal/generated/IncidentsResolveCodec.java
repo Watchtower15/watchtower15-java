@@ -55,8 +55,11 @@ public final class IncidentsResolveCodec implements com.watchtower15.internal.js
         out.beginObject();
         out.name("changed");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.changed());
-        out.name("resolution");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.resolution());
+        com.watchtower15.JsonValue v1 = v.resolution();
+        if (v1 != null) {
+            out.name("resolution");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v1);
+        }
         java.util.Optional<java.time.Instant> v2 = v.resolvedAt();
         if (v2.isPresent()) {
             out.name("resolved_at");
@@ -67,10 +70,16 @@ public final class IncidentsResolveCodec implements com.watchtower15.internal.js
             out.name("resolved_by");
             com.watchtower15.internal.generated.IncidentsResolveResolvedByCodec.INSTANCE.write(out, v3.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v4 = v.status();
+        if (v4 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        java.lang.String v5 = v.uuid();
+        if (v5 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

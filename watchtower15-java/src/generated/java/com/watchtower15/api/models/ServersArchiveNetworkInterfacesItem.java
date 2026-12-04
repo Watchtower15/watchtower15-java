@@ -34,7 +34,7 @@ public final class ServersArchiveNetworkInterfacesItem {
 
     /** Whether the interface is up. */
     public boolean isUp() {
-        return isUp;
+        return isUp == null ? false : isUp;
     }
 
     /** The properties the SDK does not know, as received. */

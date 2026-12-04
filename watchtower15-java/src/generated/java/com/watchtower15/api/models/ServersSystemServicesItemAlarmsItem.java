@@ -25,7 +25,7 @@ public final class ServersSystemServicesItemAlarmsItem {
 
     /** Whether the open incident has been acknowledged. */
     public boolean acknowledged() {
-        return acknowledged;
+        return acknowledged == null ? false : acknowledged;
     }
 
     /** The uuid of the open incident: the id to pass to <code>GET /v1/incidents/{incident_uuid}</code>; null when it is not known. */

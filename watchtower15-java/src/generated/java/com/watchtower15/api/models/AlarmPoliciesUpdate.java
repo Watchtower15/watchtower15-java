@@ -34,12 +34,12 @@ public final class AlarmPoliciesUpdate {
 
     /** Whether every alarm channel of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allChannels() {
-        return allChannels;
+        return allChannels == null ? false : allChannels;
     }
 
     /** Whether every contact group of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allGroups() {
-        return allGroups;
+        return allGroups == null ? false : allGroups;
     }
 
     /** The ways every group member is reached when <code>all_groups</code> is on for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
@@ -49,7 +49,7 @@ public final class AlarmPoliciesUpdate {
 
     /** Whether every user of the organisation is notified for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
     public boolean allUsers() {
-        return allUsers;
+        return allUsers == null ? false : allUsers;
     }
 
     /** The ways every user is reached when <code>all_users</code> is on for a warning incident (and a critical one while <code>critical_uses_warning</code> is true). */
@@ -64,12 +64,12 @@ public final class AlarmPoliciesUpdate {
 
     /** Whether critical incidents use the same routing as warning ones. While true, <code>critical</code> is null. */
     public boolean criticalUsesWarning() {
-        return criticalUsesWarning;
+        return criticalUsesWarning == null ? false : criticalUsesWarning;
     }
 
     /** Whether this is the organisation's default policy, which cannot be deleted. */
     public boolean default_() {
-        return default_;
+        return default_ == null ? false : default_;
     }
 
     /** The policy's name. */

@@ -57,15 +57,21 @@ public final class MetricSourcesSeriesItemCodec implements com.watchtower15.inte
         }
         out.name("available");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.available());
-        out.name("metric");
-        com.watchtower15.internal.generated.MetricSourcesSeriesItemMetricCodec.INSTANCE.write(out, v.metric());
+        com.watchtower15.api.models.MetricSourcesSeriesItemMetric v2 = v.metric();
+        if (v2 != null) {
+            out.name("metric");
+            com.watchtower15.internal.generated.MetricSourcesSeriesItemMetricCodec.INSTANCE.write(out, v2);
+        }
         java.util.Optional<java.lang.String> v3 = v.reason();
         if (v3.isPresent()) {
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("series");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesSeriesItemSeriesItemCodec.INSTANCE).write(out, v.series());
+        java.util.List<com.watchtower15.api.models.MetricSourcesSeriesItemSeriesItem> v4 = v.series();
+        if (v4 != null) {
+            out.name("series");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.MetricSourcesSeriesItemSeriesItemCodec.INSTANCE).write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

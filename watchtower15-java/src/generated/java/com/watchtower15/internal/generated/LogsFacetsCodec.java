@@ -39,14 +39,23 @@ public final class LogsFacetsCodec implements com.watchtower15.internal.json.Cod
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.LogsFacets v) {
         out.beginObject();
-        out.name("levels");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsFacetsLevelsItemCodec.INSTANCE).write(out, v.levels());
-        out.name("streams");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsFacetsStreamsItemCodec.INSTANCE).write(out, v.streams());
+        java.util.List<com.watchtower15.api.models.LogsFacetsLevelsItem> v0 = v.levels();
+        if (v0 != null) {
+            out.name("levels");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsFacetsLevelsItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.LogsFacetsStreamsItem> v1 = v.streams();
+        if (v1 != null) {
+            out.name("streams");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsFacetsStreamsItemCodec.INSTANCE).write(out, v1);
+        }
         out.name("unlevelled_count");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.unlevelledCount());
-        out.name("window");
-        com.watchtower15.internal.generated.LogsFacetsWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.LogsFacetsWindow v3 = v.window();
+        if (v3 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.LogsFacetsWindowCodec.INSTANCE.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

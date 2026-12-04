@@ -48,12 +48,12 @@ public final class ServicesRunsView {
 
     /** How many times the run was tried. */
     public long attempts() {
-        return attempts;
+        return attempts == null ? 0L : attempts;
     }
 
     /** The run's time budget, in milliseconds. */
     public long budgetMs() {
-        return budgetMs;
+        return budgetMs == null ? 0L : budgetMs;
     }
 
     /** The server that ran it. */
@@ -68,12 +68,12 @@ public final class ServicesRunsView {
 
     /** How long the run took, in milliseconds. */
     public long durationMs() {
-        return durationMs;
+        return durationMs == null ? 0L : durationMs;
     }
 
     /** Whether the run is kept for ten years. */
     public boolean eventful() {
-        return eventful;
+        return eventful == null ? false : eventful;
     }
 
     /** Why that step failed. */
@@ -118,7 +118,7 @@ public final class ServicesRunsView {
 
     /** How many steps ran. */
     public long stepsRun() {
-        return stepsRun;
+        return stepsRun == null ? 0L : stepsRun;
     }
 
     /** Why the run happened. */
@@ -128,7 +128,7 @@ public final class ServicesRunsView {
 
     /** The version's number. */
     public long version() {
-        return version;
+        return version == null ? 0L : version;
     }
 
     /** The saved version this run ran. */

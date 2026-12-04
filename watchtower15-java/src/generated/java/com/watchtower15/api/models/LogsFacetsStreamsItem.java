@@ -15,7 +15,7 @@ public final class LogsFacetsStreamsItem {
 
     /** The number of matching lines in the stream. */
     public long count() {
-        return count;
+        return count == null ? 0L : count;
     }
 
     /** The stream's name. */

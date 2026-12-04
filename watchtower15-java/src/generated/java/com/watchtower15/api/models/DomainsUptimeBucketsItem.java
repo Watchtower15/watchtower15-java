@@ -48,7 +48,7 @@ public final class DomainsUptimeBucketsItem {
 
     /** The number of checks made in the hour. */
     public long total() {
-        return total;
+        return total == null ? 0L : total;
     }
 
     /** The properties the SDK does not know, as received. */

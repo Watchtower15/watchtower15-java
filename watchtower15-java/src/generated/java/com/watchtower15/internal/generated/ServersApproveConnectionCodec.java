@@ -54,8 +54,11 @@ public final class ServersApproveConnectionCodec implements com.watchtower15.int
             out.name("proxy_port");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v1.get());
         }
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v2 = v.type();
+        if (v2 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

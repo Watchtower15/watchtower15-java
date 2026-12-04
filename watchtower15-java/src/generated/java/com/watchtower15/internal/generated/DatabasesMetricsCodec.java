@@ -39,14 +39,23 @@ public final class DatabasesMetricsCodec implements com.watchtower15.internal.js
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesMetrics v) {
         out.beginObject();
-        out.name("series");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesMetricsSeriesItemCodec.INSTANCE).write(out, v.series());
-        out.name("source");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.source());
+        java.util.List<com.watchtower15.api.models.DatabasesMetricsSeriesItem> v0 = v.series();
+        if (v0 != null) {
+            out.name("series");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesMetricsSeriesItemCodec.INSTANCE).write(out, v0);
+        }
+        java.lang.String v1 = v.source();
+        if (v1 != null) {
+            out.name("source");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         out.name("step_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepSeconds());
-        out.name("window");
-        com.watchtower15.internal.generated.DatabasesMetricsWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.DatabasesMetricsWindow v3 = v.window();
+        if (v3 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.DatabasesMetricsWindowCodec.INSTANCE.write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -26,7 +26,7 @@ public final class MetricSourcesSeriesItem {
 
     /** Whether the metric has data to chart: false while it awaits approval. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** The metric the series belongs to. */

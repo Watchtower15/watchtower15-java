@@ -53,7 +53,7 @@ public final class ServersPortsItem {
 
     /** Whether the port has a series, alarms and a history: not ephemeral, or ephemeral and tracked. */
     public boolean charted() {
-        return charted;
+        return charted == null ? false : charted;
     }
 
     /** Epoch milliseconds. When the port was last seen closing; null while it is open. */
@@ -63,7 +63,7 @@ public final class ServersPortsItem {
 
     /** Whether the port is marked as expected to be open. */
     public boolean expected() {
-        return expected;
+        return expected == null ? false : expected;
     }
 
     /** Epoch milliseconds. When the agent first reported the port. */
@@ -78,7 +78,7 @@ public final class ServersPortsItem {
 
     /** Whether the port is listening now. */
     public boolean isOpen() {
-        return isOpen;
+        return isOpen == null ? false : isOpen;
     }
 
     /** Epoch milliseconds. When the port was last seen opening; null when not known. */
@@ -88,7 +88,7 @@ public final class ServersPortsItem {
 
     /** The port number. */
     public long port() {
-        return port;
+        return port == null ? 0L : port;
     }
 
     /** The owner's kernel <code>comm</code>, never a command line. */
@@ -113,7 +113,7 @@ public final class ServersPortsItem {
 
     /** Whether a user asked for this ephemeral port to be tracked. */
     public boolean tracked() {
-        return tracked;
+        return tracked == null ? false : tracked;
     }
 
     /** The UUID of the port. */

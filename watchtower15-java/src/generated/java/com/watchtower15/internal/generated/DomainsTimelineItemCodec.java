@@ -122,8 +122,11 @@ public final class DomainsTimelineItemCodec implements com.watchtower15.internal
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DomainsTimelineItem v) {
         out.beginObject();
-        out.name("at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.at());
+        java.time.Instant v0 = v.at();
+        if (v0 != null) {
+            out.name("at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0);
+        }
         java.util.Optional<java.lang.Boolean> v1 = v.baseline();
         if (v1.isPresent()) {
             out.name("baseline");
@@ -139,22 +142,31 @@ public final class DomainsTimelineItemCodec implements com.watchtower15.internal
             out.name("endpoint");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        out.name("event_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.eventUuid());
+        java.lang.String v4 = v.eventUuid();
+        if (v4 != null) {
+            out.name("event_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.Long> v5 = v.failedForSeconds();
         if (v5.isPresent()) {
             out.name("failed_for_seconds");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v5.get());
         }
-        out.name("flags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.flags());
+        java.util.List<java.lang.String> v6 = v.flags();
+        if (v6 != null) {
+            out.name("flags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v6);
+        }
         java.util.Optional<java.lang.Long> v7 = v.httpStatus();
         if (v7.isPresent()) {
             out.name("http_status");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v7.get());
         }
-        out.name("kind");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.kind());
+        java.lang.String v8 = v.kind();
+        if (v8 != null) {
+            out.name("kind");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         java.util.Optional<java.lang.String> v9 = v.outcome();
         if (v9.isPresent()) {
             out.name("outcome");
@@ -170,10 +182,16 @@ public final class DomainsTimelineItemCodec implements com.watchtower15.internal
             out.name("response_ms");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v11.get());
         }
-        out.name("scan_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.scanType());
-        out.name("scan_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.scanUuid());
+        java.lang.String v12 = v.scanType();
+        if (v12 != null) {
+            out.name("scan_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        java.lang.String v13 = v.scanUuid();
+        if (v13 != null) {
+            out.name("scan_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         java.util.Optional<java.time.Instant> v14 = v.since();
         if (v14.isPresent()) {
             out.name("since");

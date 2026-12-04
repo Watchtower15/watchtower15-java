@@ -134,16 +134,31 @@ public final class ServersIncidentsItemCodec implements com.watchtower15.interna
             out.name("alarm_uuid");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("entity");
-        com.watchtower15.internal.generated.ServersIncidentsItemEntityCodec.INSTANCE.write(out, v.entity());
-        out.name("message");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.message());
-        out.name("metric_name");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.metricName());
-        out.name("notifications");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersIncidentsItemNotificationsItemCodec.INSTANCE).write(out, v.notifications());
+        java.lang.String v3 = v.consoleUrl();
+        if (v3 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        com.watchtower15.api.models.ServersIncidentsItemEntity v4 = v.entity();
+        if (v4 != null) {
+            out.name("entity");
+            com.watchtower15.internal.generated.ServersIncidentsItemEntityCodec.INSTANCE.write(out, v4);
+        }
+        java.lang.String v5 = v.message();
+        if (v5 != null) {
+            out.name("message");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        com.watchtower15.JsonValue v6 = v.metricName();
+        if (v6 != null) {
+            out.name("metric_name");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v6);
+        }
+        java.util.List<com.watchtower15.api.models.ServersIncidentsItemNotificationsItem> v7 = v.notifications();
+        if (v7 != null) {
+            out.name("notifications");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersIncidentsItemNotificationsItemCodec.INSTANCE).write(out, v7);
+        }
         java.util.Optional<com.watchtower15.api.models.ServersIncidentsItemParentEntity> v8 = v.parentEntity();
         if (v8.isPresent()) {
             out.name("parent_entity");
@@ -161,16 +176,31 @@ public final class ServersIncidentsItemCodec implements com.watchtower15.interna
         }
         out.name("resolved_by_system");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.resolvedBySystem());
-        out.name("rule_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleName());
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.ruleSlug());
-        out.name("scan_type");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.scanType());
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v12 = v.ruleName();
+        if (v12 != null) {
+            out.name("rule_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        com.watchtower15.JsonValue v13 = v.ruleSlug();
+        if (v13 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v13);
+        }
+        com.watchtower15.JsonValue v14 = v.scanType();
+        if (v14 != null) {
+            out.name("scan_type");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v14);
+        }
+        java.lang.String v15 = v.severity();
+        if (v15 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
+        java.lang.String v16 = v.status();
+        if (v16 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+        }
         java.util.Optional<java.time.Instant> v17 = v.triggeredAt();
         if (v17.isPresent()) {
             out.name("triggered_at");
@@ -181,8 +211,11 @@ public final class ServersIncidentsItemCodec implements com.watchtower15.interna
             out.name("unit_state");
             com.watchtower15.internal.generated.ServersIncidentsItemUnitStateCodec.INSTANCE.write(out, v18.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v19 = v.uuid();
+        if (v19 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

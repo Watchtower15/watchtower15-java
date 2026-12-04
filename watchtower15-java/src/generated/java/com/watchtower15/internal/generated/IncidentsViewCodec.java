@@ -172,16 +172,31 @@ public final class IncidentsViewCodec implements com.watchtower15.internal.json.
             out.name("alarm_uuid");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("change_detail");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.generated.IncidentsViewChangeDetailValueCodec.INSTANCE).write(out, v.changeDetail());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
-        out.name("entity");
-        com.watchtower15.internal.generated.IncidentsViewEntityCodec.INSTANCE.write(out, v.entity());
-        out.name("message");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.message());
-        out.name("metric_name");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.metricName());
+        java.util.Map<java.lang.String, com.watchtower15.api.models.IncidentsViewChangeDetailValue> v3 = v.changeDetail();
+        if (v3 != null) {
+            out.name("change_detail");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.generated.IncidentsViewChangeDetailValueCodec.INSTANCE).write(out, v3);
+        }
+        java.lang.String v4 = v.consoleUrl();
+        if (v4 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
+        com.watchtower15.api.models.IncidentsViewEntity v5 = v.entity();
+        if (v5 != null) {
+            out.name("entity");
+            com.watchtower15.internal.generated.IncidentsViewEntityCodec.INSTANCE.write(out, v5);
+        }
+        java.lang.String v6 = v.message();
+        if (v6 != null) {
+            out.name("message");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
+        com.watchtower15.JsonValue v7 = v.metricName();
+        if (v7 != null) {
+            out.name("metric_name");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v7);
+        }
         java.util.Optional<java.time.Instant> v8 = v.notificationHeldAt();
         if (v8.isPresent()) {
             out.name("notification_held_at");
@@ -192,8 +207,11 @@ public final class IncidentsViewCodec implements com.watchtower15.internal.json.
             out.name("notification_sent_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v9.get());
         }
-        out.name("notifications");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.IncidentsViewNotificationsItemCodec.INSTANCE).write(out, v.notifications());
+        java.util.List<com.watchtower15.api.models.IncidentsViewNotificationsItem> v10 = v.notifications();
+        if (v10 != null) {
+            out.name("notifications");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.IncidentsViewNotificationsItemCodec.INSTANCE).write(out, v10);
+        }
         java.util.Optional<com.watchtower15.api.models.IncidentsViewParentEntity> v11 = v.parentEntity();
         if (v11.isPresent()) {
             out.name("parent_entity");
@@ -216,21 +234,36 @@ public final class IncidentsViewCodec implements com.watchtower15.internal.json.
         }
         out.name("resolved_by_system");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.resolvedBySystem());
-        out.name("rule_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.ruleName());
-        out.name("rule_slug");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.ruleSlug());
-        out.name("scan_type");
-        com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v.scanType());
+        java.lang.String v16 = v.ruleName();
+        if (v16 != null) {
+            out.name("rule_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+        }
+        com.watchtower15.JsonValue v17 = v.ruleSlug();
+        if (v17 != null) {
+            out.name("rule_slug");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v17);
+        }
+        com.watchtower15.JsonValue v18 = v.scanType();
+        if (v18 != null) {
+            out.name("scan_type");
+            com.watchtower15.internal.json.Codecs.JSON_VALUE.write(out, v18);
+        }
         java.util.Optional<com.watchtower15.api.models.IncidentsViewServer> v19 = v.server();
         if (v19.isPresent()) {
             out.name("server");
             com.watchtower15.internal.generated.IncidentsViewServerCodec.INSTANCE.write(out, v19.get());
         }
-        out.name("severity");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.severity());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
+        java.lang.String v20 = v.severity();
+        if (v20 != null) {
+            out.name("severity");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v20);
+        }
+        java.lang.String v21 = v.status();
+        if (v21 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v21);
+        }
         java.util.Optional<java.lang.String> v22 = v.triggerScanUuid();
         if (v22.isPresent()) {
             out.name("trigger_scan_uuid");
@@ -246,8 +279,11 @@ public final class IncidentsViewCodec implements com.watchtower15.internal.json.
             out.name("unit_state");
             com.watchtower15.internal.generated.IncidentsViewUnitStateCodec.INSTANCE.write(out, v24.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v25 = v.uuid();
+        if (v25 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v25);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

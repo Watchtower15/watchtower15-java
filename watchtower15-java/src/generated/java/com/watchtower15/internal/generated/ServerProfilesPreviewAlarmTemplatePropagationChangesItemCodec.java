@@ -52,10 +52,16 @@ public final class ServerProfilesPreviewAlarmTemplatePropagationChangesItemCodec
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServerProfilesPreviewAlarmTemplatePropagationChangesItem v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("operation");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.operation());
+        java.lang.String v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.lang.String v1 = v.operation();
+        if (v1 != null) {
+            out.name("operation");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.ruleSlug();
         if (v2.isPresent()) {
             out.name("rule_slug");

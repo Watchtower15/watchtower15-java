@@ -79,12 +79,21 @@ public final class ServersContainersItemCodec implements com.watchtower15.intern
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersContainersItem v) {
         out.beginObject();
-        out.name("container_id");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.containerId());
-        out.name("findings");
-        com.watchtower15.internal.generated.ServersContainersItemFindingsCodec.INSTANCE.write(out, v.findings());
-        out.name("first_seen_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.firstSeenAt());
+        java.lang.String v0 = v.containerId();
+        if (v0 != null) {
+            out.name("container_id");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        com.watchtower15.api.models.ServersContainersItemFindings v1 = v.findings();
+        if (v1 != null) {
+            out.name("findings");
+            com.watchtower15.internal.generated.ServersContainersItemFindingsCodec.INSTANCE.write(out, v1);
+        }
+        java.time.Instant v2 = v.firstSeenAt();
+        if (v2 != null) {
+            out.name("first_seen_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2);
+        }
         java.util.Optional<java.time.Instant> v3 = v.goneAt();
         if (v3.isPresent()) {
             out.name("gone_at");
@@ -100,21 +109,36 @@ public final class ServersContainersItemCodec implements com.watchtower15.intern
             out.name("image_ref");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        out.name("inventory");
-        com.watchtower15.internal.generated.ServersContainersItemInventoryCodec.INSTANCE.write(out, v.inventory());
-        out.name("last_seen_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.lastSeenAt());
-        out.name("runtime");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.runtime());
+        com.watchtower15.api.models.ServersContainersItemInventory v6 = v.inventory();
+        if (v6 != null) {
+            out.name("inventory");
+            com.watchtower15.internal.generated.ServersContainersItemInventoryCodec.INSTANCE.write(out, v6);
+        }
+        java.time.Instant v7 = v.lastSeenAt();
+        if (v7 != null) {
+            out.name("last_seen_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v7);
+        }
+        java.lang.String v8 = v.runtime();
+        if (v8 != null) {
+            out.name("runtime");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
+        }
         java.util.Optional<java.time.Instant> v9 = v.startedAt();
         if (v9.isPresent()) {
             out.name("started_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v9.get());
         }
-        out.name("state");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.state());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v10 = v.state();
+        if (v10 != null) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
+        java.lang.String v11 = v.uuid();
+        if (v11 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -30,7 +30,7 @@ public final class LogsFacets {
 
     /** The number of matching lines with no level: the lines <code>levels[]=unknown</code> selects. <code>levels</code> counts only the lines that have one. */
     public long unlevelledCount() {
-        return unlevelledCount;
+        return unlevelledCount == null ? 0L : unlevelledCount;
     }
 
     /** The time window the lines were counted in; a window that ended in the future ends now. */

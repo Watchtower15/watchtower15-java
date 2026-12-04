@@ -35,7 +35,7 @@ public final class CustomMetricsSeries {
 
     /** Whether the metric has data to chart: false while it awaits approval. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** The metric the series belongs to. */
@@ -60,7 +60,7 @@ public final class CustomMetricsSeries {
 
     /** The width of one step in seconds, the <code>step</code> sent or the one the window's length chose: a point summarises the step that ends at its time. */
     public long stepSeconds() {
-        return stepSeconds;
+        return stepSeconds == null ? 0L : stepSeconds;
     }
 
     /** The IANA time zone the <code>1d</code> and <code>1w</code> points were placed in, the <code>tz</code> sent; null when none was sent. A <code>tz</code> with any other step changes nothing, and is still echoed. */

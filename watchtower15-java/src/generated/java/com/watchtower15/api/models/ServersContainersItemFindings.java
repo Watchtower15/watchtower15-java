@@ -22,27 +22,27 @@ public final class ServersContainersItemFindings {
 
     /** Open findings at the critical level. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Open findings at the info level. */
     public long info() {
-        return info;
+        return info == null ? 0L : info;
     }
 
     /** Open findings that are known exploited vulnerabilities. */
     public long kev() {
-        return kev;
+        return kev == null ? 0L : kev;
     }
 
     /** The open findings. */
     public long open() {
-        return open;
+        return open == null ? 0L : open;
     }
 
     /** Open findings at the warning level. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

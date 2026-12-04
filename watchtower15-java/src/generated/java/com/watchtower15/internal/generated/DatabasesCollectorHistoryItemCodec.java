@@ -61,10 +61,16 @@ public final class DatabasesCollectorHistoryItemCodec implements com.watchtower1
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCollectorHistoryItem v) {
         out.beginObject();
-        out.name("action");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.action());
-        out.name("at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.at());
+        java.lang.String v0 = v.action();
+        if (v0 != null) {
+            out.name("action");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
+        java.time.Instant v1 = v.at();
+        if (v1 != null) {
+            out.name("at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1);
+        }
         java.util.Optional<java.lang.Long> v2 = v.epoch();
         if (v2.isPresent()) {
             out.name("epoch");

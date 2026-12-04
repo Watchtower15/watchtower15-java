@@ -47,7 +47,7 @@ public final class ServerProfilesListItem {
 
     /** Whether the agent collects no logs. */
     public boolean loggingDisabled() {
-        return loggingDisabled;
+        return loggingDisabled == null ? false : loggingDisabled;
     }
 
     /** The profile's name. */
@@ -67,7 +67,7 @@ public final class ServerProfilesListItem {
 
     /** How many servers use the profile. */
     public long serversCount() {
-        return serversCount;
+        return serversCount == null ? 0L : serversCount;
     }
 
     /** Fixed at creation: the value of an install command's <code>--profile=</code>. */
@@ -82,17 +82,17 @@ public final class ServerProfilesListItem {
 
     /** Whether every telemetry option is collected. */
     public boolean telemetryCaptureAll() {
-        return telemetryCaptureAll;
+        return telemetryCaptureAll == null ? false : telemetryCaptureAll;
     }
 
     /** Whether the agent collects no telemetry. */
     public boolean telemetryDisabled() {
-        return telemetryDisabled;
+        return telemetryDisabled == null ? false : telemetryDisabled;
     }
 
     /** How many telemetry options are selected. */
     public long telemetryOptionsCount() {
-        return telemetryOptionsCount;
+        return telemetryOptionsCount == null ? 0L : telemetryOptionsCount;
     }
 
     /** The profile's uuid. */

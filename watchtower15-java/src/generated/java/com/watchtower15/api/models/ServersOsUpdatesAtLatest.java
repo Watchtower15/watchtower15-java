@@ -58,7 +58,7 @@ public final class ServersOsUpdatesAtLatest {
 
     /** Whether more than 500 packages are pending at the latest release. */
     public boolean packagesTruncated() {
-        return packagesTruncated;
+        return packagesTruncated == null ? false : packagesTruncated;
     }
 
     /** The word behind <code>no_inventory</code> or <code>index_unavailable</code>; null when <code>matched</code> or <code>awaiting_match</code>. */
@@ -83,7 +83,7 @@ public final class ServersOsUpdatesAtLatest {
 
     /** Whether the match is <code>matched</code> and was last confirmed more than two days ago. */
     public boolean stale() {
-        return stale;
+        return stale == null ? false : stale;
     }
 
     /** One of <code>matched</code>, <code>no_inventory</code>, <code>index_unavailable</code>, <code>awaiting_match</code>. */

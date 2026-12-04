@@ -121,8 +121,11 @@ public final class LogSourcesRevokeTokenCodec implements com.watchtower15.intern
         }
         out.name("has_ingest_token");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.hasIngestToken());
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v4 = v.healthStatus();
+        if (v4 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.time.Instant> v5 = v.ingestTokenCreatedAt();
         if (v5.isPresent()) {
             out.name("ingest_token_created_at");
@@ -143,8 +146,11 @@ public final class LogSourcesRevokeTokenCodec implements com.watchtower15.intern
             out.name("last_received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v8.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v9 = v.name();
+        if (v9 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
         java.util.Optional<java.lang.Long> v10 = v.silenceCriticalMinutes();
         if (v10.isPresent()) {
             out.name("silence_critical_minutes");
@@ -155,14 +161,26 @@ public final class LogSourcesRevokeTokenCodec implements com.watchtower15.intern
             out.name("silence_warning_minutes");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v11.get());
         }
-        out.name("slug");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.slug());
-        out.name("source_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.sourceType());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogSourcesRevokeTokenTagsItemCodec.INSTANCE).write(out, v.tags());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v12 = v.slug();
+        if (v12 != null) {
+            out.name("slug");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        java.lang.String v13 = v.sourceType();
+        if (v13 != null) {
+            out.name("source_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
+        java.util.List<com.watchtower15.api.models.LogSourcesRevokeTokenTagsItem> v14 = v.tags();
+        if (v14 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogSourcesRevokeTokenTagsItemCodec.INSTANCE).write(out, v14);
+        }
+        java.lang.String v15 = v.uuid();
+        if (v15 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

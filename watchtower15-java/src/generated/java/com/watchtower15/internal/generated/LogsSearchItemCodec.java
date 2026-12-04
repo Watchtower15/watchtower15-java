@@ -131,15 +131,21 @@ public final class LogsSearchItemCodec implements com.watchtower15.internal.json
             out.name("logged_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
         }
-        out.name("message");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.message());
+        java.lang.String v5 = v.message();
+        if (v5 != null) {
+            out.name("message");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
         java.util.Optional<java.time.Instant> v6 = v.receivedAt();
         if (v6.isPresent()) {
             out.name("received_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
         }
-        out.name("source");
-        com.watchtower15.internal.generated.LogsSearchItemSourceCodec.INSTANCE.write(out, v.source());
+        com.watchtower15.api.models.LogsSearchItemSource v7 = v.source();
+        if (v7 != null) {
+            out.name("source");
+            com.watchtower15.internal.generated.LogsSearchItemSourceCodec.INSTANCE.write(out, v7);
+        }
         java.util.Optional<java.lang.String> v8 = v.stream();
         if (v8.isPresent()) {
             out.name("stream");
@@ -150,8 +156,11 @@ public final class LogsSearchItemCodec implements com.watchtower15.internal.json
             out.name("time");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
         }
-        out.name("time_source");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.timeSource());
+        java.lang.String v10 = v.timeSource();
+        if (v10 != null) {
+            out.name("time_source");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
         java.util.Optional<java.lang.String> v11 = v.unit();
         if (v11.isPresent()) {
             out.name("unit");

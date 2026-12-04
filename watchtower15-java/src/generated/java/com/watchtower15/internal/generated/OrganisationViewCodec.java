@@ -56,8 +56,11 @@ public final class OrganisationViewCodec implements com.watchtower15.internal.js
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.OrganisationView v) {
         out.beginObject();
-        out.name("account_type");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.OrganisationViewAccountType::of).write(out, v.accountType());
+        com.watchtower15.api.models.OrganisationViewAccountType v0 = v.accountType();
+        if (v0 != null) {
+            out.name("account_type");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.OrganisationViewAccountType::of).write(out, v0);
+        }
         java.util.Optional<com.watchtower15.api.models.OrganisationViewBilling> v1 = v.billing();
         if (v1.isPresent()) {
             out.name("billing");
@@ -68,14 +71,26 @@ public final class OrganisationViewCodec implements com.watchtower15.internal.js
             out.name("courtesy_until");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        out.name("data_region");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DataRegion::of).write(out, v.dataRegion());
-        out.name("limits");
-        com.watchtower15.internal.generated.OrganisationViewLimitsCodec.INSTANCE.write(out, v.limits());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        com.watchtower15.api.models.DataRegion v3 = v.dataRegion();
+        if (v3 != null) {
+            out.name("data_region");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DataRegion::of).write(out, v3);
+        }
+        com.watchtower15.api.models.OrganisationViewLimits v4 = v.limits();
+        if (v4 != null) {
+            out.name("limits");
+            com.watchtower15.internal.generated.OrganisationViewLimitsCodec.INSTANCE.write(out, v4);
+        }
+        java.lang.String v5 = v.name();
+        if (v5 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.uuid();
+        if (v6 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

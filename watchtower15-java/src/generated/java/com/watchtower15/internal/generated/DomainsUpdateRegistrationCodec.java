@@ -95,8 +95,11 @@ public final class DomainsUpdateRegistrationCodec implements com.watchtower15.in
         }
         out.name("is_expired");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.isExpired());
-        out.name("nameservers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.nameservers());
+        java.util.List<java.lang.String> v4 = v.nameservers();
+        if (v4 != null) {
+            out.name("nameservers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v4);
+        }
         java.util.Optional<java.lang.String> v5 = v.registrar();
         if (v5.isPresent()) {
             out.name("registrar");
@@ -107,8 +110,11 @@ public final class DomainsUpdateRegistrationCodec implements com.watchtower15.in
             out.name("registration_date");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v6.get());
         }
-        out.name("status_codes");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v.statusCodes());
+        java.util.List<java.lang.String> v7 = v.statusCodes();
+        if (v7 != null) {
+            out.name("status_codes");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v7);
+        }
         java.util.Optional<java.lang.String> v8 = v.updatedDate();
         if (v8.isPresent()) {
             out.name("updated_date");

@@ -26,7 +26,7 @@ public final class AlarmChannelsView {
 
     /** Whether the channel is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** Epoch milliseconds. When the channel was created. */
@@ -46,7 +46,7 @@ public final class AlarmChannelsView {
 
     /** Whether a webhook channel holds a signing secret; always false for the other types. The secret is never returned. */
     public boolean signingSecretSet() {
-        return signingSecretSet;
+        return signingSecretSet == null ? false : signingSecretSet;
     }
 
     /** The channel's type: <code>slack</code>, <code>teams</code> or <code>webhook</code>. */

@@ -92,10 +92,16 @@ public final class DomainsUpdateCodec implements com.watchtower15.internal.json.
             out.name("certificate");
             com.watchtower15.internal.generated.DomainsUpdateCertificateCodec.INSTANCE.write(out, v1.get());
         }
-        out.name("checks");
-        com.watchtower15.internal.generated.DomainsUpdateChecksCodec.INSTANCE.write(out, v.checks());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        com.watchtower15.api.models.DomainsUpdateChecks v2 = v.checks();
+        if (v2 != null) {
+            out.name("checks");
+            com.watchtower15.internal.generated.DomainsUpdateChecksCodec.INSTANCE.write(out, v2);
+        }
+        java.lang.String v3 = v.consoleUrl();
+        if (v3 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
         java.util.Optional<com.watchtower15.api.models.DomainsUpdateDns> v4 = v.dns();
         if (v4.isPresent()) {
             out.name("dns");
@@ -106,25 +112,46 @@ public final class DomainsUpdateCodec implements com.watchtower15.internal.json.
             out.name("domain_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("next_scans");
-        com.watchtower15.internal.generated.DomainsUpdateNextScansCodec.INSTANCE.write(out, v.nextScans());
+        java.lang.String v6 = v.healthStatus();
+        if (v6 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
+        java.lang.String v7 = v.name();
+        if (v7 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
+        com.watchtower15.api.models.DomainsUpdateNextScans v8 = v.nextScans();
+        if (v8 != null) {
+            out.name("next_scans");
+            com.watchtower15.internal.generated.DomainsUpdateNextScansCodec.INSTANCE.write(out, v8);
+        }
         java.util.Optional<com.watchtower15.api.models.DomainsUpdateRegistration> v9 = v.registration();
         if (v9.isPresent()) {
             out.name("registration");
             com.watchtower15.internal.generated.DomainsUpdateRegistrationCodec.INSTANCE.write(out, v9.get());
         }
-        out.name("scans_enabled");
-        com.watchtower15.internal.generated.DomainsUpdateScansEnabledCodec.INSTANCE.write(out, v.scansEnabled());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DomainsCreateStatus::of).write(out, v.status());
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsUpdateTagsItemCodec.INSTANCE).write(out, v.tags());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        com.watchtower15.api.models.DomainsUpdateScansEnabled v10 = v.scansEnabled();
+        if (v10 != null) {
+            out.name("scans_enabled");
+            com.watchtower15.internal.generated.DomainsUpdateScansEnabledCodec.INSTANCE.write(out, v10);
+        }
+        com.watchtower15.api.models.DomainsCreateStatus v11 = v.status();
+        if (v11 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DomainsCreateStatus::of).write(out, v11);
+        }
+        java.util.List<com.watchtower15.api.models.DomainsUpdateTagsItem> v12 = v.tags();
+        if (v12 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DomainsUpdateTagsItemCodec.INSTANCE).write(out, v12);
+        }
+        java.lang.String v13 = v.uuid();
+        if (v13 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

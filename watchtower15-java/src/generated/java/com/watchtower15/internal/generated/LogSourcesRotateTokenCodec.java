@@ -54,8 +54,11 @@ public final class LogSourcesRotateTokenCodec implements com.watchtower15.intern
             out.name("ingest_token_last_four");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v2 = v.uuid();
+        if (v2 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

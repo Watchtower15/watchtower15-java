@@ -46,14 +46,26 @@ public final class DatabasesMetricsSeriesItemCodec implements com.watchtower15.i
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesMetricsSeriesItem v) {
         out.beginObject();
-        out.name("labels");
-        com.watchtower15.internal.generated.DatabasesMetricsSeriesItemLabelsCodec.INSTANCE.write(out, v.labels());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("point_meaning");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.pointMeaning());
-        out.name("points");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.DOUBLE)).write(out, v.points());
+        com.watchtower15.api.models.DatabasesMetricsSeriesItemLabels v0 = v.labels();
+        if (v0 != null) {
+            out.name("labels");
+            com.watchtower15.internal.generated.DatabasesMetricsSeriesItemLabelsCodec.INSTANCE.write(out, v0);
+        }
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
+        java.lang.String v2 = v.pointMeaning();
+        if (v2 != null) {
+            out.name("point_meaning");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.util.List<java.util.List<java.lang.Double>> v3 = v.points();
+        if (v3 != null) {
+            out.name("points");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.DOUBLE)).write(out, v3);
+        }
         java.util.Optional<java.lang.String> v4 = v.unit();
         if (v4.isPresent()) {
             out.name("unit");

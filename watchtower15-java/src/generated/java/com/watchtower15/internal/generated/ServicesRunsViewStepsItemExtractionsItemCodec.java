@@ -42,8 +42,11 @@ public final class ServicesRunsViewStepsItemExtractionsItemCodec implements com.
         out.beginObject();
         out.name("extracted");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.extracted());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v1 = v.name();
+        if (v1 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.reason();
         if (v2.isPresent()) {
             out.name("reason");

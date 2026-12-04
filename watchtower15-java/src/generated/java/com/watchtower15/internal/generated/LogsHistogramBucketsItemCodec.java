@@ -40,8 +40,11 @@ public final class LogsHistogramBucketsItemCodec implements com.watchtower15.int
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.LogsHistogramBucketsItem v) {
         out.beginObject();
-        out.name("by_level");
-        com.watchtower15.internal.generated.LogsHistogramBucketsItemByLevelCodec.INSTANCE.write(out, v.byLevel());
+        com.watchtower15.api.models.LogsHistogramBucketsItemByLevel v0 = v.byLevel();
+        if (v0 != null) {
+            out.name("by_level");
+            com.watchtower15.internal.generated.LogsHistogramBucketsItemByLevelCodec.INSTANCE.write(out, v0);
+        }
         java.util.Optional<java.time.Instant> v1 = v.startAt();
         if (v1.isPresent()) {
             out.name("start_at");

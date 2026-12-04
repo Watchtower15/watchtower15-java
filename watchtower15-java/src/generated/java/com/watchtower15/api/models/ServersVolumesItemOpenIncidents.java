@@ -18,17 +18,17 @@ public final class ServersVolumesItemOpenIncidents {
 
     /** Of the open incidents, the acknowledged. */
     public long acknowledged() {
-        return acknowledged;
+        return acknowledged == null ? 0L : acknowledged;
     }
 
     /** Open incidents at critical severity. */
     public long critical() {
-        return critical;
+        return critical == null ? 0L : critical;
     }
 
     /** Open incidents at warning severity. */
     public long warning() {
-        return warning;
+        return warning == null ? 0L : warning;
     }
 
     /** The properties the SDK does not know, as received. */

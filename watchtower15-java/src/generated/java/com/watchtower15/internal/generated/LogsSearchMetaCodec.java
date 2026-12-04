@@ -30,8 +30,11 @@ public final class LogsSearchMetaCodec implements com.watchtower15.internal.json
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.LogsSearchMeta v) {
         out.beginObject();
-        out.name("window");
-        com.watchtower15.internal.generated.LogsSearchMetaWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.LogsSearchMetaWindow v0 = v.window();
+        if (v0 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.LogsSearchMetaWindowCodec.INSTANCE.write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

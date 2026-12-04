@@ -29,7 +29,7 @@ public final class HealthSummaryLogSources {
 
     /** Whether the key may view this section; when false, no other field is present. */
     public boolean available() {
-        return available;
+        return available == null ? false : available;
     }
 
     /** How many active log sources are in a critical state. */

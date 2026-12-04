@@ -69,8 +69,11 @@ public final class ServerProfilesViewLogFilesItemCodec implements com.watchtower
             out.name("channel");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        out.name("event_ids");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.LONG).write(out, v.eventIds());
+        java.util.List<java.lang.Long> v1 = v.eventIds();
+        if (v1 != null) {
+            out.name("event_ids");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.LONG).write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.format();
         if (v2.isPresent()) {
             out.name("format");
@@ -86,10 +89,16 @@ public final class ServerProfilesViewLogFilesItemCodec implements com.watchtower
             out.name("path");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("source_type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.sourceType());
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v5 = v.sourceType();
+        if (v5 != null) {
+            out.name("source_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.uuid();
+        if (v6 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

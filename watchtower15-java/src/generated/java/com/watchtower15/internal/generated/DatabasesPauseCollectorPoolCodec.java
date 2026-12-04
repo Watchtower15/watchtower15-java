@@ -43,17 +43,26 @@ public final class DatabasesPauseCollectorPoolCodec implements com.watchtower15.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesPauseCollectorPool v) {
         out.beginObject();
-        out.name("all");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolAllItemCodec.INSTANCE).write(out, v.all());
-        out.name("any");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolAnyItemCodec.INSTANCE).write(out, v.any());
+        java.util.List<com.watchtower15.api.models.DatabasesPauseCollectorPoolAllItem> v0 = v.all();
+        if (v0 != null) {
+            out.name("all");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolAllItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.DatabasesPauseCollectorPoolAnyItem> v1 = v.any();
+        if (v1 != null) {
+            out.name("any");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolAnyItemCodec.INSTANCE).write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.selection();
         if (v2.isPresent()) {
             out.name("selection");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("servers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolServersItemCodec.INSTANCE).write(out, v.servers());
+        java.util.List<com.watchtower15.api.models.DatabasesPauseCollectorPoolServersItem> v3 = v.servers();
+        if (v3 != null) {
+            out.name("servers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesPauseCollectorPoolServersItemCodec.INSTANCE).write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

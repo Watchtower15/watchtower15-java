@@ -39,12 +39,12 @@ public final class CustomMetricsListItem {
 
     /** Whether the metric is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The metric's alarms, switched on or off: what <code>GET /v1/alarms</code> lists for it. */
     public long alarmsCount() {
-        return alarmsCount;
+        return alarmsCount == null ? 0L : alarmsCount;
     }
 
     /** Epoch milliseconds. When the organisation accepted the metric; null while it awaits approval, when no points are stored. */
@@ -54,7 +54,7 @@ public final class CustomMetricsListItem {
 
     /** Whether it appeared from a push rather than being declared. */
     public boolean autoCreated() {
-        return autoCreated;
+        return autoCreated == null ? false : autoCreated;
     }
 
     /** The metric's page in the console. */

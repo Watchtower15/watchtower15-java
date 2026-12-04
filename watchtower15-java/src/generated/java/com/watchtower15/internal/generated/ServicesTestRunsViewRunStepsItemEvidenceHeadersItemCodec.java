@@ -40,8 +40,11 @@ public final class ServicesTestRunsViewRunStepsItemEvidenceHeadersItemCodec impl
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesTestRunsViewRunStepsItemEvidenceHeadersItem v) {
         out.beginObject();
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v0 = v.name();
+        if (v0 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.value();
         if (v1.isPresent()) {
             out.name("value");

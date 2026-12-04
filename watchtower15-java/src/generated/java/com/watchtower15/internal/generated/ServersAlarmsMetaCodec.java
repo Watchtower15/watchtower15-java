@@ -30,8 +30,11 @@ public final class ServersAlarmsMetaCodec implements com.watchtower15.internal.j
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersAlarmsMeta v) {
         out.beginObject();
-        out.name("entity");
-        com.watchtower15.internal.generated.ServersAlarmsMetaEntityCodec.INSTANCE.write(out, v.entity());
+        com.watchtower15.api.models.ServersAlarmsMetaEntity v0 = v.entity();
+        if (v0 != null) {
+            out.name("entity");
+            com.watchtower15.internal.generated.ServersAlarmsMetaEntityCodec.INSTANCE.write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

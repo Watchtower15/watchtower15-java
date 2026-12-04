@@ -18,17 +18,17 @@ public final class DatabasesReassignSchemaObjectCounts {
 
     /** The number of routines. */
     public long routines() {
-        return routines;
+        return routines == null ? 0L : routines;
     }
 
     /** The number of tables. */
     public long tables() {
-        return tables;
+        return tables == null ? 0L : tables;
     }
 
     /** The number of views. */
     public long views() {
-        return views;
+        return views == null ? 0L : views;
     }
 
     /** The properties the SDK does not know, as received. */

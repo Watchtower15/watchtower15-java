@@ -54,8 +54,11 @@ public final class ServersProcessesMetaCodec implements com.watchtower15.interna
             out.name("sampled_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v1.get());
         }
-        out.name("server");
-        com.watchtower15.internal.generated.ServersProcessesMetaServerCodec.INSTANCE.write(out, v.server());
+        com.watchtower15.api.models.ServersProcessesMetaServer v2 = v.server();
+        if (v2 != null) {
+            out.name("server");
+            com.watchtower15.internal.generated.ServersProcessesMetaServerCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

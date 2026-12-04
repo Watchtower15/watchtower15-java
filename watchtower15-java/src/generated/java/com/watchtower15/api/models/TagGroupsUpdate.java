@@ -22,7 +22,7 @@ public final class TagGroupsUpdate {
 
     /** Whether the group can be changed in the console; the system groups cannot. */
     public boolean editable() {
-        return editable;
+        return editable == null ? false : editable;
     }
 
     /** The group's name. */

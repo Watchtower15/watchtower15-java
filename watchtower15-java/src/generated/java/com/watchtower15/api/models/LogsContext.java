@@ -18,12 +18,12 @@ public final class LogsContext {
 
     /** True when newer lines exist beyond the ones returned. */
     public boolean hasNewerMore() {
-        return hasNewerMore;
+        return hasNewerMore == null ? false : hasNewerMore;
     }
 
     /** True when older lines exist beyond the ones returned. */
     public boolean hasOlderMore() {
-        return hasOlderMore;
+        return hasOlderMore == null ? false : hasOlderMore;
     }
 
     /** The lines, newest first: the newer ones, the line asked for and the older ones. */

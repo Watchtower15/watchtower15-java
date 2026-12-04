@@ -91,8 +91,11 @@ public final class ServicesRunsViewStepsItemCodec implements com.watchtower15.in
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesRunsViewStepsItem v) {
         out.beginObject();
-        out.name("assertions");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemAssertionsItemCodec.INSTANCE).write(out, v.assertions());
+        java.util.List<com.watchtower15.api.models.ServicesRunsViewStepsItemAssertionsItem> v0 = v.assertions();
+        if (v0 != null) {
+            out.name("assertions");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemAssertionsItemCodec.INSTANCE).write(out, v0);
+        }
         out.name("attempts");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.attempts());
         out.name("critical");
@@ -111,15 +114,21 @@ public final class ServicesRunsViewStepsItemCodec implements com.watchtower15.in
         }
         out.name("evidence_hidden");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.evidenceHidden());
-        out.name("extractions");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemExtractionsItemCodec.INSTANCE).write(out, v.extractions());
+        java.util.List<com.watchtower15.api.models.ServicesRunsViewStepsItemExtractionsItem> v7 = v.extractions();
+        if (v7 != null) {
+            out.name("extractions");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemExtractionsItemCodec.INSTANCE).write(out, v7);
+        }
         java.util.Optional<java.lang.String> v8 = v.name();
         if (v8.isPresent()) {
             out.name("name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        out.name("observed");
-        com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v.observed());
+        java.util.Map<java.lang.String, com.watchtower15.JsonValue> v9 = v.observed();
+        if (v9 != null) {
+            out.name("observed");
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE).write(out, v9);
+        }
         out.name("position");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.position());
         java.util.Optional<java.lang.String> v11 = v.reason();
@@ -127,14 +136,26 @@ public final class ServicesRunsViewStepsItemCodec implements com.watchtower15.in
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v11.get());
         }
-        out.name("started_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.startedAt());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("step_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.stepUuid());
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.time.Instant v12 = v.startedAt();
+        if (v12 != null) {
+            out.name("started_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v12);
+        }
+        java.lang.String v13 = v.status();
+        if (v13 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
+        java.lang.String v14 = v.stepUuid();
+        if (v14 != null) {
+            out.name("step_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v14);
+        }
+        java.lang.String v15 = v.type();
+        if (v15 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

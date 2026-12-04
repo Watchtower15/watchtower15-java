@@ -99,8 +99,11 @@ public final class DomainsListItemCodec implements com.watchtower15.internal.jso
         out.beginObject();
         out.name("active");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.active());
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        java.lang.String v1 = v.consoleUrl();
+        if (v1 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
+        }
         java.util.Optional<java.time.Instant> v2 = v.dnsLastChangedAt();
         if (v2.isPresent()) {
             out.name("dns_last_changed_at");
@@ -116,17 +119,26 @@ public final class DomainsListItemCodec implements com.watchtower15.internal.jso
             out.name("expiry_date");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v5 = v.healthStatus();
+        if (v5 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.lang.String v6 = v.name();
+        if (v6 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+        }
         java.util.Optional<java.lang.String> v7 = v.registrar();
         if (v7.isPresent()) {
             out.name("registrar");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
         }
-        out.name("scans_enabled");
-        com.watchtower15.internal.generated.DomainsListItemScansEnabledCodec.INSTANCE.write(out, v.scansEnabled());
+        com.watchtower15.api.models.DomainsListItemScansEnabled v8 = v.scansEnabled();
+        if (v8 != null) {
+            out.name("scans_enabled");
+            com.watchtower15.internal.generated.DomainsListItemScansEnabledCodec.INSTANCE.write(out, v8);
+        }
         java.util.Optional<java.time.Instant> v9 = v.sslExpiryDate();
         if (v9.isPresent()) {
             out.name("ssl_expiry_date");
@@ -137,15 +149,21 @@ public final class DomainsListItemCodec implements com.watchtower15.internal.jso
             out.name("ssl_status");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DomainsCreateStatus::of).write(out, v.status());
+        com.watchtower15.api.models.DomainsCreateStatus v11 = v.status();
+        if (v11 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DomainsCreateStatus::of).write(out, v11);
+        }
         java.util.Optional<java.lang.Double> v12 = v.uptime7dPercent();
         if (v12.isPresent()) {
             out.name("uptime_7d_percent");
             com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v12.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v13 = v.uuid();
+        if (v13 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

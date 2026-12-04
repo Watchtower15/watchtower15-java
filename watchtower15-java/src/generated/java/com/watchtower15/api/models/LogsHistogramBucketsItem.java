@@ -27,7 +27,7 @@ public final class LogsHistogramBucketsItem {
 
     /** The number of lines in the bucket; the sum of <code>by_level</code>. */
     public long total() {
-        return total;
+        return total == null ? 0L : total;
     }
 
     /** The properties the SDK does not know, as received. */

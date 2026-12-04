@@ -86,10 +86,16 @@ public final class ServicesCollectorsCollectorsItemCodec implements com.watchtow
             out.name("last_check_reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        out.name("role");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.role());
-        out.name("server");
-        com.watchtower15.internal.generated.ServicesCollectorsCollectorsItemServerCodec.INSTANCE.write(out, v.server());
+        java.lang.String v5 = v.role();
+        if (v5 != null) {
+            out.name("role");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        com.watchtower15.api.models.ServicesCollectorsCollectorsItemServer v6 = v.server();
+        if (v6 != null) {
+            out.name("server");
+            com.watchtower15.internal.generated.ServicesCollectorsCollectorsItemServerCodec.INSTANCE.write(out, v6);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

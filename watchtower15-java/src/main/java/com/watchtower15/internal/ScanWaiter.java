@@ -1,5 +1,6 @@
 package com.watchtower15.internal;
 
+import com.watchtower15.RawResponse;
 import com.watchtower15.SdkClock;
 import com.watchtower15.api.models.ScansView;
 import com.watchtower15.api.services.ScansService;
@@ -34,7 +35,9 @@ public final class ScanWaiter {
         return !status.equals("queued") && !status.equals("running");
     }
 
-    private static WaiterTimeoutException timeout(String uuid, Duration timeout, ScansView scan) {
+    private static WaiterTimeoutException timeout(
+            String uuid, Duration timeout, RawResponse<ScansView> last) {
+        ScansView scan = last.parse();
         return new WaiterTimeoutException(
                 "scan "
                         + uuid
@@ -43,7 +46,8 @@ public final class ScanWaiter {
                         + " seconds (status "
                         + scan.status()
                         + ")",
-                scan);
+                scan,
+                last.info());
     }
 
     /** Polls on the calling thread. */
@@ -52,20 +56,21 @@ public final class ScanWaiter {
         check(timeout, poll);
         long start = clock.nanoTime();
         while (true) {
-            ScansView scan = scans.view(scanUuid);
+            RawResponse<ScansView> raw = scans.withRawResponse().view(scanUuid);
+            ScansView scan = raw.parse();
             if (finished(scan)) {
                 return scan;
             }
             long remaining = timeout.toNanos() - (clock.nanoTime() - start);
             if (remaining <= 0) {
-                throw timeout(scanUuid, timeout, scan);
+                throw timeout(scanUuid, timeout, raw);
             }
             try {
                 clock.sleep(poll.toNanos() < remaining ? poll : Duration.ofNanos(remaining));
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 throw new WaiterTimeoutException(
-                        "the wait for scan " + scanUuid + " was interrupted", scan);
+                        "the wait for scan " + scanUuid + " was interrupted", scan, raw.info());
             }
         }
     }
@@ -91,25 +96,26 @@ public final class ScanWaiter {
             Duration poll,
             long start,
             CompletableFuture<ScansView> result) {
-        CompletableFuture<ScansView> view;
+        CompletableFuture<RawResponse<ScansView>> view;
         try {
-            view = scans.view(uuid);
+            view = scans.withRawResponse().view(uuid);
         } catch (RuntimeException e) {
             result.completeExceptionally(e);
             return;
         }
-        view.whenComplete((scan, error) -> {
+        view.whenComplete((raw, error) -> {
             if (error != null) {
                 result.completeExceptionally(error);
                 return;
             }
+            ScansView scan = raw.parse();
             if (finished(scan)) {
                 result.complete(scan);
                 return;
             }
             long remaining = timeout.toNanos() - (clock.nanoTime() - start);
             if (remaining <= 0) {
-                result.completeExceptionally(timeout(uuid, timeout, scan));
+                result.completeExceptionally(timeout(uuid, timeout, raw));
                 return;
             }
             clock.delay(poll.toNanos() < remaining ? poll : Duration.ofNanos(remaining))

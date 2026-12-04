@@ -118,7 +118,11 @@ public final class Credentials {
             throw new ConfigurationException(
                     "no "
                             + kind.option()
-                            + " is set: pass it to the builder's "
+                            + " ("
+                            + kind.variable()
+                                    .substring("WT15_".length())
+                                    .toLowerCase(java.util.Locale.ROOT)
+                            + ") is set: pass it to the builder's "
                             + kind.option()
                             + "(…) or set "
                             + kind.variable());

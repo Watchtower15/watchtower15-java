@@ -22,27 +22,27 @@ public final class DomainsListItemScansEnabled {
 
     /** Whether the DNS change scan is on. */
     public boolean dns() {
-        return dns;
+        return dns == null ? false : dns;
     }
 
     /** Whether the registration expiry scan is on. */
     public boolean expiry() {
-        return expiry;
+        return expiry == null ? false : expiry;
     }
 
     /** Whether the reachability scan is on. */
     public boolean reachability() {
-        return reachability;
+        return reachability == null ? false : reachability;
     }
 
     /** Whether the SSL certificate expiry scan is on. */
     public boolean ssl() {
-        return ssl;
+        return ssl == null ? false : ssl;
     }
 
     /** Whether the WHOIS change scan is on. */
     public boolean whois() {
-        return whois;
+        return whois == null ? false : whois;
     }
 
     /** The properties the SDK does not know, as received. */

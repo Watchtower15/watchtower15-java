@@ -30,7 +30,7 @@ public final class AuditActionsListItemChangesItem {
 
     /** True when the field changed and its value is masked, never recorded. */
     public boolean changed() {
-        return changed;
+        return changed == null ? false : changed;
     }
 
     /** The changed field's key. */

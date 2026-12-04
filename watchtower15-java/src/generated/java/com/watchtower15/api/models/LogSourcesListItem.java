@@ -33,7 +33,7 @@ public final class LogSourcesListItem {
 
     /** Whether the source is switched on. */
     public boolean active() {
-        return active;
+        return active == null ? false : active;
     }
 
     /** The source's description; null for none. */
@@ -43,7 +43,7 @@ public final class LogSourcesListItem {
 
     /** Whether a usable ingest token exists: a source created and not yet given one, or whose token was revoked, accepts no lines. */
     public boolean hasIngestToken() {
-        return hasIngestToken;
+        return hasIngestToken == null ? false : hasIngestToken;
     }
 
     /** One of <code>unknown</code>, <code>healthy</code>, <code>warning</code>, <code>critical</code>. */

@@ -47,8 +47,11 @@ public final class MetricSourcesSeriesMetaCodec implements com.watchtower15.inte
             out.name("tz");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        out.name("window");
-        com.watchtower15.internal.generated.MetricSourcesSeriesMetaWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.MetricSourcesSeriesMetaWindow v2 = v.window();
+        if (v2 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.MetricSourcesSeriesMetaWindowCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

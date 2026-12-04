@@ -47,8 +47,11 @@ public final class ServersRevokeNetworkInterfacesItemCodec implements com.watcht
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersRevokeNetworkInterfacesItem v) {
         out.beginObject();
-        out.name("interface_name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.interfaceName());
+        java.lang.String v0 = v.interfaceName();
+        if (v0 != null) {
+            out.name("interface_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         java.util.Optional<java.lang.String> v1 = v.ipv4Address();
         if (v1.isPresent()) {
             out.name("ipv4_address");

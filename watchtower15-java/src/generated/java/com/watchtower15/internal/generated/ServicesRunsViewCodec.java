@@ -97,10 +97,16 @@ public final class ServicesRunsViewCodec implements com.watchtower15.internal.js
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.attempts());
         out.name("budget_ms");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.budgetMs());
-        out.name("collector");
-        com.watchtower15.internal.generated.ServicesRunsViewCollectorCodec.INSTANCE.write(out, v.collector());
-        out.name("completed_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.completedAt());
+        com.watchtower15.api.models.ServicesRunsViewCollector v2 = v.collector();
+        if (v2 != null) {
+            out.name("collector");
+            com.watchtower15.internal.generated.ServicesRunsViewCollectorCodec.INSTANCE.write(out, v2);
+        }
+        java.time.Instant v3 = v.completedAt();
+        if (v3 != null) {
+            out.name("completed_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3);
+        }
         out.name("duration_ms");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.durationMs());
         out.name("eventful");
@@ -120,24 +126,45 @@ public final class ServicesRunsViewCodec implements com.watchtower15.internal.js
             out.name("reason");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        out.name("retention");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.retention());
-        out.name("run_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.runUuid());
-        out.name("started_at");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.startedAt());
-        out.name("status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.status());
-        out.name("steps");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemCodec.INSTANCE).write(out, v.steps());
+        java.lang.String v9 = v.retention();
+        if (v9 != null) {
+            out.name("retention");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v9);
+        }
+        java.lang.String v10 = v.runUuid();
+        if (v10 != null) {
+            out.name("run_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
+        }
+        java.time.Instant v11 = v.startedAt();
+        if (v11 != null) {
+            out.name("started_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v11);
+        }
+        java.lang.String v12 = v.status();
+        if (v12 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
+        java.util.List<com.watchtower15.api.models.ServicesRunsViewStepsItem> v13 = v.steps();
+        if (v13 != null) {
+            out.name("steps");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesRunsViewStepsItemCodec.INSTANCE).write(out, v13);
+        }
         out.name("steps_run");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepsRun());
-        out.name("trigger");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.trigger());
+        java.lang.String v15 = v.trigger();
+        if (v15 != null) {
+            out.name("trigger");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         out.name("version");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.version());
-        out.name("version_uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.versionUuid());
+        java.lang.String v17 = v.versionUuid();
+        if (v17 != null) {
+            out.name("version_uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

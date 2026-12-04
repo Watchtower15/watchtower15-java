@@ -36,12 +36,18 @@ public final class LogsHistogramCodec implements com.watchtower15.internal.json.
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.LogsHistogram v) {
         out.beginObject();
-        out.name("buckets");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsHistogramBucketsItemCodec.INSTANCE).write(out, v.buckets());
+        java.util.List<com.watchtower15.api.models.LogsHistogramBucketsItem> v0 = v.buckets();
+        if (v0 != null) {
+            out.name("buckets");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.LogsHistogramBucketsItemCodec.INSTANCE).write(out, v0);
+        }
         out.name("step_seconds");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.stepSeconds());
-        out.name("window");
-        com.watchtower15.internal.generated.LogsHistogramWindowCodec.INSTANCE.write(out, v.window());
+        com.watchtower15.api.models.LogsHistogramWindow v2 = v.window();
+        if (v2 != null) {
+            out.name("window");
+            com.watchtower15.internal.generated.LogsHistogramWindowCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

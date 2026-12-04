@@ -222,15 +222,21 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
         out.beginObject();
         out.name("active");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.active());
-        out.name("agent");
-        com.watchtower15.internal.generated.ServersReactivateAgentCodec.INSTANCE.write(out, v.agent());
+        com.watchtower15.api.models.ServersReactivateAgent v1 = v.agent();
+        if (v1 != null) {
+            out.name("agent");
+            com.watchtower15.internal.generated.ServersReactivateAgentCodec.INSTANCE.write(out, v1);
+        }
         java.util.Optional<com.watchtower15.api.models.ServersReactivateAlarmSnooze> v2 = v.alarmSnooze();
         if (v2.isPresent()) {
             out.name("alarm_snooze");
             com.watchtower15.internal.generated.ServersReactivateAlarmSnoozeCodec.INSTANCE.write(out, v2.get());
         }
-        out.name("alarm_summary");
-        com.watchtower15.internal.generated.ServersReactivateAlarmSummaryCodec.INSTANCE.write(out, v.alarmSummary());
+        com.watchtower15.api.models.ServersReactivateAlarmSummary v3 = v.alarmSummary();
+        if (v3 != null) {
+            out.name("alarm_summary");
+            com.watchtower15.internal.generated.ServersReactivateAlarmSummaryCodec.INSTANCE.write(out, v3);
+        }
         java.util.Optional<java.time.Instant> v4 = v.archivedAt();
         if (v4.isPresent()) {
             out.name("archived_at");
@@ -246,8 +252,11 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("connection");
             com.watchtower15.internal.generated.ServersReactivateConnectionCodec.INSTANCE.write(out, v6.get());
         }
-        out.name("console_url");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.consoleUrl());
+        java.lang.String v7 = v.consoleUrl();
+        if (v7 != null) {
+            out.name("console_url");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+        }
         java.util.Optional<java.lang.Long> v8 = v.cpuCores();
         if (v8.isPresent()) {
             out.name("cpu_cores");
@@ -258,15 +267,21 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("cpu_model");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
         }
-        out.name("disks");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateDisksItemCodec.INSTANCE).write(out, v.disks());
+        java.util.List<com.watchtower15.api.models.ServersReactivateDisksItem> v10 = v.disks();
+        if (v10 != null) {
+            out.name("disks");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateDisksItemCodec.INSTANCE).write(out, v10);
+        }
         java.util.Optional<java.lang.String> v11 = v.displayName();
         if (v11.isPresent()) {
             out.name("display_name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v11.get());
         }
-        out.name("health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.healthStatus());
+        java.lang.String v12 = v.healthStatus();
+        if (v12 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+        }
         java.util.Optional<java.lang.String> v13 = v.hostname();
         if (v13.isPresent()) {
             out.name("hostname");
@@ -287,12 +302,21 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("kernel_version");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v16.get());
         }
-        out.name("monitoring_health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.monitoringHealthStatus());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
-        out.name("network_interfaces");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateNetworkInterfacesItemCodec.INSTANCE).write(out, v.networkInterfaces());
+        java.lang.String v17 = v.monitoringHealthStatus();
+        if (v17 != null) {
+            out.name("monitoring_health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        }
+        java.lang.String v18 = v.name();
+        if (v18 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
+        }
+        java.util.List<com.watchtower15.api.models.ServersReactivateNetworkInterfacesItem> v19 = v.networkInterfaces();
+        if (v19 != null) {
+            out.name("network_interfaces");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateNetworkInterfacesItemCodec.INSTANCE).write(out, v19);
+        }
         java.util.Optional<java.lang.String> v20 = v.notes();
         if (v20.isPresent()) {
             out.name("notes");
@@ -313,15 +337,21 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("os_version");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v23.get());
         }
-        out.name("overall_health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.overallHealthStatus());
+        java.lang.String v24 = v.overallHealthStatus();
+        if (v24 != null) {
+            out.name("overall_health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v24);
+        }
         java.util.Optional<java.lang.String> v25 = v.publicIpv4();
         if (v25.isPresent()) {
             out.name("public_ipv4");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v25.get());
         }
-        out.name("security_health_status");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.securityHealthStatus());
+        java.lang.String v26 = v.securityHealthStatus();
+        if (v26 != null) {
+            out.name("security_health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v26);
+        }
         java.util.Optional<com.watchtower15.api.models.ServersReactivateServerProfile> v27 = v.serverProfile();
         if (v27.isPresent()) {
             out.name("server_profile");
@@ -337,8 +367,11 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("supplier_name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v29.get());
         }
-        out.name("tags");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateTagsItemCodec.INSTANCE).write(out, v.tags());
+        java.util.List<com.watchtower15.api.models.ServersReactivateTagsItem> v30 = v.tags();
+        if (v30 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersReactivateTagsItemCodec.INSTANCE).write(out, v30);
+        }
         java.util.Optional<java.lang.String> v31 = v.timezone();
         if (v31.isPresent()) {
             out.name("timezone");
@@ -354,8 +387,11 @@ public final class ServersReactivateCodec implements com.watchtower15.internal.j
             out.name("utc_offset_seconds");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v33.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v34 = v.uuid();
+        if (v34 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v34);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

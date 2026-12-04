@@ -78,8 +78,11 @@ public final class ServicesParameterTestResult1ResultsItemCodec implements com.w
             out.name("length");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v3.get());
         }
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v4 = v.name();
+        if (v4 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         java.util.Optional<java.lang.String> v5 = v.source();
         if (v5.isPresent()) {
             out.name("source");

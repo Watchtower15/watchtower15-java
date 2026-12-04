@@ -42,16 +42,25 @@ public final class ServicesTestRunsStartSavedRunStepsItemEvidenceRecordsItemCode
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesTestRunsStartSavedRunStepsItemEvidenceRecordsItem v) {
         out.beginObject();
-        out.name("data");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.data());
+        java.lang.String v0 = v.data();
+        if (v0 != null) {
+            out.name("data");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+        }
         out.name("data_bytes");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.dataBytes());
-        out.name("name");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.name());
+        java.lang.String v2 = v.name();
+        if (v2 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
         out.name("ttl");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.ttl());
-        out.name("type");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.type());
+        java.lang.String v4 = v.type();
+        if (v4 != null) {
+            out.name("type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

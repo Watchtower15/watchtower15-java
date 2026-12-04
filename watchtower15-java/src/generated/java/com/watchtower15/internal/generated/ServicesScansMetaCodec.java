@@ -30,8 +30,11 @@ public final class ServicesScansMetaCodec implements com.watchtower15.internal.j
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServicesScansMeta v) {
         out.beginObject();
-        out.name("history_only_before");
-        com.watchtower15.internal.json.Codecs.INSTANT.write(out, v.historyOnlyBefore());
+        java.time.Instant v0 = v.historyOnlyBefore();
+        if (v0 != null) {
+            out.name("history_only_before");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v0);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

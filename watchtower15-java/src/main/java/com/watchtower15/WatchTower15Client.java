@@ -41,7 +41,15 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
     IngestServices ingest();
 
     /** The calls of the signed-in key's own identity. */
-    MeView me();
+    default MeView me() {
+        return me(null);
+    }
+
+    /** As above, with the call's own options. */
+    MeView me(@Nullable RequestOptions options);
+
+    /** As above, with the status, headers and request id. */
+    RawResponse<MeView> meWithRawResponse(@Nullable RequestOptions options);
 
     /**
      * An operation newer than the installed SDK, through the same authentication, retries and
@@ -51,6 +59,10 @@ public interface WatchTower15Client extends WatchTower15Services, AutoCloseable 
      * envelope; a 204 answers <code>{"data": null}</code>.
      */
     JsonObject request(
+            String method, String path, Map<String, ?> params, @Nullable RequestOptions options);
+
+    /** As <code>request</code>, with the status, headers and request id. */
+    RawResponse<JsonObject> requestWithRawResponse(
             String method, String path, Map<String, ?> params, @Nullable RequestOptions options);
 
     /** As above, with no params and no options. */

@@ -43,17 +43,26 @@ public final class DatabasesRunAdvisorCollectorPoolCodec implements com.watchtow
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesRunAdvisorCollectorPool v) {
         out.beginObject();
-        out.name("all");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolAllItemCodec.INSTANCE).write(out, v.all());
-        out.name("any");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolAnyItemCodec.INSTANCE).write(out, v.any());
+        java.util.List<com.watchtower15.api.models.DatabasesRunAdvisorCollectorPoolAllItem> v0 = v.all();
+        if (v0 != null) {
+            out.name("all");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolAllItemCodec.INSTANCE).write(out, v0);
+        }
+        java.util.List<com.watchtower15.api.models.DatabasesRunAdvisorCollectorPoolAnyItem> v1 = v.any();
+        if (v1 != null) {
+            out.name("any");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolAnyItemCodec.INSTANCE).write(out, v1);
+        }
         java.util.Optional<java.lang.String> v2 = v.selection();
         if (v2.isPresent()) {
             out.name("selection");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        out.name("servers");
-        com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolServersItemCodec.INSTANCE).write(out, v.servers());
+        java.util.List<com.watchtower15.api.models.DatabasesRunAdvisorCollectorPoolServersItem> v3 = v.servers();
+        if (v3 != null) {
+            out.name("servers");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesRunAdvisorCollectorPoolServersItemCodec.INSTANCE).write(out, v3);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

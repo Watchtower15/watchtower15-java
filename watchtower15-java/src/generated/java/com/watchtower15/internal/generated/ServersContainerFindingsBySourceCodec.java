@@ -36,12 +36,21 @@ public final class ServersContainerFindingsBySourceCodec implements com.watchtow
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.ServersContainerFindingsBySource v) {
         out.beginObject();
-        out.name("library");
-        com.watchtower15.internal.generated.ServersContainerFindingsBySourceLibraryCodec.INSTANCE.write(out, v.library());
-        out.name("os_package");
-        com.watchtower15.internal.generated.ServersContainerFindingsBySourceOsPackageCodec.INSTANCE.write(out, v.osPackage());
-        out.name("runtime");
-        com.watchtower15.internal.generated.ServersContainerFindingsBySourceRuntimeCodec.INSTANCE.write(out, v.runtime());
+        com.watchtower15.api.models.ServersContainerFindingsBySourceLibrary v0 = v.library();
+        if (v0 != null) {
+            out.name("library");
+            com.watchtower15.internal.generated.ServersContainerFindingsBySourceLibraryCodec.INSTANCE.write(out, v0);
+        }
+        com.watchtower15.api.models.ServersContainerFindingsBySourceOsPackage v1 = v.osPackage();
+        if (v1 != null) {
+            out.name("os_package");
+            com.watchtower15.internal.generated.ServersContainerFindingsBySourceOsPackageCodec.INSTANCE.write(out, v1);
+        }
+        com.watchtower15.api.models.ServersContainerFindingsBySourceRuntime v2 = v.runtime();
+        if (v2 != null) {
+            out.name("runtime");
+            com.watchtower15.internal.generated.ServersContainerFindingsBySourceRuntimeCodec.INSTANCE.write(out, v2);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

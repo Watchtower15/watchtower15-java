@@ -210,8 +210,11 @@ public final class ServicesScansItemCodec implements com.watchtower15.internal.j
             out.name("status_match");
             com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v14.get());
         }
-        out.name("uuid");
-        com.watchtower15.internal.json.Codecs.STRING.write(out, v.uuid());
+        java.lang.String v15 = v.uuid();
+        if (v15 != null) {
+            out.name("uuid");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v15);
+        }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());
             out.jsonValue(e.getValue());

@@ -16,12 +16,12 @@ public final class ServicesUpdateRunFastRetry {
 
     /** How many times a failed run is retried at once, 0 to 3. */
     public long count() {
-        return count;
+        return count == null ? 0L : count;
     }
 
     /** The pause between fast retries, in milliseconds, 0 to 60,000. */
     public long intervalMs() {
-        return intervalMs;
+        return intervalMs == null ? 0L : intervalMs;
     }
 
     /** The properties the SDK does not know, as received. */
