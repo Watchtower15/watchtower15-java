@@ -1,6 +1,7 @@
 package com.watchtower15.spring.boot;
 
 import com.watchtower15.logs.LogShipper;
+import com.watchtower15.testing.FakeClient;
 import java.time.Duration;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.ObjectProvider;
@@ -29,8 +30,12 @@ public class WatchTower15LogsAutoConfiguration {
     public @Nullable LogShipper watchTower15LogShipper(
             WatchTower15Properties properties,
             WatchTower15Clients clients,
-            org.springframework.core.env.Environment environment) {
-        com.watchtower15.WatchTower15Client logs = clients.logs();
+            org.springframework.core.env.Environment environment,
+            ObjectProvider<FakeClient> fake) {
+        com.watchtower15.WatchTower15Client logs =
+                properties.isFake() && fake.getIfAvailable() != null
+                        ? fake.getIfAvailable()
+                        : clients.logs();
         if (logs == null) {
             return null;
         }

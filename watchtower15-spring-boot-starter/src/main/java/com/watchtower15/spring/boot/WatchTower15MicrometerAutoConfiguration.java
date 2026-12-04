@@ -4,6 +4,7 @@ import com.watchtower15.WatchTower15Client;
 import com.watchtower15.micrometer.MeterSelection;
 import com.watchtower15.micrometer.MeterStatistic;
 import com.watchtower15.micrometer.WatchTower15MeterRegistry;
+import com.watchtower15.testing.FakeClient;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.Locale;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -45,12 +47,17 @@ public class WatchTower15MicrometerAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean(WatchTower15MeterRegistry.class)
     public @Nullable WatchTower15MeterRegistry watchTower15MeterRegistry(
-            WatchTower15Properties properties, WatchTower15Clients clients) {
+            WatchTower15Properties properties,
+            WatchTower15Clients clients,
+            ObjectProvider<FakeClient> fake) {
         WatchTower15Properties.Micrometer options = properties.getMicrometer();
         if (!options.isEnabled() || options.getMeters().isEmpty()) {
             return null;
         }
-        WatchTower15Client metrics = clients.metrics();
+        WatchTower15Client metrics =
+                properties.isFake() && fake.getIfAvailable() != null
+                        ? fake.getIfAvailable()
+                        : clients.metrics();
         if (metrics == null) {
             LOG.warn(
                     "WatchTower15: watchtower15.micrometer.meters is set but there is no usable"

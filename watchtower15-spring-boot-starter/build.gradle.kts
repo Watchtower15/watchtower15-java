@@ -26,6 +26,7 @@ dependencies {
     compileOnly("org.apache.logging.log4j:log4j-core")
     compileOnly("io.micrometer:micrometer-core")
     compileOnly("org.springframework.boot:spring-boot-micrometer-metrics")
+    compileOnly("org.springframework:spring-test")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     testImplementation("org.springframework.boot:spring-boot-autoconfigure")
     testImplementation("org.springframework.boot:spring-boot-test")
@@ -38,6 +39,8 @@ dependencies {
     testImplementation("org.apache.logging.log4j:log4j-core")
     testImplementation("io.micrometer:micrometer-core")
     testImplementation("org.springframework.boot:spring-boot-micrometer-metrics")
+    testImplementation("org.springframework.boot:spring-boot-micrometer-metrics-test")
+    testImplementation("org.springframework:spring-test")
     testImplementation("tools.jackson.core:jackson-databind")
 }
 
