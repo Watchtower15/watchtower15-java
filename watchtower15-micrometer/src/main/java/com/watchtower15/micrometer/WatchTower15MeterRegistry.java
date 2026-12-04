@@ -1,8 +1,14 @@
 package com.watchtower15.micrometer;
 
+import com.watchtower15.RequestOptions;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.api.models.MetricType;
+import com.watchtower15.errors.ConfigurationException;
+import com.watchtower15.ingest.IngestResult;
 import com.watchtower15.ingest.MetricPoint;
+import com.watchtower15.internal.generated.House;
+import com.watchtower15.internal.pipe.Pipe;
+import com.watchtower15.metrics.FlushReport;
 import io.micrometer.core.instrument.Clock;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.DistributionSummary;
@@ -26,7 +32,9 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 import org.jspecify.annotations.Nullable;
 
@@ -43,6 +51,12 @@ public final class WatchTower15MeterRegistry extends StepMeterRegistry {
     private final List<MeterSelection> selections;
     private final List<String> problems;
     private final Map<String, Long> unsupported = new LinkedHashMap<>();
+    private final TreeMap<Long, List<Pipe.Chunk>> pending = new TreeMap<>();
+    private final Map<String, Long> errors = new LinkedHashMap<>();
+    private long lastPublishedMinute = Long.MIN_VALUE;
+    private boolean closing;
+    private boolean partialSent;
+    private @Nullable FlushReport lastReport;
 
     private WatchTower15MeterRegistry(
             WatchTower15Client client,
@@ -94,10 +108,162 @@ public final class WatchTower15MeterRegistry extends StepMeterRegistry {
         return TimeUnit.MILLISECONDS;
     }
 
+    /** The report of the latest publish that sent or tried to send; empty before any. */
+    public synchronized Optional<FlushReport> lastFlushReport() {
+        return Optional.ofNullable(lastReport);
+    }
+
+    @Override
+    public void close() {
+        synchronized (this) {
+            closing = true;
+        }
+        super.close();
+    }
+
     @Override
     protected void publish() {
-        // The step is turned into points by collect(); sending them is the publish of row 9.2.
-        collect(Instant.ofEpochMilli(clock.wallTime()));
+        synchronized (this) {
+            try {
+                publishStep();
+            } catch (RuntimeException e) {
+                // Micrometer's publishing thread must not see an exception.
+                errors.merge("internal", 1L, Long::sum);
+            }
+        }
+    }
+
+    /** The §3.5 rules: which step is sent, and under which stamp. */
+    private void publishStep() {
+        long nowMinute = Math.floorDiv(clock.wallTime(), 60_000L);
+        long completed = nowMinute - 1;
+        long stampMinute;
+        if (completed > lastPublishedMinute) {
+            stampMinute = completed;
+            lastPublishedMinute = completed;
+        } else if (closing && !partialSent) {
+            stampMinute = nowMinute;
+            partialSent = true;
+        } else {
+            return;
+        }
+        List<MetricPoint> points = collect(Instant.ofEpochSecond(stampMinute * 60));
+        FlushStats stats = new FlushStats();
+        if (!points.isEmpty()) {
+            try {
+                String tokenHash = client.ingest().metrics().tokenHash();
+                pending.computeIfAbsent(stampMinute, m -> new ArrayList<>())
+                        .addAll(Pipe.freeze(stampMinute, tokenHash, points));
+            } catch (ConfigurationException e) {
+                errors.merge("config", 1L, Long::sum);
+                stats.stop = "config";
+            }
+        }
+        dropOld(nowMinute, stats);
+        if (pending.isEmpty() && stats.stop == null && points.isEmpty()) {
+            return;
+        }
+        if (stats.stop == null) {
+            sendPending(stats);
+        }
+        Map<String, Long> drained = new LinkedHashMap<>(errors);
+        errors.clear();
+        lastReport =
+                new FlushReport(
+                        "flushed",
+                        stats.stepsSent,
+                        0,
+                        stats.stepsDropped,
+                        stats.chunksDropped,
+                        stats.requests,
+                        stats.points,
+                        stats.rejected,
+                        stats.stop,
+                        drained,
+                        configProblems(),
+                        false);
+    }
+
+    private void dropOld(long nowMinute, FlushStats stats) {
+        long oldest = nowMinute - House.AGGREGATOR_MAX_BUCKETS;
+        for (Long minute : new ArrayList<>(pending.keySet())) {
+            if (minute < oldest) {
+                pending.remove(minute);
+                stats.stepsDropped++;
+                errors.merge("dropped_age", 1L, Long::sum);
+            }
+        }
+    }
+
+    private void sendPending(FlushStats stats) {
+        com.watchtower15.ingest.MetricsPublisher publisher = client.ingest().metrics();
+        com.watchtower15.SdkClock sdkClock = publisher.clock();
+        long startNs = sdkClock.nanoTime();
+        Duration limit = Duration.ofSeconds(House.AGGREGATOR_DEADLINE_S);
+        for (Long minute : new ArrayList<>(pending.keySet())) {
+            List<Pipe.Chunk> chunks = pending.get(minute);
+            if (chunks == null) {
+                continue;
+            }
+            for (Pipe.Chunk chunk : chunks) {
+                if (chunk.isDone()) {
+                    continue;
+                }
+                if (stats.requests >= House.AGGREGATOR_MAX_REQUESTS) {
+                    stats.stop = "max_requests";
+                    return;
+                }
+                Duration remaining = limit.minus(Duration.ofNanos(sdkClock.nanoTime() - startNs));
+                if (remaining.isZero() || remaining.isNegative()) {
+                    stats.stop = "timeout";
+                    return;
+                }
+                Duration timeout = Duration.ofSeconds(House.AGGREGATOR_TIMEOUT_S);
+                if (remaining.compareTo(timeout) < 0) {
+                    timeout = remaining;
+                }
+                Duration connect = Duration.ofSeconds(House.AGGREGATOR_CONNECT_TIMEOUT_S);
+                RequestOptions options =
+                        RequestOptions.builder()
+                                .timeout(timeout)
+                                .connectTimeout(connect.compareTo(timeout) < 0 ? connect : timeout)
+                                .maxRetries(0)
+                                .build();
+                stats.requests++;
+                try {
+                    IngestResult result = publisher.push(chunk.points(), chunk.key(), options);
+                    chunk.markDone();
+                    stats.points += result.count();
+                    result.rejected().forEach((k, v) -> stats.rejected.merge(k, v, Long::sum));
+                } catch (RuntimeException e) {
+                    Pipe.Failure failure = Pipe.classify(e);
+                    errors.merge(failure.counter(), 1L, Long::sum);
+                    if (failure.drops()) {
+                        chunk.markDone();
+                        stats.chunksDropped++;
+                    }
+                    if (failure.stops()) {
+                        stats.stop = failure.counter();
+                        return;
+                    }
+                }
+            }
+            if (chunks.stream().allMatch(Pipe.Chunk::isDone)) {
+                pending.remove(minute);
+                stats.stepsSent++;
+            }
+        }
+    }
+
+    /** What one publish did, kept until its report is made. */
+    private static final class FlushStats {
+        int stepsSent;
+        int stepsDropped;
+        int chunksDropped;
+        int requests;
+        long points;
+        final Map<String, Long> rejected = new LinkedHashMap<>();
+        @Nullable String stop;
     }
 
     /** The client the registry sends with. */

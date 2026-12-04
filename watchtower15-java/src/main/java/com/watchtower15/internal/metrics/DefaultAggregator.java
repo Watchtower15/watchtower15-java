@@ -4,21 +4,15 @@ import com.watchtower15.RequestOptions;
 import com.watchtower15.SdkClock;
 import com.watchtower15.WatchTower15Client;
 import com.watchtower15.api.models.MetricType;
-import com.watchtower15.errors.ApiConnectionException;
-import com.watchtower15.errors.ApiException;
-import com.watchtower15.errors.AuthenticationException;
 import com.watchtower15.errors.ConfigurationException;
-import com.watchtower15.errors.PermissionException;
 import com.watchtower15.ingest.IngestResult;
 import com.watchtower15.ingest.MetricPoint;
 import com.watchtower15.ingest.MetricsPublisher;
-import com.watchtower15.internal.Sender;
 import com.watchtower15.internal.ShutdownHooks;
 import com.watchtower15.internal.generated.House;
+import com.watchtower15.internal.pipe.Pipe;
 import com.watchtower15.metrics.Aggregator;
 import com.watchtower15.metrics.FlushReport;
-import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -47,11 +41,9 @@ public final class DefaultAggregator implements Aggregator {
     private static final Pattern KEY = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]*");
     private static final int MAX_KEY_LENGTH = 100;
     private static final int MAX_KEYS = 10_000;
-    private static final int CHUNK = 1_000;
     private static final long LATE_GRACE_S = 5;
     private static final long CLOSED_AFTER_S = 65;
     private static final long TICK_SECOND = 6;
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final WatchTower15Client client;
     private final @Nullable Map<String, MetricType> allowList;
@@ -69,7 +61,7 @@ public final class DefaultAggregator implements Aggregator {
     private final ConcurrentHashMap<Long, Bucket> buckets = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, LongAdder> errors = new ConcurrentHashMap<>();
     private final ReentrantLock runLock = new ReentrantLock();
-    private final TreeMap<Long, List<Frozen>> pending = new TreeMap<>();
+    private final TreeMap<Long, List<Pipe.Chunk>> pending = new TreeMap<>();
     private final Object startLock = new Object();
     private final AtomicBoolean started = new AtomicBoolean();
     private final Thread shutdownThread;
@@ -445,7 +437,7 @@ public final class DefaultAggregator implements Aggregator {
                 if (b == null) {
                     continue;
                 }
-                List<Frozen> frozen = b.freeze(minute, tokenHash);
+                List<Pipe.Chunk> frozen = b.freeze(minute, tokenHash);
                 if (frozen.isEmpty()) {
                     run.bucketsEmpty++;
                 } else {
@@ -460,12 +452,12 @@ public final class DefaultAggregator implements Aggregator {
     private void send(Run run, SdkClock clock, long startNs, Duration limit) {
         MetricsPublisher publisher = client.ingest().metrics();
         for (Long minute : new ArrayList<>(pending.keySet())) {
-            List<Frozen> chunks = pending.get(minute);
+            List<Pipe.Chunk> chunks = pending.get(minute);
             if (chunks == null) {
                 continue;
             }
-            for (Frozen chunk : chunks) {
-                if (chunk.done) {
+            for (Pipe.Chunk chunk : chunks) {
+                if (chunk.isDone()) {
                     continue;
                 }
                 if (run.stop != null) {
@@ -490,8 +482,8 @@ public final class DefaultAggregator implements Aggregator {
                                 .build();
                 run.requests++;
                 try {
-                    IngestResult result = publisher.push(chunk.points, chunk.key, options);
-                    chunk.done = true;
+                    IngestResult result = publisher.push(chunk.points(), chunk.key(), options);
+                    chunk.markDone();
                     run.points += result.count();
                     result.rejected().forEach((k, v) -> run.rejected.merge(k, v, Long::sum));
                 } catch (RuntimeException e) {
@@ -500,7 +492,7 @@ public final class DefaultAggregator implements Aggregator {
                     }
                 }
             }
-            if (chunks.stream().allMatch(c -> c.done)) {
+            if (chunks.stream().allMatch(Pipe.Chunk::isDone)) {
                 pending.remove(minute);
                 run.bucketsSent++;
             }
@@ -508,39 +500,18 @@ public final class DefaultAggregator implements Aggregator {
     }
 
     /** Applies the status table; true when the run goes on to the next chunk. */
-    private boolean handleFailure(Run run, Frozen chunk, RuntimeException e) {
-        if (e instanceof AuthenticationException || e instanceof PermissionException) {
-            count("auth");
-            run.stop = "auth";
+    private boolean handleFailure(Run run, Pipe.Chunk chunk, RuntimeException e) {
+        Pipe.Failure failure = Pipe.classify(e);
+        count(failure.counter());
+        if (failure.drops()) {
+            chunk.markDone();
+            run.chunksDropped++;
+        }
+        if (failure.stops()) {
+            run.stop = failure.counter();
             return false;
         }
-        if (e instanceof ConfigurationException) {
-            count("config");
-            run.stop = "config";
-            return false;
-        }
-        if (e instanceof ApiConnectionException) {
-            count("transport");
-            run.stop = "transport";
-            return false;
-        }
-        if (e instanceof ApiException api) {
-            int status = api.statusCode().orElse(-1);
-            if (status >= 300 && status < 400) {
-                count("redirect");
-                run.stop = "redirect";
-                return false;
-            }
-            if (status >= 400 && status < 500 && status != 408 && status != 429) {
-                chunk.done = true;
-                run.chunksDropped++;
-                count("dropped_rejected");
-                return true;
-            }
-        }
-        count("internal");
-        run.stop = "internal";
-        return false;
+        return true;
     }
 
     private Map<String, Long> drainErrors() {
@@ -588,17 +559,6 @@ public final class DefaultAggregator implements Aggregator {
         }
     }
 
-    private static final class Frozen {
-        final List<MetricPoint> points;
-        final String key;
-        boolean done;
-
-        Frozen(List<MetricPoint> points, String key) {
-            this.points = points;
-            this.key = key;
-        }
-    }
-
     private static final class Cell {
         final boolean count;
         final LongAdder adder = new LongAdder();
@@ -643,64 +603,27 @@ public final class DefaultAggregator implements Aggregator {
             }
         }
 
-        List<Frozen> freeze(long minute, String tokenHash) {
+        List<Pipe.Chunk> freeze(long minute, String tokenHash) {
             lock.writeLock().lock();
             try {
                 sealed = true;
             } finally {
                 lock.writeLock().unlock();
             }
-            List<String> names = new ArrayList<>(cells.keySet());
-            names.sort(Comparator.naturalOrder());
-            if (names.isEmpty()) {
-                return List.of();
-            }
-            byte[] nonce = new byte[16];
-            RANDOM.nextBytes(nonce);
-            String nonceHash = Sender.sha256(nonce);
             Instant at = Instant.ofEpochSecond(minute * 60);
-            List<Frozen> out = new ArrayList<>();
-            for (int from = 0, index = 0; from < names.size(); from += CHUNK, index++) {
-                List<MetricPoint> points = new ArrayList<>();
-                StringBuilder canonical = new StringBuilder();
-                for (String name : names.subList(from, Math.min(names.size(), from + CHUNK))) {
-                    Cell cell = cells.get(name);
-                    if (cell == null) {
-                        continue;
-                    }
-                    MetricPoint point =
-                            cell.count
-                                    ? MetricPoint.builder()
-                                            .metric(name)
-                                            .metricType(MetricType.COUNT)
-                                            .value(cell.adder.sum())
-                                            .recordedAt(at)
-                                            .build()
-                                    : MetricPoint.builder()
-                                            .metric(name)
-                                            .metricType(MetricType.LEVEL)
-                                            .value(cell.level)
-                                            .recordedAt(at)
-                                            .build();
-                    points.add(point);
-                    canonical
-                            .append(name)
-                            .append(':')
-                            .append(
-                                    cell.count
-                                            ? "count:" + cell.adder.sum()
-                                            : "level:" + cell.level)
-                            .append('\n');
+            List<MetricPoint> points = new ArrayList<>();
+            for (Map.Entry<String, Cell> entry : cells.entrySet()) {
+                Cell cell = entry.getValue();
+                MetricPoint.Builder point =
+                        MetricPoint.builder().metric(entry.getKey()).recordedAt(at);
+                if (cell.count) {
+                    point.metricType(MetricType.COUNT).value(cell.adder.sum());
+                } else {
+                    point.metricType(MetricType.LEVEL).value(cell.level);
                 }
-                String chunkHash =
-                        Sender.sha256(canonical.toString().getBytes(StandardCharsets.UTF_8));
-                String material =
-                        tokenHash + "|" + nonceHash + "|60|" + minute + "|" + index + "|"
-                                + chunkHash;
-                String key = "wt15agg-" + Sender.sha256(material.getBytes(StandardCharsets.UTF_8));
-                out.add(new Frozen(points, key));
+                points.add(point.build());
             }
-            return out;
+            return Pipe.freeze(minute, tokenHash, points);
         }
     }
 }
