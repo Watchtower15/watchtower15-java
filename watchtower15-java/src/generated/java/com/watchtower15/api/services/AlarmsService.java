@@ -8,7 +8,7 @@ public interface AlarmsService {
     WithRawResponse withRawResponse();
 
     /**
-     * Creates an alarm on a resource, named by <code>entity_type</code> and <code>entity_uuid</code>, from a catalogue rule named by <code>rule_slug</code> (read the catalogue with <code>GET /v1/alarm-rules</code>, narrowed by the resource's sub-type, since the catalogue holds rules a resource of another sub-type does not support). Every other field is optional and falls back to the rule's default. A second alarm on the same rule and resource is allowed, for two sensitivities of one metric. A resource holds at most 40 alarms, and an alarm that a profile left deleted still counts: it is refused with 422 when the resource is full. <code>active</code> and <code>alarm_policy_uuids</code> cannot be null; an empty <code>alarm_policy_uuids</code> means no policies.
+     * Creates an alarm on a resource, named by <code>entity_type</code> and <code>entity_uuid</code>, from a catalogue rule named by <code>rule_slug</code> (read the catalogue with <code>GET /v1/alarm-rules</code>, narrowed by the resource's sub-type, since the catalogue holds rules a resource of another sub-type does not support). Every other field is optional and falls back to the rule's default. A second alarm on the same rule and resource is allowed, for two sensitivities of one metric. A resource holds at most 40 alarms, and an alarm that a profile left deleted still counts: it is refused with 422 when the resource is full. <code>active</code> and <code>alarm_policy_uuids</code> cannot be null; an empty <code>alarm_policy_uuids</code> means no policies. A log alarm's alarm is created with its log alarm only, in the console, under Logs → Alarms: <code>entity_type</code> <code>log_alarm</code> is refused with 422.
      *
      * Needs the <code>alarms.edit</code> scope.
      */
@@ -20,7 +20,7 @@ public interface AlarmsService {
     }
 
     /**
-     * Deletes an alarm. Its open incidents resolve silently and its incident history stays. A deleted alarm does not come back by itself: not when its profile propagates its templates and not at the next deploy. To keep an alarm and turn it back on later, switch it off with <code>PUT /v1/alarms/{alarm_uuid}</code> instead. A second delete answers 404.
+     * Deletes an alarm. Its open incidents resolve silently and its incident history stays. A deleted alarm does not come back by itself: not when its profile propagates its templates and not at the next deploy. To keep an alarm and turn it back on later, switch it off with <code>PUT /v1/alarms/{alarm_uuid}</code> instead. The alarm of a log alarm is deleted with its log alarm only, in the console, under Logs → Alarms: it is refused with 422 on <code>alarm_uuid</code>. A second delete answers 404.
      *
      * Needs the <code>alarms.delete</code> scope.
      */
@@ -44,7 +44,7 @@ public interface AlarmsService {
     }
 
     /**
-     * Changes the fields sent; what is not sent keeps its value. <code>active: false</code> switches the alarm off and resolves its open incidents at once; <code>active: true</code> switches it back on. A <code>null</code> returns a threshold, window, consecutive count, <code>aggregation</code> or <code>comparison_operator</code> to the catalogue rule's default, <code>name</code> to the rule's name and a notify flag to the catalogue's; <code>active</code> and <code>alarm_policy_uuids</code> cannot be null, and <code>alarm_policy_uuids: []</code> clears the policies. <code>alarm_policy_uuids</code>, when sent, replaces the list. Thresholds out of order are refused with 422. Editing an alarm that came from a profile template makes it overridden, so a later propagation of the template leaves it alone: an alarm switched off here is no longer changed by its profile. An alarm that was deleted answers 404.
+     * Changes the fields sent; what is not sent keeps its value. <code>active: false</code> switches the alarm off and resolves its open incidents at once; <code>active: true</code> switches it back on. A <code>null</code> returns a threshold, window, consecutive count, <code>aggregation</code> or <code>comparison_operator</code> to the catalogue rule's default, <code>name</code> to the rule's name and a notify flag to the catalogue's; <code>active</code> and <code>alarm_policy_uuids</code> cannot be null, and <code>alarm_policy_uuids: []</code> clears the policies. <code>alarm_policy_uuids</code>, when sent, replaces the list. Thresholds out of order are refused with 422. Editing an alarm that came from a profile template makes it overridden, so a later propagation of the template leaves it alone: an alarm switched off here is no longer changed by its profile. The alarm of a log alarm is changed with its log alarm only, in the console, under Logs → Alarms: it is refused with 422 on <code>alarm_uuid</code>. An alarm that was deleted answers 404.
      *
      * Needs the <code>alarms.edit</code> scope.
      */
@@ -80,7 +80,7 @@ public interface AlarmsService {
     /** The raw view of the area. */
     interface WithRawResponse {
         /**
-         * Creates an alarm on a resource, named by <code>entity_type</code> and <code>entity_uuid</code>, from a catalogue rule named by <code>rule_slug</code> (read the catalogue with <code>GET /v1/alarm-rules</code>, narrowed by the resource's sub-type, since the catalogue holds rules a resource of another sub-type does not support). Every other field is optional and falls back to the rule's default. A second alarm on the same rule and resource is allowed, for two sensitivities of one metric. A resource holds at most 40 alarms, and an alarm that a profile left deleted still counts: it is refused with 422 when the resource is full. <code>active</code> and <code>alarm_policy_uuids</code> cannot be null; an empty <code>alarm_policy_uuids</code> means no policies.
+         * Creates an alarm on a resource, named by <code>entity_type</code> and <code>entity_uuid</code>, from a catalogue rule named by <code>rule_slug</code> (read the catalogue with <code>GET /v1/alarm-rules</code>, narrowed by the resource's sub-type, since the catalogue holds rules a resource of another sub-type does not support). Every other field is optional and falls back to the rule's default. A second alarm on the same rule and resource is allowed, for two sensitivities of one metric. A resource holds at most 40 alarms, and an alarm that a profile left deleted still counts: it is refused with 422 when the resource is full. <code>active</code> and <code>alarm_policy_uuids</code> cannot be null; an empty <code>alarm_policy_uuids</code> means no policies. A log alarm's alarm is created with its log alarm only, in the console, under Logs → Alarms: <code>entity_type</code> <code>log_alarm</code> is refused with 422.
          *
          * Needs the <code>alarms.edit</code> scope.
          */
@@ -92,7 +92,7 @@ public interface AlarmsService {
         }
 
         /**
-         * Deletes an alarm. Its open incidents resolve silently and its incident history stays. A deleted alarm does not come back by itself: not when its profile propagates its templates and not at the next deploy. To keep an alarm and turn it back on later, switch it off with <code>PUT /v1/alarms/{alarm_uuid}</code> instead. A second delete answers 404.
+         * Deletes an alarm. Its open incidents resolve silently and its incident history stays. A deleted alarm does not come back by itself: not when its profile propagates its templates and not at the next deploy. To keep an alarm and turn it back on later, switch it off with <code>PUT /v1/alarms/{alarm_uuid}</code> instead. The alarm of a log alarm is deleted with its log alarm only, in the console, under Logs → Alarms: it is refused with 422 on <code>alarm_uuid</code>. A second delete answers 404.
          *
          * Needs the <code>alarms.delete</code> scope.
          */
@@ -116,7 +116,7 @@ public interface AlarmsService {
         }
 
         /**
-         * Changes the fields sent; what is not sent keeps its value. <code>active: false</code> switches the alarm off and resolves its open incidents at once; <code>active: true</code> switches it back on. A <code>null</code> returns a threshold, window, consecutive count, <code>aggregation</code> or <code>comparison_operator</code> to the catalogue rule's default, <code>name</code> to the rule's name and a notify flag to the catalogue's; <code>active</code> and <code>alarm_policy_uuids</code> cannot be null, and <code>alarm_policy_uuids: []</code> clears the policies. <code>alarm_policy_uuids</code>, when sent, replaces the list. Thresholds out of order are refused with 422. Editing an alarm that came from a profile template makes it overridden, so a later propagation of the template leaves it alone: an alarm switched off here is no longer changed by its profile. An alarm that was deleted answers 404.
+         * Changes the fields sent; what is not sent keeps its value. <code>active: false</code> switches the alarm off and resolves its open incidents at once; <code>active: true</code> switches it back on. A <code>null</code> returns a threshold, window, consecutive count, <code>aggregation</code> or <code>comparison_operator</code> to the catalogue rule's default, <code>name</code> to the rule's name and a notify flag to the catalogue's; <code>active</code> and <code>alarm_policy_uuids</code> cannot be null, and <code>alarm_policy_uuids: []</code> clears the policies. <code>alarm_policy_uuids</code>, when sent, replaces the list. Thresholds out of order are refused with 422. Editing an alarm that came from a profile template makes it overridden, so a later propagation of the template leaves it alone: an alarm switched off here is no longer changed by its profile. The alarm of a log alarm is changed with its log alarm only, in the console, under Logs → Alarms: it is refused with 422 on <code>alarm_uuid</code>. An alarm that was deleted answers 404.
          *
          * Needs the <code>alarms.edit</code> scope.
          */

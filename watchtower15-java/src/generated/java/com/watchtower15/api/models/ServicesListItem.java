@@ -78,12 +78,12 @@ public final class ServicesListItem {
         return healthStatus;
     }
 
-    /** Epoch milliseconds. When the latest scored reachability result completed; null with none. */
+    /** Epoch milliseconds. When the latest run completed; null with none. */
     public java.util.Optional<java.time.Instant> latestCheckedAt() {
         return java.util.Optional.ofNullable(latestCheckedAt);
     }
 
-    /** The latest scored reachability result's response time. */
+    /** The latest run's duration in milliseconds. */
     public java.util.Optional<java.lang.Long> latestResponseTimeMs() {
         return java.util.Optional.ofNullable(latestResponseTimeMs);
     }
@@ -108,7 +108,7 @@ public final class ServicesListItem {
         return runBudgetSeconds == null ? 0L : runBudgetSeconds;
     }
 
-    /** One of <code>up</code>, <code>down</code>, <code>pending</code> (no reachability result yet) and <code>suspended</code> (switched off). */
+    /** One of <code>up</code>, <code>down</code>, <code>pending</code> (no scored run yet, or the agent refused its definition) and <code>suspended</code> (switched off). */
     public com.watchtower15.api.models.Status status() {
         return status;
     }

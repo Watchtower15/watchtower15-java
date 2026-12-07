@@ -27,7 +27,7 @@ Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
-    implementation(platform("com.watchtower15:watchtower15-bom:1.0.0"))
+    implementation(platform("com.watchtower15:watchtower15-bom:2.0.0"))
     implementation("com.watchtower15:watchtower15-java")
 }
 ```
@@ -38,7 +38,7 @@ Maven:
 <dependency>
   <groupId>com.watchtower15</groupId>
   <artifactId>watchtower15-java</artifactId>
-  <version>1.0.0</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 

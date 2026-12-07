@@ -6,6 +6,8 @@ package com.watchtower15.api.models;
 public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum {
     /** <code>aws_iam</code>. */
     public static final AuthMethod AWS_IAM = new AuthMethod("aws_iam");
+    /** <code>entra_managed_identity</code>. */
+    public static final AuthMethod ENTRA_MANAGED_IDENTITY = new AuthMethod("entra_managed_identity");
     /** <code>password</code>. */
     public static final AuthMethod PASSWORD = new AuthMethod("password");
     /** <code>socket</code>. */
@@ -22,6 +24,8 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
         switch (value) {
             case "aws_iam":
                 return AWS_IAM;
+            case "entra_managed_identity":
+                return ENTRA_MANAGED_IDENTITY;
             case "password":
                 return PASSWORD;
             case "socket":
@@ -42,6 +46,8 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
         switch (value) {
             case "aws_iam":
                 return Known.AWS_IAM;
+            case "entra_managed_identity":
+                return Known.ENTRA_MANAGED_IDENTITY;
             case "password":
                 return Known.PASSWORD;
             case "socket":
@@ -69,6 +75,7 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
     /** The values this SDK knows. */
     public enum Known {
         AWS_IAM,
+        ENTRA_MANAGED_IDENTITY,
         PASSWORD,
         SOCKET,
         _UNKNOWN

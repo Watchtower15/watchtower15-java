@@ -5,7 +5,7 @@ package com.watchtower15.internal.generated;
 /** Each operation of the spec: its table row, and the spec's version. */
 public final class OperationTable {
     /** The version of the spec this SDK was generated from. */
-    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.5eb88f02d657";
+    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.aa0004a24452";
 
     /** public.alarmChannels.create. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_ALARM_CHANNELS_CREATE = new com.watchtower15.internal.OperationSpec(
@@ -112,7 +112,7 @@ public final class OperationTable {
     /** public.auditActions.list. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_AUDIT_ACTIONS_LIST = new com.watchtower15.internal.OperationSpec(
             "public.auditActions.list", "GET", "/audit-actions",
-            java.util.List.of(), java.util.List.of("action", "actor_uuid", "category", "direction", "entity_type", "entity_uuid", "from", "include_total", "lane", "limit", "page", "per_page", "period", "resource", "to"), java.util.List.of(),
+            java.util.List.of(), java.util.List.of("action", "actor_uuid", "category", "direction", "entity_type", "entity_uuid", "from", "include_total", "lane", "limit", "page", "per_page", "period", "search", "to"), java.util.List.of(),
             true, "read", java.util.List.of("audit.view"),
             200, "page", "auditActions", "list");
     /** public.auditActors.list. */
@@ -334,7 +334,7 @@ public final class OperationTable {
     /** public.databases.update. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_UPDATE = new com.watchtower15.internal.OperationSpec(
             "public.databases.update", "PUT", "/databases/{database_uuid}",
-            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "ca_source", "collectors", "connection_type", "credential_ref", "description", "endpoint_host", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "ca_source", "cloud_identity_ref", "cloud_resource_ref", "collectors", "connection_type", "credential_ref", "description", "endpoint_host", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "update");
     /** public.databases.verify. */
@@ -376,7 +376,7 @@ public final class OperationTable {
     /** public.domains.list. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DOMAINS_LIST = new com.watchtower15.internal.OperationSpec(
             "public.domains.list", "GET", "/domains",
-            java.util.List.of(), java.util.List.of("direction", "health", "include_total", "limit", "page", "per_page", "registrar", "search", "sort", "status", "tag_uuids"), java.util.List.of(),
+            java.util.List.of(), java.util.List.of("direction", "health", "include_total", "limit", "page", "per_page", "search", "sort", "status", "tag_uuids"), java.util.List.of(),
             true, "read", java.util.List.of("domains.view"),
             200, "page", "domains", "list");
     /** public.domains.runScan. */
@@ -952,7 +952,7 @@ public final class OperationTable {
     /** public.services.collectorPreview. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_COLLECTOR_PREVIEW = new com.watchtower15.internal.OperationSpec(
             "public.services.collectorPreview", "POST", "/services/collector-preview",
-            java.util.List.of(), java.util.List.of(), java.util.List.of("all", "any", "selection", "servers", "with_parameters"),
+            java.util.List.of(), java.util.List.of(), java.util.List.of("all", "any", "selection", "servers"),
             false, "idempotent_write", java.util.List.of("services.edit"),
             200, "data", "services", "collectorPreview");
     /** public.services.collectors. */
@@ -1039,12 +1039,6 @@ public final class OperationTable {
             java.util.List.of("service_uuid", "run_uuid"), java.util.List.of(), java.util.List.of(),
             false, "read", java.util.List.of("services.view"),
             200, "data", "services", "runsView");
-    /** public.services.scans. */
-    public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_SCANS = new com.watchtower15.internal.OperationSpec(
-            "public.services.scans", "GET", "/services/{service_uuid}/scans",
-            java.util.List.of("service_uuid"), java.util.List.of("cursor", "include_total", "limit", "per_page", "type"), java.util.List.of(),
-            true, "read", java.util.List.of("services.view"),
-            200, "page", "services", "scans");
     /** public.services.setAlarmSnooze. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_SET_ALARM_SNOOZE = new com.watchtower15.internal.OperationSpec(
             "public.services.setAlarmSnooze", "PUT", "/services/{service_uuid}/alarm-snooze",
@@ -1352,7 +1346,6 @@ public final class OperationTable {
             PUBLIC_SERVICES_RUN_NOW,
             PUBLIC_SERVICES_RUNS_LIST,
             PUBLIC_SERVICES_RUNS_VIEW,
-            PUBLIC_SERVICES_SCANS,
             PUBLIC_SERVICES_SET_ALARM_SNOOZE,
             PUBLIC_SERVICES_TEST_PARAMETERS,
             PUBLIC_SERVICES_TEST_RUNS_START_NEW,

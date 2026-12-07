@@ -184,7 +184,7 @@ public interface ServicesService {
     }
 
     /**
-     * Returns the runs of a workflow service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins. A service that is not a workflow answers an empty page with <code>meta.path</code> <code>check</code>: its results are <code>GET /v1/services/{service_uuid}/scans</code>.
+     * Returns the runs of a service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins.
      *
      * Needs the <code>services.view</code> scope.
      */
@@ -215,18 +215,6 @@ public interface ServicesService {
     /** As above, with no request options. */
     default com.watchtower15.api.models.ServicesRunsView runsView(java.lang.String serviceUuid, java.lang.String runUuid) {
         return runsView(serviceUuid, runUuid, null);
-    }
-
-    /**
-     * Returns the service's completed results of one type (<code>reachability</code> or <code>response</code>), newest first, one cursor page at a time, from every collector. The list holds every result of the last 168 hours and then, before <code>meta.history_only_before</code>, only the results that mattered: the first failure of a streak, one an hour while it lasts and the recovery, kept for ten years. Each row has the common fields and those of its type; a result kept for ten years has no <code>error_message</code> and no <code>content_type</code>.
-     *
-     * Needs the <code>services.view</code> scope.
-     */
-    com.watchtower15.api.Page<com.watchtower15.api.models.ServicesScansItem> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
-
-    /** As above, with no request options. */
-    default com.watchtower15.api.Page<com.watchtower15.api.models.ServicesScansItem> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params) {
-        return scans(serviceUuid, params, null);
     }
 
     /**
@@ -348,7 +336,7 @@ public interface ServicesService {
     }
 
     /**
-     * Returns one service with its definition, its latest scored reachability and response results, the state of its collector pool and its tags. Request headers, the body and authentication secrets are never returned. Opening a service may also add any default alarms the catalogue gained since it was created, as the console's page does.
+     * Returns one service with its definition, its last scored run (<code>last_run</code>), the state of its collector pool and its tags. Request headers, the body and authentication secrets are never returned. Opening a service may also add any default alarms the catalogue gained since it was created, as the console's page does.
      *
      * Needs the <code>services.view</code> scope.
      */
@@ -538,7 +526,7 @@ public interface ServicesService {
         }
 
         /**
-         * Returns the runs of a workflow service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins. A service that is not a workflow answers an empty page with <code>meta.path</code> <code>check</code>: its results are <code>GET /v1/services/{service_uuid}/scans</code>.
+         * Returns the runs of a service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins.
          *
          * Needs the <code>services.view</code> scope.
          */
@@ -569,18 +557,6 @@ public interface ServicesService {
         /** As above, with no request options. */
         default com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesRunsView> runsView(java.lang.String serviceUuid, java.lang.String runUuid) {
             return runsView(serviceUuid, runUuid, null);
-        }
-
-        /**
-         * Returns the service's completed results of one type (<code>reachability</code> or <code>response</code>), newest first, one cursor page at a time, from every collector. The list holds every result of the last 168 hours and then, before <code>meta.history_only_before</code>, only the results that mattered: the first failure of a streak, one an hour while it lasts and the recovery, kept for ten years. Each row has the common fields and those of its type; a result kept for ten years has no <code>error_message</code> and no <code>content_type</code>.
-         *
-         * Needs the <code>services.view</code> scope.
-         */
-        com.watchtower15.RawResponse<com.watchtower15.api.Page<com.watchtower15.api.models.ServicesScansItem>> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
-
-        /** As above, with no request options. */
-        default com.watchtower15.RawResponse<com.watchtower15.api.Page<com.watchtower15.api.models.ServicesScansItem>> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params) {
-            return scans(serviceUuid, params, null);
         }
 
         /**
@@ -702,7 +678,7 @@ public interface ServicesService {
         }
 
         /**
-         * Returns one service with its definition, its latest scored reachability and response results, the state of its collector pool and its tags. Request headers, the body and authentication secrets are never returned. Opening a service may also add any default alarms the catalogue gained since it was created, as the console's page does.
+         * Returns one service with its definition, its last scored run (<code>last_run</code>), the state of its collector pool and its tags. Request headers, the body and authentication secrets are never returned. Opening a service may also add any default alarms the catalogue gained since it was created, as the console's page does.
          *
          * Needs the <code>services.view</code> scope.
          */

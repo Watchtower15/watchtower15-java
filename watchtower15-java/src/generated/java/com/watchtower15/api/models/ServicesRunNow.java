@@ -12,8 +12,7 @@ public final class ServicesRunNow {
     private final java.lang.@org.jspecify.annotations.Nullable String collectorStatusReason;
     private final java.lang.String consoleUrl;
     private final java.lang.String healthStatus;
-    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestReachability latestReachability;
-    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestResponse latestResponse;
+    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLastRun lastRun;
     private final java.lang.Long liveVersion;
     private final java.lang.@org.jspecify.annotations.Nullable Long memberLimit;
     private final java.lang.String name;
@@ -36,8 +35,7 @@ public final class ServicesRunNow {
         this.collectorStatusReason = b.collectorStatusReason;
         this.consoleUrl = com.watchtower15.internal.Require.field(b.consoleUrl, "console_url");
         this.healthStatus = com.watchtower15.internal.Require.field(b.healthStatus, "health_status");
-        this.latestReachability = b.latestReachability;
-        this.latestResponse = b.latestResponse;
+        this.lastRun = b.lastRun;
         this.liveVersion = com.watchtower15.internal.Require.field(b.liveVersion, "live_version");
         this.memberLimit = b.memberLimit;
         this.name = com.watchtower15.internal.Require.field(b.name, "name");
@@ -92,14 +90,9 @@ public final class ServicesRunNow {
         return healthStatus;
     }
 
-    /** The latest scored reachability result; null until one completes. */
-    public java.util.Optional<com.watchtower15.api.models.ServicesRunNowLatestReachability> latestReachability() {
-        return java.util.Optional.ofNullable(latestReachability);
-    }
-
-    /** The latest scored response check; null until one completes. */
-    public java.util.Optional<com.watchtower15.api.models.ServicesRunNowLatestResponse> latestResponse() {
-        return java.util.Optional.ofNullable(latestResponse);
+    /** The service's last scored run: its state row's newest result, in <code>active_standby</code> mode the active collector's, in <code>all_members</code> mode the newest failing member's, else the newest. Null until the service has a scored run. */
+    public java.util.Optional<com.watchtower15.api.models.ServicesRunNowLastRun> lastRun() {
+        return java.util.Optional.ofNullable(lastRun);
     }
 
     /** The number of the version that is live: every save writes a new one, kept for ever. */
@@ -132,7 +125,7 @@ public final class ServicesRunNow {
         return run;
     }
 
-    /** One of <code>up</code>, <code>down</code>, <code>pending</code> (no reachability result yet) and <code>suspended</code> (switched off). */
+    /** One of <code>up</code>, <code>down</code>, <code>pending</code> (no scored run yet, or the agent refused its definition) and <code>suspended</code> (switched off). */
     public com.watchtower15.api.models.Status status() {
         return status;
     }
@@ -183,8 +176,7 @@ public final class ServicesRunNow {
         b.collectorStatusReason = collectorStatusReason;
         b.consoleUrl = consoleUrl;
         b.healthStatus = healthStatus;
-        b.latestReachability = latestReachability;
-        b.latestResponse = latestResponse;
+        b.lastRun = lastRun;
         b.liveVersion = liveVersion;
         b.memberLimit = memberLimit;
         b.name = name;
@@ -217,8 +209,7 @@ public final class ServicesRunNow {
                 && java.util.Objects.equals(collectorStatusReason, o.collectorStatusReason)
                 && java.util.Objects.equals(consoleUrl, o.consoleUrl)
                 && java.util.Objects.equals(healthStatus, o.healthStatus)
-                && java.util.Objects.equals(latestReachability, o.latestReachability)
-                && java.util.Objects.equals(latestResponse, o.latestResponse)
+                && java.util.Objects.equals(lastRun, o.lastRun)
                 && java.util.Objects.equals(liveVersion, o.liveVersion)
                 && java.util.Objects.equals(memberLimit, o.memberLimit)
                 && java.util.Objects.equals(name, o.name)
@@ -235,12 +226,12 @@ public final class ServicesRunNow {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(active, alarmSnooze, checkIntervalSeconds, collectorLastResultAt, collectorStatus, collectorStatusReason, consoleUrl, healthStatus, latestReachability, latestResponse, liveVersion, memberLimit, name, poolMode, quorumN, run, status, steps, tags, uuid, variables, additionalProperties);
+        return java.util.Objects.hash(active, alarmSnooze, checkIntervalSeconds, collectorLastResultAt, collectorStatus, collectorStatusReason, consoleUrl, healthStatus, lastRun, liveVersion, memberLimit, name, poolMode, quorumN, run, status, steps, tags, uuid, variables, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesRunNow{" + "active=" + active + ", alarm_snooze=" + alarmSnooze + ", check_interval_seconds=" + checkIntervalSeconds + ", collector_last_result_at=" + collectorLastResultAt + ", collector_status=" + collectorStatus + ", collector_status_reason=" + collectorStatusReason + ", console_url=" + consoleUrl + ", health_status=" + healthStatus + ", latest_reachability=" + latestReachability + ", latest_response=" + latestResponse + ", live_version=" + liveVersion + ", member_limit=" + memberLimit + ", name=" + name + ", pool_mode=" + poolMode + ", quorum_n=" + quorumN + ", run=" + run + ", status=" + status + ", steps=" + steps + ", tags=" + tags + ", uuid=" + uuid + ", variables=" + variables + "}";
+        return "ServicesRunNow{" + "active=" + active + ", alarm_snooze=" + alarmSnooze + ", check_interval_seconds=" + checkIntervalSeconds + ", collector_last_result_at=" + collectorLastResultAt + ", collector_status=" + collectorStatus + ", collector_status_reason=" + collectorStatusReason + ", console_url=" + consoleUrl + ", health_status=" + healthStatus + ", last_run=" + lastRun + ", live_version=" + liveVersion + ", member_limit=" + memberLimit + ", name=" + name + ", pool_mode=" + poolMode + ", quorum_n=" + quorumN + ", run=" + run + ", status=" + status + ", steps=" + steps + ", tags=" + tags + ", uuid=" + uuid + ", variables=" + variables + "}";
     }
 
     /** Builds a ServicesRunNow. */
@@ -253,8 +244,7 @@ public final class ServicesRunNow {
         private java.lang.@org.jspecify.annotations.Nullable String collectorStatusReason;
         private java.lang.@org.jspecify.annotations.Nullable String consoleUrl;
         private java.lang.@org.jspecify.annotations.Nullable String healthStatus;
-        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestReachability latestReachability;
-        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestResponse latestResponse;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLastRun lastRun;
         private java.lang.@org.jspecify.annotations.Nullable Long liveVersion;
         private java.lang.@org.jspecify.annotations.Nullable Long memberLimit;
         private java.lang.@org.jspecify.annotations.Nullable String name;
@@ -310,13 +300,8 @@ public final class ServicesRunNow {
             return this;
         }
 
-        public Builder latestReachability(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestReachability v) {
-            this.latestReachability = v;
-            return this;
-        }
-
-        public Builder latestResponse(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLatestResponse v) {
-            this.latestResponse = v;
+        public Builder lastRun(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesRunNowLastRun v) {
+            this.lastRun = v;
             return this;
         }
 

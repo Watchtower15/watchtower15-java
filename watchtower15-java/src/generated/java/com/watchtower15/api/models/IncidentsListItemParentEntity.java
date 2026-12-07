@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.models;
 
-/** The server of a volume, port or unit; null for every other entity. */
+/** The server of a volume, port or unit, or the database of a pooler; null for every other entity. */
 public final class IncidentsListItemParentEntity {
     private final java.lang.@org.jspecify.annotations.Nullable String name;
     private final java.lang.String type;
@@ -16,17 +16,17 @@ public final class IncidentsListItemParentEntity {
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
-    /** The name of the server. */
+    /** The name of the parent. */
     public java.util.Optional<java.lang.String> name() {
         return java.util.Optional.ofNullable(name);
     }
 
-    /** The type of the server, such as <code>server</code>. */
+    /** The type of the parent, <code>server</code> or <code>database_instance</code>. */
     public java.lang.String type() {
         return type;
     }
 
-    /** The uuid of the server. */
+    /** The uuid of the parent. */
     public java.lang.String uuid() {
         return uuid;
     }

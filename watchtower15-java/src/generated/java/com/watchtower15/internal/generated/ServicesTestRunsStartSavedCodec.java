@@ -43,9 +43,6 @@ public final class ServicesTestRunsStartSavedCodec implements com.watchtower15.i
                         b.requestedAt(com.watchtower15.internal.json.Codecs.INSTANT.read(in));
                     }
                     break;
-                case "result":
-                    b.result(com.watchtower15.internal.generated.ServicesTestRunsStartSavedResultCodec.INSTANCE.read(in));
-                    break;
                 case "run":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -91,25 +88,20 @@ public final class ServicesTestRunsStartSavedCodec implements com.watchtower15.i
             out.name("requested_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v3.get());
         }
-        com.watchtower15.api.models.ServicesTestRunsStartSavedResult v4 = v.result();
-        if (v4 != null) {
-            out.name("result");
-            com.watchtower15.internal.generated.ServicesTestRunsStartSavedResultCodec.INSTANCE.write(out, v4);
-        }
-        java.util.Optional<com.watchtower15.api.models.ServicesTestRunsStartSavedRun> v5 = v.run();
-        if (v5.isPresent()) {
+        java.util.Optional<com.watchtower15.api.models.ServicesTestRunsStartSavedRun> v4 = v.run();
+        if (v4.isPresent()) {
             out.name("run");
-            com.watchtower15.internal.generated.ServicesTestRunsStartSavedRunCodec.INSTANCE.write(out, v5.get());
+            com.watchtower15.internal.generated.ServicesTestRunsStartSavedRunCodec.INSTANCE.write(out, v4.get());
         }
-        java.lang.String v6 = v.status();
-        if (v6 != null) {
+        java.lang.String v5 = v.status();
+        if (v5 != null) {
             out.name("status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
         }
-        java.lang.String v7 = v.uuid();
-        if (v7 != null) {
+        java.lang.String v6 = v.uuid();
+        if (v6 != null) {
             out.name("uuid");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

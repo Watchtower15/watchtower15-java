@@ -8,8 +8,12 @@ public final class EntityType implements com.watchtower15.internal.json.OpenEnum
     public static final EntityType CUSTOM_METRIC = new EntityType("custom_metric");
     /** <code>database_instance</code>. */
     public static final EntityType DATABASE_INSTANCE = new EntityType("database_instance");
+    /** <code>database_pooler</code>. */
+    public static final EntityType DATABASE_POOLER = new EntityType("database_pooler");
     /** <code>domain</code>. */
     public static final EntityType DOMAIN = new EntityType("domain");
+    /** <code>log_alarm</code>. */
+    public static final EntityType LOG_ALARM = new EntityType("log_alarm");
     /** <code>log_source</code>. */
     public static final EntityType LOG_SOURCE = new EntityType("log_source");
     /** <code>server</code>. */
@@ -36,8 +40,12 @@ public final class EntityType implements com.watchtower15.internal.json.OpenEnum
                 return CUSTOM_METRIC;
             case "database_instance":
                 return DATABASE_INSTANCE;
+            case "database_pooler":
+                return DATABASE_POOLER;
             case "domain":
                 return DOMAIN;
+            case "log_alarm":
+                return LOG_ALARM;
             case "log_source":
                 return LOG_SOURCE;
             case "server":
@@ -68,8 +76,12 @@ public final class EntityType implements com.watchtower15.internal.json.OpenEnum
                 return Known.CUSTOM_METRIC;
             case "database_instance":
                 return Known.DATABASE_INSTANCE;
+            case "database_pooler":
+                return Known.DATABASE_POOLER;
             case "domain":
                 return Known.DOMAIN;
+            case "log_alarm":
+                return Known.LOG_ALARM;
             case "log_source":
                 return Known.LOG_SOURCE;
             case "server":
@@ -106,7 +118,9 @@ public final class EntityType implements com.watchtower15.internal.json.OpenEnum
     public enum Known {
         CUSTOM_METRIC,
         DATABASE_INSTANCE,
+        DATABASE_POOLER,
         DOMAIN,
+        LOG_ALARM,
         LOG_SOURCE,
         SERVER,
         SERVER_PORT,

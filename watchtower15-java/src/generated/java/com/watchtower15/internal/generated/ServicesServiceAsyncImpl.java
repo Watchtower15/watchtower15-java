@@ -93,11 +93,6 @@ public final class ServicesServiceAsyncImpl implements com.watchtower15.api.serv
     }
 
     @Override
-    public java.util.concurrent.CompletableFuture<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServicesScansItem>> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
-        return runner.pageAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_SCANS, new java.lang.String[] {serviceUuid}, params, com.watchtower15.internal.generated.ServicesScansItemCodec.INSTANCE, options);
-    }
-
-    @Override
     public java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServicesAlarmSnoozeSet> setAlarmSnooze(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesSetAlarmSnoozeParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.sendAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_SET_ALARM_SNOOZE, new java.lang.String[] {serviceUuid}, params, com.watchtower15.internal.generated.ServicesAlarmSnoozeSetCodec.INSTANCE, options);
     }
@@ -227,11 +222,6 @@ public final class ServicesServiceAsyncImpl implements com.watchtower15.api.serv
         @Override
         public java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesRunsView>> runsView(java.lang.String serviceUuid, java.lang.String runUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_RUNS_VIEW, new java.lang.String[] {serviceUuid, runUuid}, null, com.watchtower15.internal.generated.ServicesRunsViewCodec.INSTANCE, options);
-        }
-
-        @Override
-        public java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServicesScansItem>>> scans(java.lang.String serviceUuid, com.watchtower15.api.params.ServicesScansParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
-            return runner.pageRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_SCANS, new java.lang.String[] {serviceUuid}, params, com.watchtower15.internal.generated.ServicesScansItemCodec.INSTANCE, options);
         }
 
         @Override

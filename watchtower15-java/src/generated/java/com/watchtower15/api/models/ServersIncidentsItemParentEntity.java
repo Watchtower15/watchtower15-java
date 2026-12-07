@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.models;
 
-/** The server of a volume, port or unit; null for every other entity. */
+/** The server of a volume, port or unit, or the database of a pooler; null for every other entity. */
 public final class ServersIncidentsItemParentEntity {
     private final java.lang.String type;
     private final java.lang.String uuid;

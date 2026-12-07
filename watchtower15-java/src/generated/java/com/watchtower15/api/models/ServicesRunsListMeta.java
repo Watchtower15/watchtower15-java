@@ -2,26 +2,19 @@
 
 package com.watchtower15.api.models;
 
-/** Where the history-only part of the list begins and which kind of service this is. */
+/** Where the history-only part of the list begins. */
 public final class ServicesRunsListMeta {
     private final java.time.@org.jspecify.annotations.Nullable Instant historyOnlyBefore;
-    private final java.lang.String path;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
 
     private ServicesRunsListMeta(Builder b) {
         this.historyOnlyBefore = b.historyOnlyBefore;
-        this.path = com.watchtower15.internal.Require.field(b.path, "path");
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
     /** Epoch milliseconds: before this time the list holds the eventful runs only. */
     public java.util.Optional<java.time.Instant> historyOnlyBefore() {
         return java.util.Optional.ofNullable(historyOnlyBefore);
-    }
-
-    /** <code>workflow</code> for a workflow service, <code>check</code> for one that is not: its results are <code>GET /v1/services/{service_uuid}/scans</code>. */
-    public java.lang.String path() {
-        return path;
     }
 
     /** The properties the SDK does not know, as received. */
@@ -43,7 +36,6 @@ public final class ServicesRunsListMeta {
     public Builder toBuilder() {
         Builder b = new Builder();
         b.historyOnlyBefore = historyOnlyBefore;
-        b.path = path;
         b.additionalProperties.putAll(additionalProperties);
         return b;
     }
@@ -58,35 +50,28 @@ public final class ServicesRunsListMeta {
         }
         ServicesRunsListMeta o = (ServicesRunsListMeta) other;
         return java.util.Objects.equals(historyOnlyBefore, o.historyOnlyBefore)
-                && java.util.Objects.equals(path, o.path)
                 && additionalProperties.equals(o.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(historyOnlyBefore, path, additionalProperties);
+        return java.util.Objects.hash(historyOnlyBefore, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesRunsListMeta{" + "history_only_before=" + historyOnlyBefore + ", path=" + path + "}";
+        return "ServicesRunsListMeta{" + "history_only_before=" + historyOnlyBefore + "}";
     }
 
     /** Builds a ServicesRunsListMeta. */
     public static final class Builder {
         private java.time.@org.jspecify.annotations.Nullable Instant historyOnlyBefore;
-        private java.lang.@org.jspecify.annotations.Nullable String path;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
 
         private Builder() {}
 
         public Builder historyOnlyBefore(java.time.@org.jspecify.annotations.Nullable Instant v) {
             this.historyOnlyBefore = v;
-            return this;
-        }
-
-        public Builder path(java.lang.String v) {
-            this.path = v;
             return this;
         }
 

@@ -8,14 +8,12 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> any;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Selection> selection;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> servers;
-    private final com.watchtower15.internal.Slot<java.lang.Boolean> withParameters;
 
     private ServicesCollectorPreviewParams(Builder b) {
         this.all = b.all;
         this.any = b.any;
         this.selection = com.watchtower15.internal.Require.set(b.selection, "selection");
         this.servers = b.servers;
-        this.withParameters = b.withParameters;
     }
 
     /** Servers must carry ALL of these tags. */
@@ -38,11 +36,6 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
         return java.util.Optional.ofNullable(servers.valueOrNull());
     }
 
-    /** Whether the preview asks for the collectors that can read a parameter. */
-    public java.util.Optional<java.lang.Boolean> withParameters() {
-        return java.util.Optional.ofNullable(withParameters.valueOrNull());
-    }
-
     /** A new builder. */
     public static Builder builder() {
         return new Builder();
@@ -55,7 +48,6 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
         b.any = any;
         b.selection = selection;
         b.servers = servers;
-        b.withParameters = withParameters;
         return b;
     }
 
@@ -107,15 +99,6 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
                 com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v);
             }
         }
-        if (withParameters.isSet()) {
-            out.name("with_parameters");
-            java.lang.Boolean v = withParameters.valueOrNull();
-            if (v == null) {
-                out.nullValue();
-            } else {
-                com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v);
-            }
-        }
         out.endObject();
     }
 
@@ -128,18 +111,17 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
         return all.equals(o.all)
                 && any.equals(o.any)
                 && selection.equals(o.selection)
-                && servers.equals(o.servers)
-                && withParameters.equals(o.withParameters);
+                && servers.equals(o.servers);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(all, any, selection, servers, withParameters);
+        return java.util.Objects.hash(all, any, selection, servers);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesCollectorPreviewParams{" + "all=" + all + ", " + "any=" + any + ", " + "selection=" + selection + ", " + "servers=" + servers + ", " + "with_parameters=" + withParameters + "}";
+        return "ServicesCollectorPreviewParams{" + "all=" + all + ", " + "any=" + any + ", " + "selection=" + selection + ", " + "servers=" + servers + "}";
     }
 
     /** Builds a ServicesCollectorPreviewParams. */
@@ -148,7 +130,6 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> any = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.Selection> selection = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> servers = com.watchtower15.internal.Slot.unset();
-        private com.watchtower15.internal.Slot<java.lang.Boolean> withParameters = com.watchtower15.internal.Slot.unset();
 
         private Builder() {}
 
@@ -173,12 +154,6 @@ public final class ServicesCollectorPreviewParams implements com.watchtower15.in
         /** The uuids of the servers to preview, with <code>selection</code> <code>servers</code>. */
         public Builder servers(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.servers = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
-            return this;
-        }
-
-        /** Whether the preview asks for the collectors that can read a parameter. */
-        public Builder withParameters(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
-            this.withParameters = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

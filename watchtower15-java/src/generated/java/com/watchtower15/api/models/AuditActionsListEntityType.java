@@ -15,8 +15,12 @@ public final class AuditActionsListEntityType implements com.watchtower15.intern
     public static final AuditActionsListEntityType DASHBOARD = new AuditActionsListEntityType("dashboard");
     /** <code>database_instance</code>. */
     public static final AuditActionsListEntityType DATABASE_INSTANCE = new AuditActionsListEntityType("database_instance");
+    /** <code>database_pooler</code>. */
+    public static final AuditActionsListEntityType DATABASE_POOLER = new AuditActionsListEntityType("database_pooler");
     /** <code>domain</code>. */
     public static final AuditActionsListEntityType DOMAIN = new AuditActionsListEntityType("domain");
+    /** <code>log_alarm</code>. */
+    public static final AuditActionsListEntityType LOG_ALARM = new AuditActionsListEntityType("log_alarm");
     /** <code>log_source</code>. */
     public static final AuditActionsListEntityType LOG_SOURCE = new AuditActionsListEntityType("log_source");
     /** <code>metric_source</code>. */
@@ -67,8 +71,12 @@ public final class AuditActionsListEntityType implements com.watchtower15.intern
                 return DASHBOARD;
             case "database_instance":
                 return DATABASE_INSTANCE;
+            case "database_pooler":
+                return DATABASE_POOLER;
             case "domain":
                 return DOMAIN;
+            case "log_alarm":
+                return LOG_ALARM;
             case "log_source":
                 return LOG_SOURCE;
             case "metric_source":
@@ -123,8 +131,12 @@ public final class AuditActionsListEntityType implements com.watchtower15.intern
                 return Known.DASHBOARD;
             case "database_instance":
                 return Known.DATABASE_INSTANCE;
+            case "database_pooler":
+                return Known.DATABASE_POOLER;
             case "domain":
                 return Known.DOMAIN;
+            case "log_alarm":
+                return Known.LOG_ALARM;
             case "log_source":
                 return Known.LOG_SOURCE;
             case "metric_source":
@@ -181,7 +193,9 @@ public final class AuditActionsListEntityType implements com.watchtower15.intern
         CUSTOM_METRIC,
         DASHBOARD,
         DATABASE_INSTANCE,
+        DATABASE_POOLER,
         DOMAIN,
+        LOG_ALARM,
         LOG_SOURCE,
         METRIC_SOURCE,
         ORGANISATION,

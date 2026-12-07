@@ -51,18 +51,11 @@ public final class ServicesDuplicateCodec implements com.watchtower15.internal.j
                 case "health_status":
                     b.healthStatus(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     break;
-                case "latest_reachability":
+                case "last_run":
                     if (in.peekNull()) {
                         in.nextNull();
                     } else {
-                        b.latestReachability(com.watchtower15.internal.generated.ServicesDuplicateLatestReachabilityCodec.INSTANCE.read(in));
-                    }
-                    break;
-                case "latest_response":
-                    if (in.peekNull()) {
-                        in.nextNull();
-                    } else {
-                        b.latestResponse(com.watchtower15.internal.generated.ServicesDuplicateLatestResponseCodec.INSTANCE.read(in));
+                        b.lastRun(com.watchtower15.internal.generated.ServicesDuplicateLastRunCodec.INSTANCE.read(in));
                     }
                     break;
                 case "live_version":
@@ -152,67 +145,62 @@ public final class ServicesDuplicateCodec implements com.watchtower15.internal.j
             out.name("health_status");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
         }
-        java.util.Optional<com.watchtower15.api.models.ServicesDuplicateLatestReachability> v8 = v.latestReachability();
+        java.util.Optional<com.watchtower15.api.models.ServicesDuplicateLastRun> v8 = v.lastRun();
         if (v8.isPresent()) {
-            out.name("latest_reachability");
-            com.watchtower15.internal.generated.ServicesDuplicateLatestReachabilityCodec.INSTANCE.write(out, v8.get());
-        }
-        java.util.Optional<com.watchtower15.api.models.ServicesDuplicateLatestResponse> v9 = v.latestResponse();
-        if (v9.isPresent()) {
-            out.name("latest_response");
-            com.watchtower15.internal.generated.ServicesDuplicateLatestResponseCodec.INSTANCE.write(out, v9.get());
+            out.name("last_run");
+            com.watchtower15.internal.generated.ServicesDuplicateLastRunCodec.INSTANCE.write(out, v8.get());
         }
         out.name("live_version");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.liveVersion());
-        java.util.Optional<java.lang.Long> v11 = v.memberLimit();
-        if (v11.isPresent()) {
+        java.util.Optional<java.lang.Long> v10 = v.memberLimit();
+        if (v10.isPresent()) {
             out.name("member_limit");
-            com.watchtower15.internal.json.Codecs.LONG.write(out, v11.get());
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v10.get());
         }
-        java.lang.String v12 = v.name();
-        if (v12 != null) {
+        java.lang.String v11 = v.name();
+        if (v11 != null) {
             out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        }
+        java.lang.String v12 = v.poolMode();
+        if (v12 != null) {
+            out.name("pool_mode");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
         }
-        java.lang.String v13 = v.poolMode();
-        if (v13 != null) {
-            out.name("pool_mode");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
-        }
-        java.util.Optional<java.lang.Long> v14 = v.quorumN();
-        if (v14.isPresent()) {
+        java.util.Optional<java.lang.Long> v13 = v.quorumN();
+        if (v13.isPresent()) {
             out.name("quorum_n");
-            com.watchtower15.internal.json.Codecs.LONG.write(out, v14.get());
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v13.get());
         }
-        com.watchtower15.api.models.ServicesDuplicateRun v15 = v.run();
-        if (v15 != null) {
+        com.watchtower15.api.models.ServicesDuplicateRun v14 = v.run();
+        if (v14 != null) {
             out.name("run");
-            com.watchtower15.internal.generated.ServicesDuplicateRunCodec.INSTANCE.write(out, v15);
+            com.watchtower15.internal.generated.ServicesDuplicateRunCodec.INSTANCE.write(out, v14);
         }
-        com.watchtower15.api.models.Status v16 = v.status();
-        if (v16 != null) {
+        com.watchtower15.api.models.Status v15 = v.status();
+        if (v15 != null) {
             out.name("status");
-            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v16);
+            com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.Status::of).write(out, v15);
         }
-        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v17 = v.steps();
-        if (v17 != null) {
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v16 = v.steps();
+        if (v16 != null) {
             out.name("steps");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v17);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v16);
         }
-        java.util.List<com.watchtower15.api.models.ServicesDuplicateTagsItem> v18 = v.tags();
-        if (v18 != null) {
+        java.util.List<com.watchtower15.api.models.ServicesDuplicateTagsItem> v17 = v.tags();
+        if (v17 != null) {
             out.name("tags");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesDuplicateTagsItemCodec.INSTANCE).write(out, v18);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServicesDuplicateTagsItemCodec.INSTANCE).write(out, v17);
         }
-        java.lang.String v19 = v.uuid();
-        if (v19 != null) {
+        java.lang.String v18 = v.uuid();
+        if (v18 != null) {
             out.name("uuid");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
         }
-        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v20 = v.variables();
-        if (v20 != null) {
+        java.util.List<java.util.Map<java.lang.String, com.watchtower15.JsonValue>> v19 = v.variables();
+        if (v19 != null) {
             out.name("variables");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v20);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.JSON_VALUE)).write(out, v19);
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

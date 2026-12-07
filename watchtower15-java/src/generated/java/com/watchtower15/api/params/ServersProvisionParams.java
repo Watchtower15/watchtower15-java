@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.params;
 
-/** Creates the enrolment token for a server so its agent can enrol, on the stable or the beta channel. The token is shown once, in the first answer; a replay under the same <code>Idempotency-Key</code> answers <code>enrollment_token</code> as null. */
+/** Withdrawn: refused with a 422 <code>invalid_request</code> that changes nothing. A server gets a new token by enrolling again with the organisation's install token. The operation will be removed at the next major release of the SDKs. */
 public final class ServersProvisionParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Channel> channel;
 

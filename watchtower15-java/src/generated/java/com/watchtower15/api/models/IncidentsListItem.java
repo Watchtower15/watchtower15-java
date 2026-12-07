@@ -91,7 +91,7 @@ public final class IncidentsListItem {
         return notifications;
     }
 
-    /** The server of a volume, port or unit; null for every other entity. */
+    /** The server of a volume, port or unit, or the database of a pooler; null for every other entity. */
     public java.util.Optional<com.watchtower15.api.models.IncidentsListItemParentEntity> parentEntity() {
         return java.util.Optional.ofNullable(parentEntity);
     }

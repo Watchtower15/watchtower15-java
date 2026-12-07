@@ -33,7 +33,7 @@ public final class OrganisationAlarmsParams implements com.watchtower15.internal
         return java.util.Optional.ofNullable(active.valueOrNull());
     }
 
-    /** Only alarms on this kind of resource: one of <code>domain</code>, <code>service</code>, <code>server</code>, <code>log_source</code>, <code>custom_metric</code>, <code>database_instance</code>, <code>server_port</code>, <code>server_system_service</code> or <code>server_volume</code>. <code>server</code> is the servers' own alarms only; for a server with its volumes, ports and units send <code>server_uuid</code>, and for every port <code>server_port</code>. Every kind when omitted. Alarms of deleted resources are not listed. */
+    /** Only alarms on this kind of resource: one of <code>domain</code>, <code>service</code>, <code>server</code>, <code>log_source</code>, <code>custom_metric</code>, <code>database_instance</code>, <code>server_port</code>, <code>server_system_service</code>, <code>server_volume</code> or <code>database_pooler</code>. <code>server</code> is the servers' own alarms only; for a server with its volumes, ports and units send <code>server_uuid</code>, and for every port <code>server_port</code>. Every kind when omitted. Alarms of deleted resources are not listed. */
     public java.util.Optional<com.watchtower15.api.models.EntityType> entityType() {
         return java.util.Optional.ofNullable(entityType.valueOrNull());
     }
@@ -198,7 +198,7 @@ public final class OrganisationAlarmsParams implements com.watchtower15.internal
             return this;
         }
 
-        /** Only alarms on this kind of resource: one of <code>domain</code>, <code>service</code>, <code>server</code>, <code>log_source</code>, <code>custom_metric</code>, <code>database_instance</code>, <code>server_port</code>, <code>server_system_service</code> or <code>server_volume</code>. <code>server</code> is the servers' own alarms only; for a server with its volumes, ports and units send <code>server_uuid</code>, and for every port <code>server_port</code>. Every kind when omitted. Alarms of deleted resources are not listed. */
+        /** Only alarms on this kind of resource: one of <code>domain</code>, <code>service</code>, <code>server</code>, <code>log_source</code>, <code>custom_metric</code>, <code>database_instance</code>, <code>server_port</code>, <code>server_system_service</code>, <code>server_volume</code> or <code>database_pooler</code>. <code>server</code> is the servers' own alarms only; for a server with its volumes, ports and units send <code>server_uuid</code>, and for every port <code>server_port</code>. Every kind when omitted. Alarms of deleted resources are not listed. */
         public Builder entityType(com.watchtower15.api.models.@org.jspecify.annotations.Nullable EntityType v) {
             this.entityType = com.watchtower15.internal.Slot.of(v);
             return this;

@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.params;
 
-/** Returns the runs of a workflow service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins. A service that is not a workflow answers an empty page with <code>meta.path</code> <code>check</code>: its results are <code>GET /v1/services/{service_uuid}/scans</code>. */
+/** Returns the runs of a service in a time window, newest first, one cursor page at a time, from every collector: each run has its status, its reason, its duration against its budget, the collector that ran it and the step that failed. A window inside the last 30 days is read from every run; the part of a window older than that holds only the runs that mattered (the first failed run of a streak, one a hour while it lasts, and the recovery), and <code>meta.history_only_before</code> says where that begins. */
 public final class ServicesRunsListParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<java.lang.String> collectorUuid;
     private final com.watchtower15.internal.Slot<java.lang.String> cursor;

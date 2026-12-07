@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.models;
 
-/** One of <code>up</code>, <code>down</code>, <code>pending</code> (no reachability result yet) and <code>suspended</code> (switched off). */
+/** One of <code>up</code>, <code>down</code>, <code>pending</code> (no scored run yet, or the agent refused its definition) and <code>suspended</code> (switched off). */
 public final class Status implements com.watchtower15.internal.json.OpenEnum {
     /** <code>down</code>. */
     public static final Status DOWN = new Status("down");

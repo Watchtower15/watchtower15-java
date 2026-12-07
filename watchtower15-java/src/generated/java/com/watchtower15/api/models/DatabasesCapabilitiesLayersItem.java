@@ -22,7 +22,7 @@ public final class DatabasesCapabilitiesLayersItem {
         return availability;
     }
 
-    /** The layer: <code>L1</code> to <code>L8</code> or <code>logs</code>; an open set. */
+    /** The layer: <code>L1</code> to <code>L8</code>, <code>logs</code> or <code>poolers</code>; an open set. */
     public java.lang.String key() {
         return key;
     }

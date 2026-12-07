@@ -24,7 +24,7 @@ public final class OrganisationView {
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
-    /** How the organisation is billed: <code>courtesy_trial</code> for an active trial, <code>courtesy</code> when WatchTower15 covers its usage, <code>standard</code> when it is billed. An open list: values may be added, never removed. */
+    /** How the organisation is billed: <code>free</code> on the Free plan (a courtesy with no end date, until a payment method is saved), <code>courtesy_trial</code> for an active trial, <code>courtesy</code> when WatchTower15 covers its usage, <code>standard</code> when it is billed. An open list: values may be added, never removed. */
     public com.watchtower15.api.models.OrganisationViewAccountType accountType() {
         return accountType;
     }

@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.params;
 
-/** Returns the organisation's domains, filtered by search text, status, health, registrar or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
+/** Returns the organisation's domains, filtered by search text (which also matches the registrar), status, health or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
 public final class DomainsListParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Direction> direction;
     private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.Health>> health;
@@ -10,7 +10,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
     private final com.watchtower15.internal.Slot<java.lang.Long> limit;
     private final com.watchtower15.internal.Slot<java.lang.Long> page;
     private final com.watchtower15.internal.Slot<java.lang.Long> perPage;
-    private final com.watchtower15.internal.Slot<java.lang.String> registrar;
     private final com.watchtower15.internal.Slot<java.lang.String> search;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.DomainsListSort> sort;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.DomainsCreateStatus> status;
@@ -23,7 +22,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
         this.limit = b.limit;
         this.page = b.page;
         this.perPage = b.perPage;
-        this.registrar = b.registrar;
         this.search = b.search;
         this.sort = b.sort;
         this.status = b.status;
@@ -60,12 +58,7 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
         return java.util.Optional.ofNullable(perPage.valueOrNull());
     }
 
-    /** Only domains whose registrar, as the latest expiry scan reports it, starts with this text. */
-    public java.util.Optional<java.lang.String> registrar() {
-        return java.util.Optional.ofNullable(registrar.valueOrNull());
-    }
-
-    /** Only domains whose name contains this text. */
+    /** Only domains matching this text, 3 to 255 characters, matched against the domain's searchable text (its name and its registrar among them). */
     public java.util.Optional<java.lang.String> search() {
         return java.util.Optional.ofNullable(search.valueOrNull());
     }
@@ -99,7 +92,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
         b.limit = limit;
         b.page = page;
         b.perPage = perPage;
-        b.registrar = registrar;
         b.search = search;
         b.sort = sort;
         b.status = status;
@@ -126,9 +118,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
         }
         if (perPage.isSet()) {
             q.put("per_page", perPage.valueOrNull());
-        }
-        if (registrar.isSet()) {
-            q.put("registrar", registrar.valueOrNull());
         }
         if (search.isSet()) {
             q.put("search", search.valueOrNull());
@@ -172,7 +161,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
                 && limit.equals(o.limit)
                 && page.equals(o.page)
                 && perPage.equals(o.perPage)
-                && registrar.equals(o.registrar)
                 && search.equals(o.search)
                 && sort.equals(o.sort)
                 && status.equals(o.status)
@@ -181,12 +169,12 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(direction, health, includeTotal, limit, page, perPage, registrar, search, sort, status, tagUuids);
+        return java.util.Objects.hash(direction, health, includeTotal, limit, page, perPage, search, sort, status, tagUuids);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DomainsListParams{" + "direction=" + direction + ", " + "health=" + health + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "registrar=" + registrar + ", " + "search=" + search + ", " + "sort=" + sort + ", " + "status=" + status + ", " + "tag_uuids=" + tagUuids + "}";
+        return "DomainsListParams{" + "direction=" + direction + ", " + "health=" + health + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "search=" + search + ", " + "sort=" + sort + ", " + "status=" + status + ", " + "tag_uuids=" + tagUuids + "}";
     }
 
     /** Builds a DomainsListParams. */
@@ -197,7 +185,6 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
         private com.watchtower15.internal.Slot<java.lang.Long> limit = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> page = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> perPage = com.watchtower15.internal.Slot.unset();
-        private com.watchtower15.internal.Slot<java.lang.String> registrar = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> search = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.DomainsListSort> sort = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.DomainsCreateStatus> status = com.watchtower15.internal.Slot.unset();
@@ -241,13 +228,7 @@ public final class DomainsListParams implements com.watchtower15.internal.Operat
             return this;
         }
 
-        /** Only domains whose registrar, as the latest expiry scan reports it, starts with this text. */
-        public Builder registrar(java.lang.@org.jspecify.annotations.Nullable String v) {
-            this.registrar = com.watchtower15.internal.Slot.of(v);
-            return this;
-        }
-
-        /** Only domains whose name contains this text. */
+        /** Only domains matching this text, 3 to 255 characters, matched against the domain's searchable text (its name and its registrar among them). */
         public Builder search(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.search = com.watchtower15.internal.Slot.of(v);
             return this;

@@ -57,7 +57,7 @@ public interface DomainsServiceAsync {
     }
 
     /**
-     * Returns the organisation's domains, filtered by search text, status, health, registrar or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+     * Returns the organisation's domains, filtered by search text (which also matches the registrar), status, health or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
      *
      * Needs the <code>domains.view</code> scope.
      */
@@ -235,7 +235,7 @@ public interface DomainsServiceAsync {
         }
 
         /**
-         * Returns the organisation's domains, filtered by search text, status, health, registrar or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+         * Returns the organisation's domains, filtered by search text (which also matches the registrar), status, health or tags and sorted by name, health, expiry dates or uptime. Each row summarises the domain's status, registration and certificate expiry, last DNS change and 7-day uptime. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
          *
          * Needs the <code>domains.view</code> scope.
          */

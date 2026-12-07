@@ -2,12 +2,14 @@
 
 package com.watchtower15.api.models;
 
-/** How the organisation is billed: <code>courtesy_trial</code> for an active trial, <code>courtesy</code> when WatchTower15 covers its usage, <code>standard</code> when it is billed. An open list: values may be added, never removed. */
+/** How the organisation is billed: <code>free</code> on the Free plan (a courtesy with no end date, until a payment method is saved), <code>courtesy_trial</code> for an active trial, <code>courtesy</code> when WatchTower15 covers its usage, <code>standard</code> when it is billed. An open list: values may be added, never removed. */
 public final class OrganisationViewAccountType implements com.watchtower15.internal.json.OpenEnum {
     /** <code>courtesy</code>. */
     public static final OrganisationViewAccountType COURTESY = new OrganisationViewAccountType("courtesy");
     /** <code>courtesy_trial</code>. */
     public static final OrganisationViewAccountType COURTESY_TRIAL = new OrganisationViewAccountType("courtesy_trial");
+    /** <code>free</code>. */
+    public static final OrganisationViewAccountType FREE = new OrganisationViewAccountType("free");
     /** <code>standard</code>. */
     public static final OrganisationViewAccountType STANDARD = new OrganisationViewAccountType("standard");
 
@@ -24,6 +26,8 @@ public final class OrganisationViewAccountType implements com.watchtower15.inter
                 return COURTESY;
             case "courtesy_trial":
                 return COURTESY_TRIAL;
+            case "free":
+                return FREE;
             case "standard":
                 return STANDARD;
             default:
@@ -44,6 +48,8 @@ public final class OrganisationViewAccountType implements com.watchtower15.inter
                 return Known.COURTESY;
             case "courtesy_trial":
                 return Known.COURTESY_TRIAL;
+            case "free":
+                return Known.FREE;
             case "standard":
                 return Known.STANDARD;
             default:
@@ -70,6 +76,7 @@ public final class OrganisationViewAccountType implements com.watchtower15.inter
     public enum Known {
         COURTESY,
         COURTESY_TRIAL,
+        FREE,
         STANDARD,
         _UNKNOWN
     }

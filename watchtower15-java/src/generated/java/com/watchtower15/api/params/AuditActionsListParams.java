@@ -17,7 +17,7 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
     private final com.watchtower15.internal.Slot<java.lang.Long> page;
     private final com.watchtower15.internal.Slot<java.lang.Long> perPage;
     private final com.watchtower15.internal.Slot<java.lang.String> period;
-    private final com.watchtower15.internal.Slot<java.lang.String> resource;
+    private final com.watchtower15.internal.Slot<java.lang.String> search;
     private final com.watchtower15.internal.Slot<java.lang.String> to;
 
     private AuditActionsListParams(Builder b) {
@@ -34,7 +34,7 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
         this.page = b.page;
         this.perPage = b.perPage;
         this.period = b.period;
-        this.resource = b.resource;
+        this.search = b.search;
         this.to = b.to;
     }
 
@@ -103,9 +103,9 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
         return java.util.Optional.ofNullable(period.valueOrNull());
     }
 
-    /** Only the actions about a resource whose name contains this text (the Audit page's resource search, not case sensitive, at most 100 characters). */
-    public java.util.Optional<java.lang.String> resource() {
-        return java.util.Optional.ofNullable(resource.valueOrNull());
+    /** Only the actions about a resource matching this text, 3 to 255 characters, matched against the resource's searchable text (its name, not case sensitive). */
+    public java.util.Optional<java.lang.String> search() {
+        return java.util.Optional.ofNullable(search.valueOrNull());
     }
 
     /** The end of a pinned window, epoch milliseconds or RFC 3339 with an offset, after <code>from</code>. A window that ends before the oldest data kept, or in the future, is refused. */
@@ -134,7 +134,7 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
         b.page = page;
         b.perPage = perPage;
         b.period = period;
-        b.resource = resource;
+        b.search = search;
         b.to = to;
         return b;
     }
@@ -180,8 +180,8 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
         if (period.isSet()) {
             q.put("period", period.valueOrNull());
         }
-        if (resource.isSet()) {
-            q.put("resource", resource.valueOrNull());
+        if (search.isSet()) {
+            q.put("search", search.valueOrNull());
         }
         if (to.isSet()) {
             q.put("to", to.valueOrNull());
@@ -223,18 +223,18 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
                 && page.equals(o.page)
                 && perPage.equals(o.perPage)
                 && period.equals(o.period)
-                && resource.equals(o.resource)
+                && search.equals(o.search)
                 && to.equals(o.to);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(action, actorUuid, category, direction, entityType, entityUuid, from, includeTotal, lane, limit, page, perPage, period, resource, to);
+        return java.util.Objects.hash(action, actorUuid, category, direction, entityType, entityUuid, from, includeTotal, lane, limit, page, perPage, period, search, to);
     }
 
     @Override
     public java.lang.String toString() {
-        return "AuditActionsListParams{" + "action=" + action + ", " + "actor_uuid=" + actorUuid + ", " + "category=" + category + ", " + "direction=" + direction + ", " + "entity_type=" + entityType + ", " + "entity_uuid=" + entityUuid + ", " + "from=" + from + ", " + "include_total=" + includeTotal + ", " + "lane=" + lane + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "period=" + period + ", " + "resource=" + resource + ", " + "to=" + to + "}";
+        return "AuditActionsListParams{" + "action=" + action + ", " + "actor_uuid=" + actorUuid + ", " + "category=" + category + ", " + "direction=" + direction + ", " + "entity_type=" + entityType + ", " + "entity_uuid=" + entityUuid + ", " + "from=" + from + ", " + "include_total=" + includeTotal + ", " + "lane=" + lane + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "period=" + period + ", " + "search=" + search + ", " + "to=" + to + "}";
     }
 
     /** Builds a AuditActionsListParams. */
@@ -252,7 +252,7 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
         private com.watchtower15.internal.Slot<java.lang.Long> page = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> perPage = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> period = com.watchtower15.internal.Slot.unset();
-        private com.watchtower15.internal.Slot<java.lang.String> resource = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> search = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> to = com.watchtower15.internal.Slot.unset();
 
         private Builder() {}
@@ -335,9 +335,9 @@ public final class AuditActionsListParams implements com.watchtower15.internal.O
             return this;
         }
 
-        /** Only the actions about a resource whose name contains this text (the Audit page's resource search, not case sensitive, at most 100 characters). */
-        public Builder resource(java.lang.@org.jspecify.annotations.Nullable String v) {
-            this.resource = com.watchtower15.internal.Slot.of(v);
+        /** Only the actions about a resource matching this text, 3 to 255 characters, matched against the resource's searchable text (its name, not case sensitive). */
+        public Builder search(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.search = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

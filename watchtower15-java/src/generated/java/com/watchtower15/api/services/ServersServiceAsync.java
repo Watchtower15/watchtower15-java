@@ -318,23 +318,29 @@ public interface ServersServiceAsync {
     }
 
     /**
-     * Creates the enrolment token for a server so its agent can enrol, on the stable or the beta channel. The token is shown once, in the first answer; a replay under the same <code>Idempotency-Key</code> answers <code>enrollment_token</code> as null.
+     * Withdrawn: refused with a 422 <code>invalid_request</code> that changes nothing. A server gets a new token by enrolling again with the organisation's install token. The operation will be removed at the next major release of the SDKs.
      *
      * Needs the <code>servers.edit</code> scope.
+     *
+     * @deprecated The API has deprecated this.
      */
+    @Deprecated
     java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersProvision> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
 
     /** As above, with no request options. */
+    @Deprecated
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersProvision> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params) {
         return provision(serverUuid, params, null);
     }
 
     /** As above, with no params. */
+    @Deprecated
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersProvision> provision(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return provision(serverUuid, null, options);
     }
 
     /** As above, with no params and no request options. */
+    @Deprecated
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersProvision> provision(java.lang.String serverUuid) {
         return provision(serverUuid, null, null);
     }
@@ -400,13 +406,17 @@ public interface ServersServiceAsync {
     }
 
     /**
-     * Replaces the server's enrolment token with a new one. The new token is shown once, in the first answer; a replay under the same <code>Idempotency-Key</code> answers <code>enrollment_token</code> as null.
+     * Withdrawn: refused with a 422 <code>invalid_request</code> that changes nothing. A server gets a new token by enrolling again with the organisation's install token. The operation will be removed at the next major release of the SDKs.
      *
      * Needs the <code>servers.edit</code> scope.
+     *
+     * @deprecated The API has deprecated this.
      */
+    @Deprecated
     java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersRotateToken> rotateToken(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
 
     /** As above, with no request options. */
+    @Deprecated
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersRotateToken> rotateToken(java.lang.String serverUuid) {
         return rotateToken(serverUuid, null);
     }
@@ -904,23 +914,29 @@ public interface ServersServiceAsync {
         }
 
         /**
-         * Creates the enrolment token for a server so its agent can enrol, on the stable or the beta channel. The token is shown once, in the first answer; a replay under the same <code>Idempotency-Key</code> answers <code>enrollment_token</code> as null.
+         * Withdrawn: refused with a 422 <code>invalid_request</code> that changes nothing. A server gets a new token by enrolling again with the organisation's install token. The operation will be removed at the next major release of the SDKs.
          *
          * Needs the <code>servers.edit</code> scope.
+         *
+         * @deprecated The API has deprecated this.
          */
+        @Deprecated
         java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersProvision>> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
 
         /** As above, with no request options. */
+        @Deprecated
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersProvision>> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params) {
             return provision(serverUuid, params, null);
         }
 
         /** As above, with no params. */
+        @Deprecated
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersProvision>> provision(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return provision(serverUuid, null, options);
         }
 
         /** As above, with no params and no request options. */
+        @Deprecated
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersProvision>> provision(java.lang.String serverUuid) {
             return provision(serverUuid, null, null);
         }
@@ -986,13 +1002,17 @@ public interface ServersServiceAsync {
         }
 
         /**
-         * Replaces the server's enrolment token with a new one. The new token is shown once, in the first answer; a replay under the same <code>Idempotency-Key</code> answers <code>enrollment_token</code> as null.
+         * Withdrawn: refused with a 422 <code>invalid_request</code> that changes nothing. A server gets a new token by enrolling again with the organisation's install token. The operation will be removed at the next major release of the SDKs.
          *
          * Needs the <code>servers.edit</code> scope.
+         *
+         * @deprecated The API has deprecated this.
          */
+        @Deprecated
         java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRotateToken>> rotateToken(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
 
         /** As above, with no request options. */
+        @Deprecated
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRotateToken>> rotateToken(java.lang.String serverUuid) {
             return rotateToken(serverUuid, null);
         }

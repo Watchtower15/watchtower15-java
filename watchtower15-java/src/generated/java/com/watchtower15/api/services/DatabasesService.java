@@ -364,7 +364,7 @@ public interface DatabasesService {
     }
 
     /**
-     * Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references and TLS server name are accepted and never returned. Answers the database as <code>databases.view</code> does.
+     * Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references, TLS server name and an Azure server's resource ID and identity client ID are accepted and never returned. Answers the database as <code>databases.view</code> does.
      *
      * Needs the <code>database.edit</code> scope.
      */
@@ -768,7 +768,7 @@ public interface DatabasesService {
         }
 
         /**
-         * Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references and TLS server name are accepted and never returned. Answers the database as <code>databases.view</code> does.
+         * Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references, TLS server name and an Azure server's resource ID and identity client ID are accepted and never returned. Answers the database as <code>databases.view</code> does.
          *
          * Needs the <code>database.edit</code> scope.
          */

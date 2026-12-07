@@ -41,7 +41,7 @@ public final class IncidentsListParams implements com.watchtower15.internal.Oper
         return java.util.Optional.ofNullable(direction.valueOrNull());
     }
 
-    /** The type of resource to list incidents of; required with <code>entity_uuid</code>. Alone, the incidents of every resource of that type. <code>server</code> includes each server's volumes, ports and systemd units, with or without <code>entity_uuid</code> (on <code>GET /v1/organisation/alarms</code>, <code>entity_type=server</code> is the servers' own alarms only). */
+    /** The type of resource to list incidents of; required with <code>entity_uuid</code>. Alone, the incidents of every resource of that type. <code>server</code> includes each server's volumes, ports and systemd units, and <code>database_instance</code> each database's poolers, with or without <code>entity_uuid</code> (on <code>GET /v1/organisation/alarms</code>, <code>entity_type=server</code> is the servers' own alarms only). */
     public java.util.Optional<com.watchtower15.api.models.EntityType> entityType() {
         return java.util.Optional.ofNullable(entityType.valueOrNull());
     }
@@ -250,7 +250,7 @@ public final class IncidentsListParams implements com.watchtower15.internal.Oper
             return this;
         }
 
-        /** The type of resource to list incidents of; required with <code>entity_uuid</code>. Alone, the incidents of every resource of that type. <code>server</code> includes each server's volumes, ports and systemd units, with or without <code>entity_uuid</code> (on <code>GET /v1/organisation/alarms</code>, <code>entity_type=server</code> is the servers' own alarms only). */
+        /** The type of resource to list incidents of; required with <code>entity_uuid</code>. Alone, the incidents of every resource of that type. <code>server</code> includes each server's volumes, ports and systemd units, and <code>database_instance</code> each database's poolers, with or without <code>entity_uuid</code> (on <code>GET /v1/organisation/alarms</code>, <code>entity_type=server</code> is the servers' own alarms only). */
         public Builder entityType(com.watchtower15.api.models.@org.jspecify.annotations.Nullable EntityType v) {
             this.entityType = com.watchtower15.internal.Slot.of(v);
             return this;

@@ -2,6 +2,7 @@
 
 package com.watchtower15.internal.generated;
 
+@SuppressWarnings("deprecation")
 public final class ServersServiceAsyncImpl implements com.watchtower15.api.services.ServersServiceAsync {
     private final com.watchtower15.internal.OperationRunner runner;
     private final WithRawResponseImpl raw;
@@ -117,6 +118,7 @@ public final class ServersServiceAsyncImpl implements com.watchtower15.api.servi
         return runner.pageAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_PROCESSES, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersProcessesItemCodec.INSTANCE, options);
     }
 
+    @Deprecated
     @Override
     public java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersProvision> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.sendAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_PROVISION, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersProvisionCodec.INSTANCE, options);
@@ -147,6 +149,7 @@ public final class ServersServiceAsyncImpl implements com.watchtower15.api.servi
         return runner.sendAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_REVOKE, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRevokeCodec.INSTANCE, options);
     }
 
+    @Deprecated
     @Override
     public java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersRotateToken> rotateToken(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.sendAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_ROTATE_TOKEN, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRotateTokenCodec.INSTANCE, options);
@@ -309,6 +312,7 @@ public final class ServersServiceAsyncImpl implements com.watchtower15.api.servi
             return runner.pageRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_PROCESSES, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersProcessesItemCodec.INSTANCE, options);
         }
 
+        @Deprecated
         @Override
         public java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersProvision>> provision(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersProvisionParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_PROVISION, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersProvisionCodec.INSTANCE, options);
@@ -339,6 +343,7 @@ public final class ServersServiceAsyncImpl implements com.watchtower15.api.servi
             return runner.sendRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_REVOKE, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRevokeCodec.INSTANCE, options);
         }
 
+        @Deprecated
         @Override
         public java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRotateToken>> rotateToken(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRawAsync(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_ROTATE_TOKEN, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRotateTokenCodec.INSTANCE, options);

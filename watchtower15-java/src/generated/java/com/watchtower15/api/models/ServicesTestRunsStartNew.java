@@ -8,7 +8,6 @@ public final class ServicesTestRunsStartNew {
     private final java.time.@org.jspecify.annotations.Nullable Instant completedAt;
     private final java.time.@org.jspecify.annotations.Nullable Instant pickedUpAt;
     private final java.time.@org.jspecify.annotations.Nullable Instant requestedAt;
-    private final com.watchtower15.api.models.ServicesTestRunsStartNewResult result;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesTestRunsStartNewRun run;
     private final java.lang.String status;
     private final java.lang.String uuid;
@@ -19,7 +18,6 @@ public final class ServicesTestRunsStartNew {
         this.completedAt = b.completedAt;
         this.pickedUpAt = b.pickedUpAt;
         this.requestedAt = b.requestedAt;
-        this.result = com.watchtower15.internal.Require.field(b.result, "result");
         this.run = b.run;
         this.status = com.watchtower15.internal.Require.field(b.status, "status");
         this.uuid = com.watchtower15.internal.Require.field(b.uuid, "uuid");
@@ -44,11 +42,6 @@ public final class ServicesTestRunsStartNew {
     /** Epoch milliseconds. When the test was asked for. */
     public java.util.Optional<java.time.Instant> requestedAt() {
         return java.util.Optional.ofNullable(requestedAt);
-    }
-
-    /** Each check's result, once the collector has answered it; null for a check not answered or not asked. */
-    public com.watchtower15.api.models.ServicesTestRunsStartNewResult result() {
-        return result;
     }
 
     /** The run of a service that does not fit a single check: how it ended and each step's outcome and response shape; null for a service that does, and while the test is still in flight. */
@@ -88,7 +81,6 @@ public final class ServicesTestRunsStartNew {
         b.completedAt = completedAt;
         b.pickedUpAt = pickedUpAt;
         b.requestedAt = requestedAt;
-        b.result = result;
         b.run = run;
         b.status = status;
         b.uuid = uuid;
@@ -109,7 +101,6 @@ public final class ServicesTestRunsStartNew {
                 && java.util.Objects.equals(completedAt, o.completedAt)
                 && java.util.Objects.equals(pickedUpAt, o.pickedUpAt)
                 && java.util.Objects.equals(requestedAt, o.requestedAt)
-                && java.util.Objects.equals(result, o.result)
                 && java.util.Objects.equals(run, o.run)
                 && java.util.Objects.equals(status, o.status)
                 && java.util.Objects.equals(uuid, o.uuid)
@@ -118,12 +109,12 @@ public final class ServicesTestRunsStartNew {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(collector, completedAt, pickedUpAt, requestedAt, result, run, status, uuid, additionalProperties);
+        return java.util.Objects.hash(collector, completedAt, pickedUpAt, requestedAt, run, status, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesTestRunsStartNew{" + "collector=" + collector + ", completed_at=" + completedAt + ", picked_up_at=" + pickedUpAt + ", requested_at=" + requestedAt + ", result=" + result + ", run=" + run + ", status=" + status + ", uuid=" + uuid + "}";
+        return "ServicesTestRunsStartNew{" + "collector=" + collector + ", completed_at=" + completedAt + ", picked_up_at=" + pickedUpAt + ", requested_at=" + requestedAt + ", run=" + run + ", status=" + status + ", uuid=" + uuid + "}";
     }
 
     /** Builds a ServicesTestRunsStartNew. */
@@ -132,7 +123,6 @@ public final class ServicesTestRunsStartNew {
         private java.time.@org.jspecify.annotations.Nullable Instant completedAt;
         private java.time.@org.jspecify.annotations.Nullable Instant pickedUpAt;
         private java.time.@org.jspecify.annotations.Nullable Instant requestedAt;
-        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesTestRunsStartNewResult result;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesTestRunsStartNewRun run;
         private java.lang.@org.jspecify.annotations.Nullable String status;
         private java.lang.@org.jspecify.annotations.Nullable String uuid;
@@ -157,11 +147,6 @@ public final class ServicesTestRunsStartNew {
 
         public Builder requestedAt(java.time.@org.jspecify.annotations.Nullable Instant v) {
             this.requestedAt = v;
-            return this;
-        }
-
-        public Builder result(com.watchtower15.api.models.ServicesTestRunsStartNewResult v) {
-            this.result = v;
             return this;
         }
 

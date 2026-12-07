@@ -59,7 +59,7 @@ public final class LogsSearchParams implements com.watchtower15.internal.Operati
         return java.util.Optional.ofNullable(cursor.valueOrNull());
     }
 
-    /** Only lines that contain none of these texts: at most 5, each at most 200 characters. <code>search_case</code> applies to them; <code>search_mode</code> does not, they are always literal text. A list: repeat the parameter (<code>exclude=&lt;value&gt;&amp;exclude=&lt;value&gt;</code>) or send one value (<code>exclude=&lt;value&gt;</code>); <code>exclude[]=&lt;value&gt;</code> is accepted too. */
+    /** Only lines that contain none of these texts: at most 5, each 3 to 200 characters. <code>search_case</code> applies to them; <code>search_mode</code> does not, they are always literal text. A list: repeat the parameter (<code>exclude=&lt;value&gt;&amp;exclude=&lt;value&gt;</code>) or send one value (<code>exclude=&lt;value&gt;</code>); <code>exclude[]=&lt;value&gt;</code> is accepted too. */
     public java.util.Optional<java.util.List<java.lang.String>> exclude() {
         return java.util.Optional.ofNullable(exclude.valueOrNull());
     }
@@ -89,7 +89,7 @@ public final class LogsSearchParams implements com.watchtower15.internal.Operati
         return java.util.Optional.ofNullable(identifiers.valueOrNull());
     }
 
-    /** Only lines that contain each of these texts (or any of them, with <code>match=any</code>): literal text of 1 to 500 characters. A search holds at most 10 terms: <code>search</code>, <code>exclude</code> and every include and exclude list count together. A list: repeat the parameter (<code>include=&lt;value&gt;&amp;include=&lt;value&gt;</code>) or send one value (<code>include=&lt;value&gt;</code>); <code>include[]=&lt;value&gt;</code> is accepted too. */
+    /** Only lines that contain each of these texts (or any of them, with <code>match=any</code>): literal text of 3 to 500 characters. A search holds at most 10 terms: <code>search</code>, <code>exclude</code> and every include and exclude list count together. A list: repeat the parameter (<code>include=&lt;value&gt;&amp;include=&lt;value&gt;</code>) or send one value (<code>include=&lt;value&gt;</code>); <code>include[]=&lt;value&gt;</code> is accepted too. */
     public java.util.Optional<java.util.List<java.lang.String>> include() {
         return java.util.Optional.ofNullable(include.valueOrNull());
     }
@@ -367,7 +367,7 @@ public final class LogsSearchParams implements com.watchtower15.internal.Operati
             return this;
         }
 
-        /** Only lines that contain none of these texts: at most 5, each at most 200 characters. <code>search_case</code> applies to them; <code>search_mode</code> does not, they are always literal text. A list: repeat the parameter (<code>exclude=&lt;value&gt;&amp;exclude=&lt;value&gt;</code>) or send one value (<code>exclude=&lt;value&gt;</code>); <code>exclude[]=&lt;value&gt;</code> is accepted too. */
+        /** Only lines that contain none of these texts: at most 5, each 3 to 200 characters. <code>search_case</code> applies to them; <code>search_mode</code> does not, they are always literal text. A list: repeat the parameter (<code>exclude=&lt;value&gt;&amp;exclude=&lt;value&gt;</code>) or send one value (<code>exclude=&lt;value&gt;</code>); <code>exclude[]=&lt;value&gt;</code> is accepted too. */
         public Builder exclude(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.exclude = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
             return this;
@@ -403,7 +403,7 @@ public final class LogsSearchParams implements com.watchtower15.internal.Operati
             return this;
         }
 
-        /** Only lines that contain each of these texts (or any of them, with <code>match=any</code>): literal text of 1 to 500 characters. A search holds at most 10 terms: <code>search</code>, <code>exclude</code> and every include and exclude list count together. A list: repeat the parameter (<code>include=&lt;value&gt;&amp;include=&lt;value&gt;</code>) or send one value (<code>include=&lt;value&gt;</code>); <code>include[]=&lt;value&gt;</code> is accepted too. */
+        /** Only lines that contain each of these texts (or any of them, with <code>match=any</code>): literal text of 3 to 500 characters. A search holds at most 10 terms: <code>search</code>, <code>exclude</code> and every include and exclude list count together. A list: repeat the parameter (<code>include=&lt;value&gt;&amp;include=&lt;value&gt;</code>) or send one value (<code>include=&lt;value&gt;</code>); <code>include[]=&lt;value&gt;</code> is accepted too. */
         public Builder include(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.include = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
             return this;

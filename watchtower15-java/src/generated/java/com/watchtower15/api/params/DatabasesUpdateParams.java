@@ -2,10 +2,12 @@
 
 package com.watchtower15.api.params;
 
-/** Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references and TLS server name are accepted and never returned. Answers the database as <code>databases.view</code> does. */
+/** Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references, TLS server name and an Azure server's resource ID and identity client ID are accepted and never returned. Answers the database as <code>databases.view</code> does. */
 public final class DatabasesUpdateParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.CaSource> caSource;
+    private final com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef;
+    private final com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.params.DatabasesUpdateParamsCollectors> collectors;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef;
@@ -28,6 +30,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     private DatabasesUpdateParams(Builder b) {
         this.authMethod = b.authMethod;
         this.caSource = b.caSource;
+        this.cloudIdentityRef = b.cloudIdentityRef;
+        this.cloudResourceRef = b.cloudResourceRef;
         this.collectors = b.collectors;
         this.connectionType = b.connectionType;
         this.credentialRef = b.credentialRef;
@@ -56,6 +60,16 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     /** Where the certificate authority for the connection comes from; one of the sources the database's engine supports. */
     public java.util.Optional<com.watchtower15.api.models.CaSource> caSource() {
         return java.util.Optional.ofNullable(caSource.valueOrNull());
+    }
+
+    /** The client ID (a GUID) of the managed identity the collectors use, with Entra authentication. Accepted, never returned. */
+    public java.util.Optional<java.lang.String> cloudIdentityRef() {
+        return java.util.Optional.ofNullable(cloudIdentityRef.valueOrNull());
+    }
+
+    /** The Azure resource ID of the server (<code>/subscriptions/&lt;id&gt;/resourceGroups/&lt;group&gt;/providers/&lt;type&gt;/&lt;name&gt;</code>), for a provider that offers it. Accepted, never returned. */
+    public java.util.Optional<java.lang.String> cloudResourceRef() {
+        return java.util.Optional.ofNullable(cloudResourceRef.valueOrNull());
     }
 
     /** The rule that picks the servers running the database's collectors: explicit servers in order of preference, or a tag rule. */
@@ -158,6 +172,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         Builder b = new Builder();
         b.authMethod = authMethod;
         b.caSource = caSource;
+        b.cloudIdentityRef = cloudIdentityRef;
+        b.cloudResourceRef = cloudResourceRef;
         b.collectors = collectors;
         b.connectionType = connectionType;
         b.credentialRef = credentialRef;
@@ -207,6 +223,24 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 out.nullValue();
             } else {
                 com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.CaSource::of).write(out, v);
+            }
+        }
+        if (cloudIdentityRef.isSet()) {
+            out.name("cloud_identity_ref");
+            java.lang.String v = cloudIdentityRef.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
+        if (cloudResourceRef.isSet()) {
+            out.name("cloud_resource_ref");
+            java.lang.String v = cloudResourceRef.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
             }
         }
         if (collectors.isSet()) {
@@ -382,6 +416,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         DatabasesUpdateParams o = (DatabasesUpdateParams) other;
         return authMethod.equals(o.authMethod)
                 && caSource.equals(o.caSource)
+                && cloudIdentityRef.equals(o.cloudIdentityRef)
+                && cloudResourceRef.equals(o.cloudResourceRef)
                 && collectors.equals(o.collectors)
                 && connectionType.equals(o.connectionType)
                 && credentialRef.equals(o.credentialRef)
@@ -404,18 +440,20 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(authMethod, caSource, collectors, connectionType, credentialRef, description, endpointHost, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
+        return java.util.Objects.hash(authMethod, caSource, cloudIdentityRef, cloudResourceRef, collectors, connectionType, credentialRef, description, endpointHost, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "ca_source=" + caSource + ", " + "collectors=" + collectors + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
+        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "ca_source=" + caSource + ", " + "cloud_identity_ref=" + cloudIdentityRef + ", " + "cloud_resource_ref=" + cloudResourceRef + ", " + "collectors=" + collectors + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
     }
 
     /** Builds a DatabasesUpdateParams. */
     public static final class Builder {
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.CaSource> caSource = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.params.DatabasesUpdateParamsCollectors> collectors = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef = com.watchtower15.internal.Slot.unset();
@@ -446,6 +484,18 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         /** Where the certificate authority for the connection comes from; one of the sources the database's engine supports. */
         public Builder caSource(com.watchtower15.api.models.@org.jspecify.annotations.Nullable CaSource v) {
             this.caSource = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** The client ID (a GUID) of the managed identity the collectors use, with Entra authentication. Accepted, never returned. */
+        public Builder cloudIdentityRef(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.cloudIdentityRef = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** The Azure resource ID of the server (<code>/subscriptions/&lt;id&gt;/resourceGroups/&lt;group&gt;/providers/&lt;type&gt;/&lt;name&gt;</code>), for a provider that offers it. Accepted, never returned. */
+        public Builder cloudResourceRef(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.cloudResourceRef = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 
