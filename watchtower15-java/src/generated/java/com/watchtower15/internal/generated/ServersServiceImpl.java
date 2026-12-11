@@ -140,6 +140,11 @@ public final class ServersServiceImpl implements com.watchtower15.api.services.S
     }
 
     @Override
+    public com.watchtower15.api.models.ServersRequestSecurityMatch requestSecurityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_REQUEST_SECURITY_MATCH, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRequestSecurityMatchCodec.INSTANCE, options);
+    }
+
+    @Override
     public com.watchtower15.api.models.ServersRestoreSecurityFinding restoreSecurityFinding(java.lang.String serverUuid, java.lang.String findingUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_RESTORE_SECURITY_FINDING, new java.lang.String[] {serverUuid, findingUuid}, null, com.watchtower15.internal.generated.ServersRestoreSecurityFindingCodec.INSTANCE, options);
     }
@@ -163,6 +168,11 @@ public final class ServersServiceImpl implements com.watchtower15.api.services.S
     @Override
     public com.watchtower15.api.Page<com.watchtower15.api.models.ServersSecurityFindingsItem> securityFindings(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersSecurityFindingsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.page(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_SECURITY_FINDINGS, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersSecurityFindingsItemCodec.INSTANCE, options);
+    }
+
+    @Override
+    public com.watchtower15.api.models.ServersSecurityMatch securityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_SECURITY_MATCH, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersSecurityMatchCodec.INSTANCE, options);
     }
 
     @Override
@@ -334,6 +344,11 @@ public final class ServersServiceImpl implements com.watchtower15.api.services.S
         }
 
         @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRequestSecurityMatch> requestSecurityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_REQUEST_SECURITY_MATCH, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersRequestSecurityMatchCodec.INSTANCE, options);
+        }
+
+        @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRestoreSecurityFinding> restoreSecurityFinding(java.lang.String serverUuid, java.lang.String findingUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_RESTORE_SECURITY_FINDING, new java.lang.String[] {serverUuid, findingUuid}, null, com.watchtower15.internal.generated.ServersRestoreSecurityFindingCodec.INSTANCE, options);
         }
@@ -357,6 +372,11 @@ public final class ServersServiceImpl implements com.watchtower15.api.services.S
         @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.Page<com.watchtower15.api.models.ServersSecurityFindingsItem>> securityFindings(java.lang.String serverUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServersSecurityFindingsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.pageRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_SECURITY_FINDINGS, new java.lang.String[] {serverUuid}, params, com.watchtower15.internal.generated.ServersSecurityFindingsItemCodec.INSTANCE, options);
+        }
+
+        @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.ServersSecurityMatch> securityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVERS_SECURITY_MATCH, new java.lang.String[] {serverUuid}, null, com.watchtower15.internal.generated.ServersSecurityMatchCodec.INSTANCE, options);
         }
 
         @Override

@@ -25,7 +25,7 @@ public final class DatabasesSchemaChangesItem {
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
-    /** What happened to it: <code>created</code>, <code>altered</code>, <code>renamed</code> or <code>dropped</code>; a marker's own action otherwise. */
+    /** What happened to it: <code>created</code>, <code>altered</code>, <code>renamed</code> or <code>dropped</code>; a marker's own action otherwise (on PostgreSQL also <code>database_created</code>, <code>database_dropped</code> and <code>history_stopped</code>). */
     public java.lang.String action() {
         return action;
     }
@@ -40,7 +40,7 @@ public final class DatabasesSchemaChangesItem {
         return java.util.Optional.ofNullable(detectedAt);
     }
 
-    /** What changed: <code>table</code>, <code>view</code> or <code>routine</code>; <code>marker</code> for a history marker, listed only without a filter. */
+    /** What changed: <code>table</code>, <code>view</code> or <code>routine</code> on MySQL and MariaDB; on PostgreSQL also <code>partition</code>, <code>materialized_view</code>, <code>trigger</code>, <code>sequence</code>, <code>type</code>, <code>extension</code> and <code>policy</code>; <code>marker</code> for a history marker, listed only without a filter. */
     public java.lang.String kind() {
         return kind;
     }
@@ -60,7 +60,7 @@ public final class DatabasesSchemaChangesItem {
         return java.util.Optional.ofNullable(previousObjectKey);
     }
 
-    /** The key of the object's schema; null on a marker. */
+    /** The key of the object's schema; null on a history marker the pass itself writes. A PostgreSQL database's own marker (created, dropped, history stopped, resumed, renamed) carries the key of its database, never its name. */
     public java.util.Optional<java.lang.String> schemaKey() {
         return java.util.Optional.ofNullable(schemaKey);
     }

@@ -8,6 +8,8 @@ public final class TlsMode implements com.watchtower15.internal.json.OpenEnum {
     public static final TlsMode NONE = new TlsMode("none");
     /** <code>skip_verify</code>. */
     public static final TlsMode SKIP_VERIFY = new TlsMode("skip_verify");
+    /** <code>strict</code>. */
+    public static final TlsMode STRICT = new TlsMode("strict");
     /** <code>verify_ca</code>. */
     public static final TlsMode VERIFY_CA = new TlsMode("verify_ca");
     /** <code>verify_identity</code>. */
@@ -26,6 +28,8 @@ public final class TlsMode implements com.watchtower15.internal.json.OpenEnum {
                 return NONE;
             case "skip_verify":
                 return SKIP_VERIFY;
+            case "strict":
+                return STRICT;
             case "verify_ca":
                 return VERIFY_CA;
             case "verify_identity":
@@ -48,6 +52,8 @@ public final class TlsMode implements com.watchtower15.internal.json.OpenEnum {
                 return Known.NONE;
             case "skip_verify":
                 return Known.SKIP_VERIFY;
+            case "strict":
+                return Known.STRICT;
             case "verify_ca":
                 return Known.VERIFY_CA;
             case "verify_identity":
@@ -76,6 +82,7 @@ public final class TlsMode implements com.watchtower15.internal.json.OpenEnum {
     public enum Known {
         NONE,
         SKIP_VERIFY,
+        STRICT,
         VERIFY_CA,
         VERIFY_IDENTITY,
         _UNKNOWN

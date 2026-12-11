@@ -68,6 +68,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
     }
 
     @Override
+    public com.watchtower15.api.models.DatabasesElasticPool elasticPool(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_ELASTIC_POOL, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesElasticPoolCodec.INSTANCE, options);
+    }
+
+    @Override
     public com.watchtower15.api.Page<com.watchtower15.api.models.DatabasesFailoversItem> failovers(java.lang.String databaseUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable DatabasesFailoversParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.page(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_FAILOVERS, new java.lang.String[] {databaseUuid}, params, com.watchtower15.internal.generated.DatabasesFailoversItemCodec.INSTANCE, options);
     }
@@ -90,6 +95,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
     @Override
     public com.watchtower15.api.models.DatabasesPause pause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_PAUSE, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesPauseCodec.INSTANCE, options);
+    }
+
+    @Override
+    public com.watchtower15.api.models.DatabasesProviderPause providerPause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_PROVIDER_PAUSE, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesProviderPauseCodec.INSTANCE, options);
     }
 
     @Override
@@ -205,6 +215,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
         }
 
         @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesElasticPool> elasticPool(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_ELASTIC_POOL, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesElasticPoolCodec.INSTANCE, options);
+        }
+
+        @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.Page<com.watchtower15.api.models.DatabasesFailoversItem>> failovers(java.lang.String databaseUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable DatabasesFailoversParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.pageRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_FAILOVERS, new java.lang.String[] {databaseUuid}, params, com.watchtower15.internal.generated.DatabasesFailoversItemCodec.INSTANCE, options);
         }
@@ -227,6 +242,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
         @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesPause> pause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_PAUSE, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesPauseCodec.INSTANCE, options);
+        }
+
+        @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesProviderPause> providerPause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_PROVIDER_PAUSE, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesProviderPauseCodec.INSTANCE, options);
         }
 
         @Override

@@ -9,6 +9,7 @@ public final class ServersRecheckPosture {
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureAlarmSnooze alarmSnooze;
     private final com.watchtower15.api.models.ServersRecheckPostureAlarmSummary alarmSummary;
     private final java.time.@org.jspecify.annotations.Nullable Instant archivedAt;
+    private final com.watchtower15.api.models.ServersRecheckPostureAttention attention;
     private final java.time.@org.jspecify.annotations.Nullable Instant bootedAt;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureConnection connection;
     private final java.lang.String consoleUrl;
@@ -47,6 +48,7 @@ public final class ServersRecheckPosture {
         this.alarmSnooze = b.alarmSnooze;
         this.alarmSummary = com.watchtower15.internal.Require.field(b.alarmSummary, "alarm_summary");
         this.archivedAt = b.archivedAt;
+        this.attention = com.watchtower15.internal.Require.field(b.attention, "attention");
         this.bootedAt = b.bootedAt;
         this.connection = b.connection;
         this.consoleUrl = com.watchtower15.internal.Require.field(b.consoleUrl, "console_url");
@@ -106,6 +108,11 @@ public final class ServersRecheckPosture {
     /** Epoch milliseconds. When the server was archived; null for a server that is not archived. */
     public java.util.Optional<java.time.Instant> archivedAt() {
         return java.util.Optional.ofNullable(archivedAt);
+    }
+
+    /** Why the server needs attention now, built as the console builds its Attention column. <code>count</code> is 0, and <code>reasons</code> empty, when nothing needs attention, and for an archived server. */
+    public com.watchtower15.api.models.ServersRecheckPostureAttention attention() {
+        return attention;
     }
 
     /** Epoch milliseconds. When the host booted; null when its agent never reported it. */
@@ -281,6 +288,7 @@ public final class ServersRecheckPosture {
         b.alarmSnooze = alarmSnooze;
         b.alarmSummary = alarmSummary;
         b.archivedAt = archivedAt;
+        b.attention = attention;
         b.bootedAt = bootedAt;
         b.connection = connection;
         b.consoleUrl = consoleUrl;
@@ -329,6 +337,7 @@ public final class ServersRecheckPosture {
                 && java.util.Objects.equals(alarmSnooze, o.alarmSnooze)
                 && java.util.Objects.equals(alarmSummary, o.alarmSummary)
                 && java.util.Objects.equals(archivedAt, o.archivedAt)
+                && java.util.Objects.equals(attention, o.attention)
                 && java.util.Objects.equals(bootedAt, o.bootedAt)
                 && java.util.Objects.equals(connection, o.connection)
                 && java.util.Objects.equals(consoleUrl, o.consoleUrl)
@@ -364,12 +373,12 @@ public final class ServersRecheckPosture {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(active, agent, alarmSnooze, alarmSummary, archivedAt, bootedAt, connection, consoleUrl, cpuCores, cpuModel, disks, displayName, healthStatus, hostname, inContainer, ipAddress, kernelVersion, monitoringHealthStatus, name, networkInterfaces, notes, osName, osType, osVersion, overallHealthStatus, publicIpv4, securityHealthStatus, serverProfile, supplierIdentifier, supplierName, tags, timezone, totalMemoryMb, utcOffsetSeconds, uuid, additionalProperties);
+        return java.util.Objects.hash(active, agent, alarmSnooze, alarmSummary, archivedAt, attention, bootedAt, connection, consoleUrl, cpuCores, cpuModel, disks, displayName, healthStatus, hostname, inContainer, ipAddress, kernelVersion, monitoringHealthStatus, name, networkInterfaces, notes, osName, osType, osVersion, overallHealthStatus, publicIpv4, securityHealthStatus, serverProfile, supplierIdentifier, supplierName, tags, timezone, totalMemoryMb, utcOffsetSeconds, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServersRecheckPosture{" + "active=" + active + ", agent=" + agent + ", alarm_snooze=" + alarmSnooze + ", alarm_summary=" + alarmSummary + ", archived_at=" + archivedAt + ", booted_at=" + bootedAt + ", connection=" + connection + ", console_url=" + consoleUrl + ", cpu_cores=" + cpuCores + ", cpu_model=" + cpuModel + ", disks=" + disks + ", display_name=" + displayName + ", health_status=" + healthStatus + ", hostname=" + hostname + ", in_container=" + inContainer + ", ip_address=" + ipAddress + ", kernel_version=" + kernelVersion + ", monitoring_health_status=" + monitoringHealthStatus + ", name=" + name + ", network_interfaces=" + networkInterfaces + ", notes=" + notes + ", os_name=" + osName + ", os_type=" + osType + ", os_version=" + osVersion + ", overall_health_status=" + overallHealthStatus + ", public_ipv4=" + publicIpv4 + ", security_health_status=" + securityHealthStatus + ", server_profile=" + serverProfile + ", supplier_identifier=" + supplierIdentifier + ", supplier_name=" + supplierName + ", tags=" + tags + ", timezone=" + timezone + ", total_memory_mb=" + totalMemoryMb + ", utc_offset_seconds=" + utcOffsetSeconds + ", uuid=" + uuid + "}";
+        return "ServersRecheckPosture{" + "active=" + active + ", agent=" + agent + ", alarm_snooze=" + alarmSnooze + ", alarm_summary=" + alarmSummary + ", archived_at=" + archivedAt + ", attention=" + attention + ", booted_at=" + bootedAt + ", connection=" + connection + ", console_url=" + consoleUrl + ", cpu_cores=" + cpuCores + ", cpu_model=" + cpuModel + ", disks=" + disks + ", display_name=" + displayName + ", health_status=" + healthStatus + ", hostname=" + hostname + ", in_container=" + inContainer + ", ip_address=" + ipAddress + ", kernel_version=" + kernelVersion + ", monitoring_health_status=" + monitoringHealthStatus + ", name=" + name + ", network_interfaces=" + networkInterfaces + ", notes=" + notes + ", os_name=" + osName + ", os_type=" + osType + ", os_version=" + osVersion + ", overall_health_status=" + overallHealthStatus + ", public_ipv4=" + publicIpv4 + ", security_health_status=" + securityHealthStatus + ", server_profile=" + serverProfile + ", supplier_identifier=" + supplierIdentifier + ", supplier_name=" + supplierName + ", tags=" + tags + ", timezone=" + timezone + ", total_memory_mb=" + totalMemoryMb + ", utc_offset_seconds=" + utcOffsetSeconds + ", uuid=" + uuid + "}";
     }
 
     /** Builds a ServersRecheckPosture. */
@@ -379,6 +388,7 @@ public final class ServersRecheckPosture {
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureAlarmSnooze alarmSnooze;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureAlarmSummary alarmSummary;
         private java.time.@org.jspecify.annotations.Nullable Instant archivedAt;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureAttention attention;
         private java.time.@org.jspecify.annotations.Nullable Instant bootedAt;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersRecheckPostureConnection connection;
         private java.lang.@org.jspecify.annotations.Nullable String consoleUrl;
@@ -435,6 +445,11 @@ public final class ServersRecheckPosture {
 
         public Builder archivedAt(java.time.@org.jspecify.annotations.Nullable Instant v) {
             this.archivedAt = v;
+            return this;
+        }
+
+        public Builder attention(com.watchtower15.api.models.ServersRecheckPostureAttention v) {
+            this.attention = v;
             return this;
         }
 

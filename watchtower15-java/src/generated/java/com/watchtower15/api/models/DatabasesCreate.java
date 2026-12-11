@@ -5,6 +5,7 @@ package com.watchtower15.api.models;
 /** The database that was created. */
 public final class DatabasesCreate {
     private final java.lang.@org.jspecify.annotations.Nullable String authMethod;
+    private final java.lang.@org.jspecify.annotations.Nullable String azureUnit;
     private final java.lang.@org.jspecify.annotations.Nullable String caSource;
     private final com.watchtower15.api.models.DatabasesCreateCollectorPool collectorPool;
     private final java.lang.@org.jspecify.annotations.Nullable String connectionType;
@@ -35,6 +36,7 @@ public final class DatabasesCreate {
 
     private DatabasesCreate(Builder b) {
         this.authMethod = b.authMethod;
+        this.azureUnit = b.azureUnit;
         this.caSource = b.caSource;
         this.collectorPool = com.watchtower15.internal.Require.field(b.collectorPool, "collector_pool");
         this.connectionType = b.connectionType;
@@ -69,6 +71,11 @@ public final class DatabasesCreate {
         return java.util.Optional.ofNullable(authMethod);
     }
 
+    /** On Azure SQL Database: <code>database</code> when one database is monitored, <code>elastic_pool</code> when an elastic pool and its databases are; null otherwise. */
+    public java.util.Optional<java.lang.String> azureUnit() {
+        return java.util.Optional.ofNullable(azureUnit);
+    }
+
     /** Where the database's CA comes from; the engine's vocabulary. */
     public java.util.Optional<java.lang.String> caSource() {
         return java.util.Optional.ofNullable(caSource);
@@ -89,7 +96,7 @@ public final class DatabasesCreate {
         return consoleUrl;
     }
 
-    /** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
+    /** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
     public java.util.Optional<com.watchtower15.api.models.DatabasesCreateCredentials> credentials() {
         return java.util.Optional.ofNullable(credentials);
     }
@@ -218,6 +225,7 @@ public final class DatabasesCreate {
     public Builder toBuilder() {
         Builder b = new Builder();
         b.authMethod = authMethod;
+        b.azureUnit = azureUnit;
         b.caSource = caSource;
         b.collectorPool = collectorPool;
         b.connectionType = connectionType;
@@ -258,6 +266,7 @@ public final class DatabasesCreate {
         }
         DatabasesCreate o = (DatabasesCreate) other;
         return java.util.Objects.equals(authMethod, o.authMethod)
+                && java.util.Objects.equals(azureUnit, o.azureUnit)
                 && java.util.Objects.equals(caSource, o.caSource)
                 && java.util.Objects.equals(collectorPool, o.collectorPool)
                 && java.util.Objects.equals(connectionType, o.connectionType)
@@ -289,17 +298,18 @@ public final class DatabasesCreate {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(authMethod, caSource, collectorPool, connectionType, consoleUrl, credentials, description, engine, engineFlavour, engineVersion, healthStatus, lastReceivedAt, layersAvailable, name, overPrivileged, privacyMode, provider, providerEdition, referenceKeyFingerprint, reportedKeyFingerprints, schema, status, statusReason, storage, tags, tlsMode, uuid, additionalProperties);
+        return java.util.Objects.hash(authMethod, azureUnit, caSource, collectorPool, connectionType, consoleUrl, credentials, description, engine, engineFlavour, engineVersion, healthStatus, lastReceivedAt, layersAvailable, name, overPrivileged, privacyMode, provider, providerEdition, referenceKeyFingerprint, reportedKeyFingerprints, schema, status, statusReason, storage, tags, tlsMode, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesCreate{" + "auth_method=" + authMethod + ", ca_source=" + caSource + ", collector_pool=" + collectorPool + ", connection_type=" + connectionType + ", console_url=" + consoleUrl + ", credentials=" + credentials + ", description=" + description + ", engine=" + engine + ", engine_flavour=" + engineFlavour + ", engine_version=" + engineVersion + ", health_status=" + healthStatus + ", last_received_at=" + lastReceivedAt + ", layers_available=" + layersAvailable + ", name=" + name + ", over_privileged=" + overPrivileged + ", privacy_mode=" + privacyMode + ", provider=" + provider + ", provider_edition=" + providerEdition + ", reference_key_fingerprint=" + referenceKeyFingerprint + ", reported_key_fingerprints=" + reportedKeyFingerprints + ", schema=" + schema + ", status=" + status + ", status_reason=" + statusReason + ", storage=" + storage + ", tags=" + tags + ", tls_mode=" + tlsMode + ", uuid=" + uuid + "}";
+        return "DatabasesCreate{" + "auth_method=" + authMethod + ", azure_unit=" + azureUnit + ", ca_source=" + caSource + ", collector_pool=" + collectorPool + ", connection_type=" + connectionType + ", console_url=" + consoleUrl + ", credentials=" + credentials + ", description=" + description + ", engine=" + engine + ", engine_flavour=" + engineFlavour + ", engine_version=" + engineVersion + ", health_status=" + healthStatus + ", last_received_at=" + lastReceivedAt + ", layers_available=" + layersAvailable + ", name=" + name + ", over_privileged=" + overPrivileged + ", privacy_mode=" + privacyMode + ", provider=" + provider + ", provider_edition=" + providerEdition + ", reference_key_fingerprint=" + referenceKeyFingerprint + ", reported_key_fingerprints=" + reportedKeyFingerprints + ", schema=" + schema + ", status=" + status + ", status_reason=" + statusReason + ", storage=" + storage + ", tags=" + tags + ", tls_mode=" + tlsMode + ", uuid=" + uuid + "}";
     }
 
     /** Builds a DatabasesCreate. */
     public static final class Builder {
         private java.lang.@org.jspecify.annotations.Nullable String authMethod;
+        private java.lang.@org.jspecify.annotations.Nullable String azureUnit;
         private java.lang.@org.jspecify.annotations.Nullable String caSource;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCreateCollectorPool collectorPool;
         private java.lang.@org.jspecify.annotations.Nullable String connectionType;
@@ -332,6 +342,11 @@ public final class DatabasesCreate {
 
         public Builder authMethod(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.authMethod = v;
+            return this;
+        }
+
+        public Builder azureUnit(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.azureUnit = v;
             return this;
         }
 

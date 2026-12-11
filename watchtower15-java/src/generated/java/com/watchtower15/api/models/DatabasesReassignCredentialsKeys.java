@@ -2,23 +2,30 @@
 
 package com.watchtower15.api.models;
 
-/** With <code>aws_secrets_manager</code>: the names of the JSON keys inside the secret that hold the user, the password and the redaction key; names, never values. */
+/** With <code>aws_secrets_manager</code>: the names of the JSON keys inside the secret that hold the user, the password and the redaction key, or the keytab and the redaction key for a Kerberos login; names, never values. */
 public final class DatabasesReassignCredentialsKeys {
-    private final java.lang.String password;
+    private final java.lang.@org.jspecify.annotations.Nullable String keytab;
+    private final java.lang.@org.jspecify.annotations.Nullable String password;
     private final java.lang.String redactionKey;
-    private final java.lang.String user;
+    private final java.lang.@org.jspecify.annotations.Nullable String user;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
 
     private DatabasesReassignCredentialsKeys(Builder b) {
-        this.password = com.watchtower15.internal.Require.field(b.password, "password");
+        this.keytab = b.keytab;
+        this.password = b.password;
         this.redactionKey = com.watchtower15.internal.Require.field(b.redactionKey, "redaction_key");
-        this.user = com.watchtower15.internal.Require.field(b.user, "user");
+        this.user = b.user;
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
+    /** With a Kerberos login: the name of the JSON key inside the secret that holds the keytab, base64 encoded: a key name, never the keytab. */
+    public java.util.Optional<java.lang.String> keytab() {
+        return java.util.Optional.ofNullable(keytab);
+    }
+
     /** The name of the JSON key inside the secret that holds the password: a key name, never the password. */
-    public java.lang.String password() {
-        return password;
+    public java.util.Optional<java.lang.String> password() {
+        return java.util.Optional.ofNullable(password);
     }
 
     /** The name of the JSON key inside the secret that holds the redaction key. */
@@ -27,8 +34,8 @@ public final class DatabasesReassignCredentialsKeys {
     }
 
     /** The name of the JSON key inside the secret that holds the user. */
-    public java.lang.String user() {
-        return user;
+    public java.util.Optional<java.lang.String> user() {
+        return java.util.Optional.ofNullable(user);
     }
 
     /** The properties the SDK does not know, as received. */
@@ -49,6 +56,7 @@ public final class DatabasesReassignCredentialsKeys {
     /** A builder that starts as this object. */
     public Builder toBuilder() {
         Builder b = new Builder();
+        b.keytab = keytab;
         b.password = password;
         b.redactionKey = redactionKey;
         b.user = user;
@@ -65,7 +73,8 @@ public final class DatabasesReassignCredentialsKeys {
             return false;
         }
         DatabasesReassignCredentialsKeys o = (DatabasesReassignCredentialsKeys) other;
-        return java.util.Objects.equals(password, o.password)
+        return java.util.Objects.equals(keytab, o.keytab)
+                && java.util.Objects.equals(password, o.password)
                 && java.util.Objects.equals(redactionKey, o.redactionKey)
                 && java.util.Objects.equals(user, o.user)
                 && additionalProperties.equals(o.additionalProperties);
@@ -73,22 +82,28 @@ public final class DatabasesReassignCredentialsKeys {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(password, redactionKey, user, additionalProperties);
+        return java.util.Objects.hash(keytab, password, redactionKey, user, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesReassignCredentialsKeys{" + "password=" + password + ", redaction_key=" + redactionKey + ", user=" + user + "}";
+        return "DatabasesReassignCredentialsKeys{" + "keytab=" + keytab + ", password=" + password + ", redaction_key=" + redactionKey + ", user=" + user + "}";
     }
 
     /** Builds a DatabasesReassignCredentialsKeys. */
     public static final class Builder {
+        private java.lang.@org.jspecify.annotations.Nullable String keytab;
         private java.lang.@org.jspecify.annotations.Nullable String password;
         private java.lang.@org.jspecify.annotations.Nullable String redactionKey;
         private java.lang.@org.jspecify.annotations.Nullable String user;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
 
         private Builder() {}
+
+        public Builder keytab(java.lang.String v) {
+            this.keytab = v;
+            return this;
+        }
 
         public Builder password(java.lang.String v) {
             this.password = v;

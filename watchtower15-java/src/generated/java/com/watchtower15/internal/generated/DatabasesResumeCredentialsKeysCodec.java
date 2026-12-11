@@ -15,14 +15,29 @@ public final class DatabasesResumeCredentialsKeysCodec implements com.watchtower
         while (in.hasNext()) {
             java.lang.String name = in.nextName();
             switch (name) {
+                case "keytab":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.keytab(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "password":
-                    b.password(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.password(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
                     break;
                 case "redaction_key":
                     b.redactionKey(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     break;
                 case "user":
-                    b.user(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.user(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
                     break;
                 default:
                     b.putAdditionalProperty(name, in.readJsonValue());
@@ -36,20 +51,25 @@ public final class DatabasesResumeCredentialsKeysCodec implements com.watchtower
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesResumeCredentialsKeys v) {
         out.beginObject();
-        java.lang.String v0 = v.password();
-        if (v0 != null) {
+        java.util.Optional<java.lang.String> v0 = v.keytab();
+        if (v0.isPresent()) {
+            out.name("keytab");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
+        }
+        java.util.Optional<java.lang.String> v1 = v.password();
+        if (v1.isPresent()) {
             out.name("password");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v0);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        java.lang.String v1 = v.redactionKey();
-        if (v1 != null) {
-            out.name("redaction_key");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
-        }
-        java.lang.String v2 = v.user();
+        java.lang.String v2 = v.redactionKey();
         if (v2 != null) {
-            out.name("user");
+            out.name("redaction_key");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        }
+        java.util.Optional<java.lang.String> v3 = v.user();
+        if (v3.isPresent()) {
+            out.name("user");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

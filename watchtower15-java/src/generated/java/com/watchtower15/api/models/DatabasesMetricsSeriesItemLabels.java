@@ -2,9 +2,10 @@
 
 package com.watchtower15.api.models;
 
-/** What tells apart the series of one metric; every label is null on a database's series. */
+/** What tells apart the series of one metric; the first five are null on a database's series, <code>database_key</code> is set on the <code>pool_databases</code> set only. */
 public final class DatabasesMetricsSeriesItemLabels {
     private final java.lang.@org.jspecify.annotations.Nullable String cpu;
+    private final java.lang.@org.jspecify.annotations.Nullable String databaseKey;
     private final java.lang.@org.jspecify.annotations.Nullable String device;
     private final java.lang.@org.jspecify.annotations.Nullable String interface_;
     private final java.lang.@org.jspecify.annotations.Nullable String mount;
@@ -13,6 +14,7 @@ public final class DatabasesMetricsSeriesItemLabels {
 
     private DatabasesMetricsSeriesItemLabels(Builder b) {
         this.cpu = b.cpu;
+        this.databaseKey = b.databaseKey;
         this.device = b.device;
         this.interface_ = b.interface_;
         this.mount = b.mount;
@@ -23,6 +25,11 @@ public final class DatabasesMetricsSeriesItemLabels {
     /** Always null on a database's series. */
     public java.util.Optional<java.lang.String> cpu() {
         return java.util.Optional.ofNullable(cpu);
+    }
+
+    /** The key of the elastic pool database the series belongs to, as the elastic pool read lists it (16 lowercase hexadecimal characters), on the <code>pool_databases</code> set; null on every other series. */
+    public java.util.Optional<java.lang.String> databaseKey() {
+        return java.util.Optional.ofNullable(databaseKey);
     }
 
     /** Always null on a database's series. */
@@ -64,6 +71,7 @@ public final class DatabasesMetricsSeriesItemLabels {
     public Builder toBuilder() {
         Builder b = new Builder();
         b.cpu = cpu;
+        b.databaseKey = databaseKey;
         b.device = device;
         b.interface_ = interface_;
         b.mount = mount;
@@ -82,6 +90,7 @@ public final class DatabasesMetricsSeriesItemLabels {
         }
         DatabasesMetricsSeriesItemLabels o = (DatabasesMetricsSeriesItemLabels) other;
         return java.util.Objects.equals(cpu, o.cpu)
+                && java.util.Objects.equals(databaseKey, o.databaseKey)
                 && java.util.Objects.equals(device, o.device)
                 && java.util.Objects.equals(interface_, o.interface_)
                 && java.util.Objects.equals(mount, o.mount)
@@ -91,17 +100,18 @@ public final class DatabasesMetricsSeriesItemLabels {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(cpu, device, interface_, mount, state, additionalProperties);
+        return java.util.Objects.hash(cpu, databaseKey, device, interface_, mount, state, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesMetricsSeriesItemLabels{" + "cpu=" + cpu + ", device=" + device + ", interface=" + interface_ + ", mount=" + mount + ", state=" + state + "}";
+        return "DatabasesMetricsSeriesItemLabels{" + "cpu=" + cpu + ", database_key=" + databaseKey + ", device=" + device + ", interface=" + interface_ + ", mount=" + mount + ", state=" + state + "}";
     }
 
     /** Builds a DatabasesMetricsSeriesItemLabels. */
     public static final class Builder {
         private java.lang.@org.jspecify.annotations.Nullable String cpu;
+        private java.lang.@org.jspecify.annotations.Nullable String databaseKey;
         private java.lang.@org.jspecify.annotations.Nullable String device;
         private java.lang.@org.jspecify.annotations.Nullable String interface_;
         private java.lang.@org.jspecify.annotations.Nullable String mount;
@@ -112,6 +122,11 @@ public final class DatabasesMetricsSeriesItemLabels {
 
         public Builder cpu(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.cpu = v;
+            return this;
+        }
+
+        public Builder databaseKey(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.databaseKey = v;
             return this;
         }
 

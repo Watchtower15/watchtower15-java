@@ -3,10 +3,24 @@
 package com.watchtower15.api.models;
 
 public final class DatabasesSchemaChangesKind implements com.watchtower15.internal.json.OpenEnum {
+    /** <code>extension</code>. */
+    public static final DatabasesSchemaChangesKind EXTENSION = new DatabasesSchemaChangesKind("extension");
+    /** <code>materialized_view</code>. */
+    public static final DatabasesSchemaChangesKind MATERIALIZED_VIEW = new DatabasesSchemaChangesKind("materialized_view");
+    /** <code>partition</code>. */
+    public static final DatabasesSchemaChangesKind PARTITION = new DatabasesSchemaChangesKind("partition");
+    /** <code>policy</code>. */
+    public static final DatabasesSchemaChangesKind POLICY = new DatabasesSchemaChangesKind("policy");
     /** <code>routine</code>. */
     public static final DatabasesSchemaChangesKind ROUTINE = new DatabasesSchemaChangesKind("routine");
+    /** <code>sequence</code>. */
+    public static final DatabasesSchemaChangesKind SEQUENCE = new DatabasesSchemaChangesKind("sequence");
     /** <code>table</code>. */
     public static final DatabasesSchemaChangesKind TABLE = new DatabasesSchemaChangesKind("table");
+    /** <code>trigger</code>. */
+    public static final DatabasesSchemaChangesKind TRIGGER = new DatabasesSchemaChangesKind("trigger");
+    /** <code>type</code>. */
+    public static final DatabasesSchemaChangesKind TYPE = new DatabasesSchemaChangesKind("type");
     /** <code>view</code>. */
     public static final DatabasesSchemaChangesKind VIEW = new DatabasesSchemaChangesKind("view");
 
@@ -19,10 +33,24 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
     /** The constant for a value, or a new instance for a value newer than this SDK. */
     public static DatabasesSchemaChangesKind of(java.lang.String value) {
         switch (value) {
+            case "extension":
+                return EXTENSION;
+            case "materialized_view":
+                return MATERIALIZED_VIEW;
+            case "partition":
+                return PARTITION;
+            case "policy":
+                return POLICY;
             case "routine":
                 return ROUTINE;
+            case "sequence":
+                return SEQUENCE;
             case "table":
                 return TABLE;
+            case "trigger":
+                return TRIGGER;
+            case "type":
+                return TYPE;
             case "view":
                 return VIEW;
             default:
@@ -39,10 +67,24 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
     /** The known value, or <code>_UNKNOWN</code> for one newer than this SDK. */
     public Known known() {
         switch (value) {
+            case "extension":
+                return Known.EXTENSION;
+            case "materialized_view":
+                return Known.MATERIALIZED_VIEW;
+            case "partition":
+                return Known.PARTITION;
+            case "policy":
+                return Known.POLICY;
             case "routine":
                 return Known.ROUTINE;
+            case "sequence":
+                return Known.SEQUENCE;
             case "table":
                 return Known.TABLE;
+            case "trigger":
+                return Known.TRIGGER;
+            case "type":
+                return Known.TYPE;
             case "view":
                 return Known.VIEW;
             default:
@@ -67,8 +109,15 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
 
     /** The values this SDK knows. */
     public enum Known {
+        EXTENSION,
+        MATERIALIZED_VIEW,
+        PARTITION,
+        POLICY,
         ROUTINE,
+        SEQUENCE,
         TABLE,
+        TRIGGER,
+        TYPE,
         VIEW,
         _UNKNOWN
     }

@@ -5,6 +5,8 @@ package com.watchtower15.api.params;
 /** Changes a database's name, description, provider, connection, TLS and credential references, privacy mode, collector pool, host server, tags and storage ceiling; only the fields sent change. <code>setup_complete</code> leaves the draft state. The connection fields, credential references, TLS server name and an Azure server's resource ID and identity client ID are accepted and never returned. Answers the database as <code>databases.view</code> does. */
 public final class DatabasesUpdateParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod;
+    private final com.watchtower15.internal.Slot<java.lang.String> azureElasticPool;
+    private final com.watchtower15.internal.Slot<com.watchtower15.api.models.AzureUnit> azureUnit;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.CaSource> caSource;
     private final com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef;
     private final com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef;
@@ -12,7 +14,9 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef;
     private final com.watchtower15.internal.Slot<java.lang.String> description;
+    private final com.watchtower15.internal.Slot<java.lang.String> endpointDatabase;
     private final com.watchtower15.internal.Slot<java.lang.String> endpointHost;
+    private final com.watchtower15.internal.Slot<java.lang.String> endpointInstanceName;
     private final com.watchtower15.internal.Slot<java.lang.Long> endpointPort;
     private final com.watchtower15.internal.Slot<java.lang.String> hostServerUuid;
     private final com.watchtower15.internal.Slot<java.lang.String> name;
@@ -29,6 +33,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
 
     private DatabasesUpdateParams(Builder b) {
         this.authMethod = b.authMethod;
+        this.azureElasticPool = b.azureElasticPool;
+        this.azureUnit = b.azureUnit;
         this.caSource = b.caSource;
         this.cloudIdentityRef = b.cloudIdentityRef;
         this.cloudResourceRef = b.cloudResourceRef;
@@ -36,7 +42,9 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         this.connectionType = b.connectionType;
         this.credentialRef = b.credentialRef;
         this.description = b.description;
+        this.endpointDatabase = b.endpointDatabase;
         this.endpointHost = b.endpointHost;
+        this.endpointInstanceName = b.endpointInstanceName;
         this.endpointPort = b.endpointPort;
         this.hostServerUuid = b.hostServerUuid;
         this.name = b.name;
@@ -55,6 +63,16 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     /** How the collector signs in to the database; one of the methods the database's engine supports. */
     public java.util.Optional<com.watchtower15.api.models.AuthMethod> authMethod() {
         return java.util.Optional.ofNullable(authMethod.valueOrNull());
+    }
+
+    /** On Azure SQL Database with <code>azure_unit</code> <code>elastic_pool</code>: the elastic pool's name. Accepted, never returned. */
+    public java.util.Optional<java.lang.String> azureElasticPool() {
+        return java.util.Optional.ofNullable(azureElasticPool.valueOrNull());
+    }
+
+    /** On Azure SQL Database: <code>database</code> monitors one database, <code>elastic_pool</code> an elastic pool and its databases. */
+    public java.util.Optional<com.watchtower15.api.models.AzureUnit> azureUnit() {
+        return java.util.Optional.ofNullable(azureUnit.valueOrNull());
     }
 
     /** Where the certificate authority for the connection comes from; one of the sources the database's engine supports. */
@@ -92,9 +110,19 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         return java.util.Optional.ofNullable(description.valueOrNull());
     }
 
+    /** On Azure SQL Database with <code>azure_unit</code> <code>database</code>: the database's name. Accepted, never returned. */
+    public java.util.Optional<java.lang.String> endpointDatabase() {
+        return java.util.Optional.ofNullable(endpointDatabase.valueOrNull());
+    }
+
     /** The host name the collector connects to. Accepted, never returned. */
     public java.util.Optional<java.lang.String> endpointHost() {
         return java.util.Optional.ofNullable(endpointHost.valueOrNull());
+    }
+
+    /** The SQL Server instance name, found through SQL Server Browser, given in place of the port. Accepted, never returned. */
+    public java.util.Optional<java.lang.String> endpointInstanceName() {
+        return java.util.Optional.ofNullable(endpointInstanceName.valueOrNull());
     }
 
     /** The TCP port the collector connects to, from 1 to 65535. Accepted, never returned. */
@@ -171,6 +199,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     public Builder toBuilder() {
         Builder b = new Builder();
         b.authMethod = authMethod;
+        b.azureElasticPool = azureElasticPool;
+        b.azureUnit = azureUnit;
         b.caSource = caSource;
         b.cloudIdentityRef = cloudIdentityRef;
         b.cloudResourceRef = cloudResourceRef;
@@ -178,7 +208,9 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         b.connectionType = connectionType;
         b.credentialRef = credentialRef;
         b.description = description;
+        b.endpointDatabase = endpointDatabase;
         b.endpointHost = endpointHost;
+        b.endpointInstanceName = endpointInstanceName;
         b.endpointPort = endpointPort;
         b.hostServerUuid = hostServerUuid;
         b.name = name;
@@ -214,6 +246,24 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 out.nullValue();
             } else {
                 com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.AuthMethod::of).write(out, v);
+            }
+        }
+        if (azureElasticPool.isSet()) {
+            out.name("azure_elastic_pool");
+            java.lang.String v = azureElasticPool.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
+        if (azureUnit.isSet()) {
+            out.name("azure_unit");
+            com.watchtower15.api.models.AzureUnit v = azureUnit.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.AzureUnit::of).write(out, v);
             }
         }
         if (caSource.isSet()) {
@@ -279,9 +329,27 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 com.watchtower15.internal.json.Codecs.STRING.write(out, v);
             }
         }
+        if (endpointDatabase.isSet()) {
+            out.name("endpoint_database");
+            java.lang.String v = endpointDatabase.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
         if (endpointHost.isSet()) {
             out.name("endpoint_host");
             java.lang.String v = endpointHost.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
+        if (endpointInstanceName.isSet()) {
+            out.name("endpoint_instance_name");
+            java.lang.String v = endpointInstanceName.valueOrNull();
             if (v == null) {
                 out.nullValue();
             } else {
@@ -415,6 +483,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         }
         DatabasesUpdateParams o = (DatabasesUpdateParams) other;
         return authMethod.equals(o.authMethod)
+                && azureElasticPool.equals(o.azureElasticPool)
+                && azureUnit.equals(o.azureUnit)
                 && caSource.equals(o.caSource)
                 && cloudIdentityRef.equals(o.cloudIdentityRef)
                 && cloudResourceRef.equals(o.cloudResourceRef)
@@ -422,7 +492,9 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 && connectionType.equals(o.connectionType)
                 && credentialRef.equals(o.credentialRef)
                 && description.equals(o.description)
+                && endpointDatabase.equals(o.endpointDatabase)
                 && endpointHost.equals(o.endpointHost)
+                && endpointInstanceName.equals(o.endpointInstanceName)
                 && endpointPort.equals(o.endpointPort)
                 && hostServerUuid.equals(o.hostServerUuid)
                 && name.equals(o.name)
@@ -440,17 +512,19 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(authMethod, caSource, cloudIdentityRef, cloudResourceRef, collectors, connectionType, credentialRef, description, endpointHost, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
+        return java.util.Objects.hash(authMethod, azureElasticPool, azureUnit, caSource, cloudIdentityRef, cloudResourceRef, collectors, connectionType, credentialRef, description, endpointDatabase, endpointHost, endpointInstanceName, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "ca_source=" + caSource + ", " + "cloud_identity_ref=" + cloudIdentityRef + ", " + "cloud_resource_ref=" + cloudResourceRef + ", " + "collectors=" + collectors + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
+        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "azure_elastic_pool=" + azureElasticPool + ", " + "azure_unit=" + azureUnit + ", " + "ca_source=" + caSource + ", " + "cloud_identity_ref=" + cloudIdentityRef + ", " + "cloud_resource_ref=" + cloudResourceRef + ", " + "collectors=" + collectors + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_database=" + endpointDatabase + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_instance_name=" + endpointInstanceName + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
     }
 
     /** Builds a DatabasesUpdateParams. */
     public static final class Builder {
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> azureElasticPool = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<com.watchtower15.api.models.AzureUnit> azureUnit = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.CaSource> caSource = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef = com.watchtower15.internal.Slot.unset();
@@ -458,7 +532,9 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> description = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> endpointDatabase = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> endpointHost = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> endpointInstanceName = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> endpointPort = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> hostServerUuid = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> name = com.watchtower15.internal.Slot.unset();
@@ -478,6 +554,18 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         /** How the collector signs in to the database; one of the methods the database's engine supports. */
         public Builder authMethod(com.watchtower15.api.models.@org.jspecify.annotations.Nullable AuthMethod v) {
             this.authMethod = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** On Azure SQL Database with <code>azure_unit</code> <code>elastic_pool</code>: the elastic pool's name. Accepted, never returned. */
+        public Builder azureElasticPool(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.azureElasticPool = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** On Azure SQL Database: <code>database</code> monitors one database, <code>elastic_pool</code> an elastic pool and its databases. */
+        public Builder azureUnit(com.watchtower15.api.models.@org.jspecify.annotations.Nullable AzureUnit v) {
+            this.azureUnit = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 
@@ -523,9 +611,21 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
             return this;
         }
 
+        /** On Azure SQL Database with <code>azure_unit</code> <code>database</code>: the database's name. Accepted, never returned. */
+        public Builder endpointDatabase(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.endpointDatabase = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
         /** The host name the collector connects to. Accepted, never returned. */
         public Builder endpointHost(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.endpointHost = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** The SQL Server instance name, found through SQL Server Browser, given in place of the port. Accepted, never returned. */
+        public Builder endpointInstanceName(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.endpointInstanceName = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

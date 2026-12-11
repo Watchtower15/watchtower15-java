@@ -5,6 +5,7 @@ package com.watchtower15.api.params;
 /** Lists the organisation's servers. Filter by search text (hostname, name, the instance id, the heartbeat address, the public address or an interface address), operating system, agent status, health, security health, connectivity and tags; archived servers are listed only with <code>archived=true</code>. Sorts by one column. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
 public final class ServersListParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<java.lang.Boolean> archived;
+    private final com.watchtower15.internal.Slot<java.lang.Boolean> attention;
     private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.Connectivity>> connectivity;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Direction> direction;
     private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.Health>> health;
@@ -18,9 +19,11 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ServersListSort> sort;
     private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.ServersListStatus>> status;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> tagUuids;
+    private final com.watchtower15.internal.Slot<java.lang.Boolean> untagged;
 
     private ServersListParams(Builder b) {
         this.archived = b.archived;
+        this.attention = b.attention;
         this.connectivity = b.connectivity;
         this.direction = b.direction;
         this.health = b.health;
@@ -34,11 +37,17 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         this.sort = b.sort;
         this.status = b.status;
         this.tagUuids = b.tagUuids;
+        this.untagged = b.untagged;
     }
 
     /** Absent or false lists the servers that are not archived; true lists the archived ones only (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>). */
     public java.util.Optional<java.lang.Boolean> archived() {
         return java.util.Optional.ofNullable(archived.valueOrNull());
+    }
+
+    /** Only servers with at least one reason to need attention now (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>): an alarm, an unreachable or rejected agent, pending security updates, a reboot, a filling disk, an agent behind, or a server waiting for approval. With no <code>sort</code>, the most urgent come first. */
+    public java.util.Optional<java.lang.Boolean> attention() {
+        return java.util.Optional.ofNullable(attention.valueOrNull());
     }
 
     /** Only servers in one of these connectivity states; an open set, so a client renders a value it does not know neutrally. A list: repeat the parameter (<code>connectivity=connected&amp;connectivity=delayed</code>) or send one value (<code>connectivity=connected</code>); <code>connectivity[]=connected</code> is accepted too. */
@@ -101,9 +110,14 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         return java.util.Optional.ofNullable(status.valueOrNull());
     }
 
-    /** Only servers carrying at least one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
+    /** Only servers carrying every one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
     public java.util.Optional<java.util.List<java.lang.String>> tagUuids() {
         return java.util.Optional.ofNullable(tagUuids.valueOrNull());
+    }
+
+    /** Only servers with no tag at all (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>). With <code>tag_uuids[]</code> too, the servers with no tag, or carrying every one of those tags. */
+    public java.util.Optional<java.lang.Boolean> untagged() {
+        return java.util.Optional.ofNullable(untagged.valueOrNull());
     }
 
     /** A new builder. */
@@ -115,6 +129,7 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
     public Builder toBuilder() {
         Builder b = new Builder();
         b.archived = archived;
+        b.attention = attention;
         b.connectivity = connectivity;
         b.direction = direction;
         b.health = health;
@@ -128,6 +143,7 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         b.sort = sort;
         b.status = status;
         b.tagUuids = tagUuids;
+        b.untagged = untagged;
         return b;
     }
 
@@ -135,6 +151,9 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
     public void writeQuery(com.watchtower15.internal.QueryWriter q) {
         if (archived.isSet()) {
             q.put("archived", archived.valueOrNull());
+        }
+        if (attention.isSet()) {
+            q.put("attention", attention.valueOrNull());
         }
         if (connectivity.isSet()) {
             q.put("connectivity", connectivity.valueOrNull());
@@ -175,6 +194,9 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         if (tagUuids.isSet()) {
             q.put("tag_uuids", tagUuids.valueOrNull());
         }
+        if (untagged.isSet()) {
+            q.put("untagged", untagged.valueOrNull());
+        }
     }
 
     @Override
@@ -200,6 +222,7 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         }
         ServersListParams o = (ServersListParams) other;
         return archived.equals(o.archived)
+                && attention.equals(o.attention)
                 && connectivity.equals(o.connectivity)
                 && direction.equals(o.direction)
                 && health.equals(o.health)
@@ -212,22 +235,24 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
                 && securityHealth.equals(o.securityHealth)
                 && sort.equals(o.sort)
                 && status.equals(o.status)
-                && tagUuids.equals(o.tagUuids);
+                && tagUuids.equals(o.tagUuids)
+                && untagged.equals(o.untagged);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(archived, connectivity, direction, health, includeTotal, limit, osType, page, perPage, search, securityHealth, sort, status, tagUuids);
+        return java.util.Objects.hash(archived, attention, connectivity, direction, health, includeTotal, limit, osType, page, perPage, search, securityHealth, sort, status, tagUuids, untagged);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServersListParams{" + "archived=" + archived + ", " + "connectivity=" + connectivity + ", " + "direction=" + direction + ", " + "health=" + health + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "os_type=" + osType + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "search=" + search + ", " + "security_health=" + securityHealth + ", " + "sort=" + sort + ", " + "status=" + status + ", " + "tag_uuids=" + tagUuids + "}";
+        return "ServersListParams{" + "archived=" + archived + ", " + "attention=" + attention + ", " + "connectivity=" + connectivity + ", " + "direction=" + direction + ", " + "health=" + health + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "os_type=" + osType + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "search=" + search + ", " + "security_health=" + securityHealth + ", " + "sort=" + sort + ", " + "status=" + status + ", " + "tag_uuids=" + tagUuids + ", " + "untagged=" + untagged + "}";
     }
 
     /** Builds a ServersListParams. */
     public static final class Builder {
         private com.watchtower15.internal.Slot<java.lang.Boolean> archived = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.Boolean> attention = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.Connectivity>> connectivity = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.Direction> direction = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.Health>> health = com.watchtower15.internal.Slot.unset();
@@ -241,12 +266,19 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.ServersListSort> sort = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.ServersListStatus>> status = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> tagUuids = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.Boolean> untagged = com.watchtower15.internal.Slot.unset();
 
         private Builder() {}
 
         /** Absent or false lists the servers that are not archived; true lists the archived ones only (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>). */
         public Builder archived(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
             this.archived = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** Only servers with at least one reason to need attention now (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>): an alarm, an unreachable or rejected agent, pending security updates, a reboot, a filling disk, an agent behind, or a server waiting for approval. With no <code>sort</code>, the most urgent come first. */
+        public Builder attention(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
+            this.attention = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 
@@ -322,9 +354,15 @@ public final class ServersListParams implements com.watchtower15.internal.Operat
             return this;
         }
 
-        /** Only servers carrying at least one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
+        /** Only servers carrying every one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
         public Builder tagUuids(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.tagUuids = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** Only servers with no tag at all (<code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>). With <code>tag_uuids[]</code> too, the servers with no tag, or carrying every one of those tags. */
+        public Builder untagged(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
+            this.untagged = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

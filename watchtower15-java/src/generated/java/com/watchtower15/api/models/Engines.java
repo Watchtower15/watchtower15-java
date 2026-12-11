@@ -9,6 +9,8 @@ public final class Engines implements com.watchtower15.internal.json.OpenEnum {
     public static final Engines MYSQL = new Engines("mysql");
     /** <code>postgresql</code>. */
     public static final Engines POSTGRESQL = new Engines("postgresql");
+    /** <code>sqlserver</code>. */
+    public static final Engines SQLSERVER = new Engines("sqlserver");
 
     private final java.lang.String value;
 
@@ -25,6 +27,8 @@ public final class Engines implements com.watchtower15.internal.json.OpenEnum {
                 return MYSQL;
             case "postgresql":
                 return POSTGRESQL;
+            case "sqlserver":
+                return SQLSERVER;
             default:
                 return new Engines(value);
         }
@@ -45,6 +49,8 @@ public final class Engines implements com.watchtower15.internal.json.OpenEnum {
                 return Known.MYSQL;
             case "postgresql":
                 return Known.POSTGRESQL;
+            case "sqlserver":
+                return Known.SQLSERVER;
             default:
                 return Known._UNKNOWN;
         }
@@ -70,6 +76,7 @@ public final class Engines implements com.watchtower15.internal.json.OpenEnum {
         MARIADB,
         MYSQL,
         POSTGRESQL,
+        SQLSERVER,
         _UNKNOWN
     }
 }

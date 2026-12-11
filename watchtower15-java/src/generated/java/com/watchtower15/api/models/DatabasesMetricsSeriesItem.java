@@ -19,7 +19,7 @@ public final class DatabasesMetricsSeriesItem {
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
-    /** What tells apart the series of one metric; every label is null on a database's series. */
+    /** What tells apart the series of one metric; the first five are null on a database's series, <code>database_key</code> is set on the <code>pool_databases</code> set only. */
     public com.watchtower15.api.models.DatabasesMetricsSeriesItemLabels labels() {
         return labels;
     }
@@ -34,12 +34,12 @@ public final class DatabasesMetricsSeriesItem {
         return pointMeaning;
     }
 
-    /** <code>[t, value]</code> pairs, <code>t</code> epoch milliseconds, <code>value</code> a number or null. */
+    /** <code>[t, value]</code> pairs, <code>t</code> epoch milliseconds, <code>value</code> a number or null. On the database's own and the cloud sets every series has a point at each step at which any series has one, a null where its own has none; on the <code>pool_databases</code> set a series holds its own points only, a step with no value of its own is missing, never null. */
     public java.util.List<java.util.List<java.lang.Double>> points() {
         return points;
     }
 
-    /** The unit of the values; null: a database's series carry no unit yet. */
+    /** The unit of the values: one of <code>percent</code>, <code>count</code>, <code>per_second</code>, <code>bytes</code>, <code>bytes/s</code>, <code>seconds</code>, <code>milliseconds</code> or <code>vcore_seconds_per_minute</code> (the list is open: a later value is growth); null for a flag, a state or a load (an average of things at work at once), whose unit means nothing. */
     public java.util.Optional<java.lang.String> unit() {
         return java.util.Optional.ofNullable(unit);
     }

@@ -2,29 +2,54 @@
 
 package com.watchtower15.api.models;
 
-/** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
+/** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
 public final class DatabasesRefreshSchemaCredentials {
+    private final java.lang.@org.jspecify.annotations.Nullable String domain;
+    private final java.util.@org.jspecify.annotations.Nullable List<java.lang.String> kdc;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesRefreshSchemaCredentialsKeys keys;
+    private final java.lang.@org.jspecify.annotations.Nullable String keytabParameter;
     private final java.lang.String method;
     private final java.lang.@org.jspecify.annotations.Nullable String passwordParameter;
+    private final java.lang.@org.jspecify.annotations.Nullable String realm;
     private final java.lang.@org.jspecify.annotations.Nullable String redactionKeyParameter;
     private final java.lang.@org.jspecify.annotations.Nullable String secret;
+    private final java.lang.@org.jspecify.annotations.Nullable String spn;
     private final java.lang.@org.jspecify.annotations.Nullable String user;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
 
     private DatabasesRefreshSchemaCredentials(Builder b) {
+        this.domain = b.domain;
+        this.kdc = b.kdc;
         this.keys = b.keys;
+        this.keytabParameter = b.keytabParameter;
         this.method = com.watchtower15.internal.Require.field(b.method, "method");
         this.passwordParameter = b.passwordParameter;
+        this.realm = b.realm;
         this.redactionKeyParameter = b.redactionKeyParameter;
         this.secret = b.secret;
+        this.spn = b.spn;
         this.user = b.user;
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
 
-    /** With <code>aws_secrets_manager</code>: the names of the JSON keys inside the secret that hold the user, the password and the redaction key; names, never values. */
+    /** With a Kerberos login: the NetBIOS domain name the login belongs to. */
+    public java.util.Optional<java.lang.String> domain() {
+        return java.util.Optional.ofNullable(domain);
+    }
+
+    /** With a Kerberos login: the key distribution centres to ask, each a host name or IP address with an optional port; absent when the collector finds them through DNS. */
+    public java.util.Optional<java.util.List<java.lang.String>> kdc() {
+        return java.util.Optional.ofNullable(kdc);
+    }
+
+    /** With <code>aws_secrets_manager</code>: the names of the JSON keys inside the secret that hold the user, the password and the redaction key, or the keytab and the redaction key for a Kerberos login; names, never values. */
     public java.util.Optional<com.watchtower15.api.models.DatabasesRefreshSchemaCredentialsKeys> keys() {
         return java.util.Optional.ofNullable(keys);
+    }
+
+    /** With <code>aws_ssm_parameter</code> and a Kerberos login: the name of the SSM parameter that holds the keytab, a reference, never its value. */
+    public java.util.Optional<java.lang.String> keytabParameter() {
+        return java.util.Optional.ofNullable(keytabParameter);
     }
 
     /** How the collector finds its credentials: <code>file</code>, <code>socket</code>, <code>aws_secrets_manager</code>, <code>aws_ssm_parameter</code> or <code>aws_iam</code>. More methods may be added. */
@@ -37,6 +62,11 @@ public final class DatabasesRefreshSchemaCredentials {
         return java.util.Optional.ofNullable(passwordParameter);
     }
 
+    /** With a Kerberos login: the Kerberos realm in capitals, such as <code>CORP.EXAMPLE.COM</code>. */
+    public java.util.Optional<java.lang.String> realm() {
+        return java.util.Optional.ofNullable(realm);
+    }
+
     /** With <code>aws_ssm_parameter</code>: the name of the SSM parameter that holds the redaction key, a reference, never its value. */
     public java.util.Optional<java.lang.String> redactionKeyParameter() {
         return java.util.Optional.ofNullable(redactionKeyParameter);
@@ -45,6 +75,11 @@ public final class DatabasesRefreshSchemaCredentials {
     /** With <code>aws_secrets_manager</code>: the ARN of the AWS Secrets Manager secret that holds the credentials, a reference, never its value. */
     public java.util.Optional<java.lang.String> secret() {
         return java.util.Optional.ofNullable(secret);
+    }
+
+    /** With a Kerberos login: the service principal name to use instead of the default, when one was given. */
+    public java.util.Optional<java.lang.String> spn() {
+        return java.util.Optional.ofNullable(spn);
     }
 
     /** The database user the collector signs in as; with <code>socket</code>, <code>aws_ssm_parameter</code> and <code>aws_iam</code>. */
@@ -70,11 +105,16 @@ public final class DatabasesRefreshSchemaCredentials {
     /** A builder that starts as this object. */
     public Builder toBuilder() {
         Builder b = new Builder();
+        b.domain = domain;
+        b.kdc = kdc;
         b.keys = keys;
+        b.keytabParameter = keytabParameter;
         b.method = method;
         b.passwordParameter = passwordParameter;
+        b.realm = realm;
         b.redactionKeyParameter = redactionKeyParameter;
         b.secret = secret;
+        b.spn = spn;
         b.user = user;
         b.additionalProperties.putAll(additionalProperties);
         return b;
@@ -89,39 +129,64 @@ public final class DatabasesRefreshSchemaCredentials {
             return false;
         }
         DatabasesRefreshSchemaCredentials o = (DatabasesRefreshSchemaCredentials) other;
-        return java.util.Objects.equals(keys, o.keys)
+        return java.util.Objects.equals(domain, o.domain)
+                && java.util.Objects.equals(kdc, o.kdc)
+                && java.util.Objects.equals(keys, o.keys)
+                && java.util.Objects.equals(keytabParameter, o.keytabParameter)
                 && java.util.Objects.equals(method, o.method)
                 && java.util.Objects.equals(passwordParameter, o.passwordParameter)
+                && java.util.Objects.equals(realm, o.realm)
                 && java.util.Objects.equals(redactionKeyParameter, o.redactionKeyParameter)
                 && java.util.Objects.equals(secret, o.secret)
+                && java.util.Objects.equals(spn, o.spn)
                 && java.util.Objects.equals(user, o.user)
                 && additionalProperties.equals(o.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(keys, method, passwordParameter, redactionKeyParameter, secret, user, additionalProperties);
+        return java.util.Objects.hash(domain, kdc, keys, keytabParameter, method, passwordParameter, realm, redactionKeyParameter, secret, spn, user, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesRefreshSchemaCredentials{" + "keys=" + keys + ", method=" + method + ", password_parameter=" + passwordParameter + ", redaction_key_parameter=" + redactionKeyParameter + ", secret=" + secret + ", user=" + user + "}";
+        return "DatabasesRefreshSchemaCredentials{" + "domain=" + domain + ", kdc=" + kdc + ", keys=" + keys + ", keytab_parameter=" + keytabParameter + ", method=" + method + ", password_parameter=" + passwordParameter + ", realm=" + realm + ", redaction_key_parameter=" + redactionKeyParameter + ", secret=" + secret + ", spn=" + spn + ", user=" + user + "}";
     }
 
     /** Builds a DatabasesRefreshSchemaCredentials. */
     public static final class Builder {
+        private java.lang.@org.jspecify.annotations.Nullable String domain;
+        private java.util.@org.jspecify.annotations.Nullable List<java.lang.String> kdc;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesRefreshSchemaCredentialsKeys keys;
+        private java.lang.@org.jspecify.annotations.Nullable String keytabParameter;
         private java.lang.@org.jspecify.annotations.Nullable String method;
         private java.lang.@org.jspecify.annotations.Nullable String passwordParameter;
+        private java.lang.@org.jspecify.annotations.Nullable String realm;
         private java.lang.@org.jspecify.annotations.Nullable String redactionKeyParameter;
         private java.lang.@org.jspecify.annotations.Nullable String secret;
+        private java.lang.@org.jspecify.annotations.Nullable String spn;
         private java.lang.@org.jspecify.annotations.Nullable String user;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
 
         private Builder() {}
 
+        public Builder domain(java.lang.String v) {
+            this.domain = v;
+            return this;
+        }
+
+        public Builder kdc(java.util.List<java.lang.String> v) {
+            this.kdc = v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v));
+            return this;
+        }
+
         public Builder keys(com.watchtower15.api.models.DatabasesRefreshSchemaCredentialsKeys v) {
             this.keys = v;
+            return this;
+        }
+
+        public Builder keytabParameter(java.lang.String v) {
+            this.keytabParameter = v;
             return this;
         }
 
@@ -135,6 +200,11 @@ public final class DatabasesRefreshSchemaCredentials {
             return this;
         }
 
+        public Builder realm(java.lang.String v) {
+            this.realm = v;
+            return this;
+        }
+
         public Builder redactionKeyParameter(java.lang.String v) {
             this.redactionKeyParameter = v;
             return this;
@@ -142,6 +212,11 @@ public final class DatabasesRefreshSchemaCredentials {
 
         public Builder secret(java.lang.String v) {
             this.secret = v;
+            return this;
+        }
+
+        public Builder spn(java.lang.String v) {
+            this.spn = v;
             return this;
         }
 

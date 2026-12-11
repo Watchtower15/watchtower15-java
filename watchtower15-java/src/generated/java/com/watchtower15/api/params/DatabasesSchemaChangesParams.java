@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.params;
 
-/** Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. Object names are returned only when the database shows identifiers; the keys always tell objects apart. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
+/** Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. A kind the database's engine never records answers an empty page. Object names are returned only when the database shows identifiers; the keys always tell objects apart. A PostgreSQL database's own markers (created, dropped, history stopped) carry the schema key of their database, never its name. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
 public final class DatabasesSchemaChangesParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Action> action;
     private final com.watchtower15.internal.Slot<java.lang.String> from;
@@ -43,7 +43,11 @@ public final class DatabasesSchemaChangesParams implements com.watchtower15.inte
         return java.util.Optional.ofNullable(includeTotal.valueOrNull());
     }
 
-    /** Only changes to this kind of object: <code>table</code>, <code>view</code> or <code>routine</code>; without it the history markers are listed too. */
+    /**
+     * Only changes to this kind of object. MySQL and MariaDB databases record <code>table</code>, <code>view</code> and <code>routine</code>;
+     * PostgreSQL databases record <code>table</code>, <code>partition</code>, <code>view</code>, <code>materialized_view</code>, <code>routine</code>, <code>trigger</code>, <code>sequence</code>, <code>type</code>, <code>extension</code> and <code>policy</code>.
+     * A kind the database's engine never records answers an empty page. Without it the history markers are listed too.
+     */
     public java.util.Optional<com.watchtower15.api.models.DatabasesSchemaChangesKind> kind() {
         return java.util.Optional.ofNullable(kind.valueOrNull());
     }
@@ -68,7 +72,7 @@ public final class DatabasesSchemaChangesParams implements com.watchtower15.inte
         return java.util.Optional.ofNullable(period.valueOrNull());
     }
 
-    /** Only changes in the schema with this key, as <code>databases.storage</code> and a change's <code>schema_key</code> give it. */
+    /** Only changes in the schema with this key, as <code>databases.storage</code> and a change's <code>schema_key</code> give it. A PostgreSQL database's markers (created, dropped, history stopped) carry the key of their database, never its name. */
     public java.util.Optional<java.lang.String> schemaKey() {
         return java.util.Optional.ofNullable(schemaKey.valueOrNull());
     }
@@ -210,7 +214,11 @@ public final class DatabasesSchemaChangesParams implements com.watchtower15.inte
             return this;
         }
 
-        /** Only changes to this kind of object: <code>table</code>, <code>view</code> or <code>routine</code>; without it the history markers are listed too. */
+        /**
+         * Only changes to this kind of object. MySQL and MariaDB databases record <code>table</code>, <code>view</code> and <code>routine</code>;
+         * PostgreSQL databases record <code>table</code>, <code>partition</code>, <code>view</code>, <code>materialized_view</code>, <code>routine</code>, <code>trigger</code>, <code>sequence</code>, <code>type</code>, <code>extension</code> and <code>policy</code>.
+         * A kind the database's engine never records answers an empty page. Without it the history markers are listed too.
+         */
         public Builder kind(com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesSchemaChangesKind v) {
             this.kind = com.watchtower15.internal.Slot.of(v);
             return this;
@@ -240,7 +248,7 @@ public final class DatabasesSchemaChangesParams implements com.watchtower15.inte
             return this;
         }
 
-        /** Only changes in the schema with this key, as <code>databases.storage</code> and a change's <code>schema_key</code> give it. */
+        /** Only changes in the schema with this key, as <code>databases.storage</code> and a change's <code>schema_key</code> give it. A PostgreSQL database's markers (created, dropped, history stopped) carry the key of their database, never its name. */
         public Builder schemaKey(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.schemaKey = com.watchtower15.internal.Slot.of(v);
             return this;

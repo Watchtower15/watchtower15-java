@@ -38,6 +38,9 @@ public final class ServersApproveCodec implements com.watchtower15.internal.json
                         b.archivedAt(com.watchtower15.internal.json.Codecs.INSTANT.read(in));
                     }
                     break;
+                case "attention":
+                    b.attention(com.watchtower15.internal.generated.ServersApproveAttentionCodec.INSTANCE.read(in));
+                    break;
                 case "booted_at":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -242,155 +245,160 @@ public final class ServersApproveCodec implements com.watchtower15.internal.json
             out.name("archived_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
         }
-        java.util.Optional<java.time.Instant> v5 = v.bootedAt();
-        if (v5.isPresent()) {
-            out.name("booted_at");
-            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v5.get());
+        com.watchtower15.api.models.ServersApproveAttention v5 = v.attention();
+        if (v5 != null) {
+            out.name("attention");
+            com.watchtower15.internal.generated.ServersApproveAttentionCodec.INSTANCE.write(out, v5);
         }
-        java.util.Optional<com.watchtower15.api.models.ServersApproveConnection> v6 = v.connection();
+        java.util.Optional<java.time.Instant> v6 = v.bootedAt();
         if (v6.isPresent()) {
+            out.name("booted_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v6.get());
+        }
+        java.util.Optional<com.watchtower15.api.models.ServersApproveConnection> v7 = v.connection();
+        if (v7.isPresent()) {
             out.name("connection");
-            com.watchtower15.internal.generated.ServersApproveConnectionCodec.INSTANCE.write(out, v6.get());
+            com.watchtower15.internal.generated.ServersApproveConnectionCodec.INSTANCE.write(out, v7.get());
         }
-        java.lang.String v7 = v.consoleUrl();
-        if (v7 != null) {
+        java.lang.String v8 = v.consoleUrl();
+        if (v8 != null) {
             out.name("console_url");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v7);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
         }
-        java.util.Optional<java.lang.Long> v8 = v.cpuCores();
-        if (v8.isPresent()) {
-            out.name("cpu_cores");
-            com.watchtower15.internal.json.Codecs.LONG.write(out, v8.get());
-        }
-        java.util.Optional<java.lang.String> v9 = v.cpuModel();
+        java.util.Optional<java.lang.Long> v9 = v.cpuCores();
         if (v9.isPresent()) {
+            out.name("cpu_cores");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v9.get());
+        }
+        java.util.Optional<java.lang.String> v10 = v.cpuModel();
+        if (v10.isPresent()) {
             out.name("cpu_model");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        java.util.List<com.watchtower15.api.models.ServersApproveDisksItem> v10 = v.disks();
-        if (v10 != null) {
+        java.util.List<com.watchtower15.api.models.ServersApproveDisksItem> v11 = v.disks();
+        if (v11 != null) {
             out.name("disks");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveDisksItemCodec.INSTANCE).write(out, v10);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveDisksItemCodec.INSTANCE).write(out, v11);
         }
-        java.util.Optional<java.lang.String> v11 = v.displayName();
-        if (v11.isPresent()) {
+        java.util.Optional<java.lang.String> v12 = v.displayName();
+        if (v12.isPresent()) {
             out.name("display_name");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v11.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12.get());
         }
-        java.lang.String v12 = v.healthStatus();
-        if (v12 != null) {
+        java.lang.String v13 = v.healthStatus();
+        if (v13 != null) {
             out.name("health_status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v12);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
         }
-        java.util.Optional<java.lang.String> v13 = v.hostname();
-        if (v13.isPresent()) {
-            out.name("hostname");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v13.get());
-        }
-        java.util.Optional<java.lang.Boolean> v14 = v.inContainer();
+        java.util.Optional<java.lang.String> v14 = v.hostname();
         if (v14.isPresent()) {
-            out.name("in_container");
-            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v14.get());
+            out.name("hostname");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v14.get());
         }
-        java.util.Optional<java.lang.String> v15 = v.ipAddress();
+        java.util.Optional<java.lang.Boolean> v15 = v.inContainer();
         if (v15.isPresent()) {
-            out.name("ip_address");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v15.get());
+            out.name("in_container");
+            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v15.get());
         }
-        java.util.Optional<java.lang.String> v16 = v.kernelVersion();
+        java.util.Optional<java.lang.String> v16 = v.ipAddress();
         if (v16.isPresent()) {
-            out.name("kernel_version");
+            out.name("ip_address");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v16.get());
         }
-        java.lang.String v17 = v.monitoringHealthStatus();
-        if (v17 != null) {
-            out.name("monitoring_health_status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+        java.util.Optional<java.lang.String> v17 = v.kernelVersion();
+        if (v17.isPresent()) {
+            out.name("kernel_version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v17.get());
         }
-        java.lang.String v18 = v.name();
+        java.lang.String v18 = v.monitoringHealthStatus();
         if (v18 != null) {
-            out.name("name");
+            out.name("monitoring_health_status");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
         }
-        java.util.List<com.watchtower15.api.models.ServersApproveNetworkInterfacesItem> v19 = v.networkInterfaces();
+        java.lang.String v19 = v.name();
         if (v19 != null) {
+            out.name("name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v19);
+        }
+        java.util.List<com.watchtower15.api.models.ServersApproveNetworkInterfacesItem> v20 = v.networkInterfaces();
+        if (v20 != null) {
             out.name("network_interfaces");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveNetworkInterfacesItemCodec.INSTANCE).write(out, v19);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveNetworkInterfacesItemCodec.INSTANCE).write(out, v20);
         }
-        java.util.Optional<java.lang.String> v20 = v.notes();
-        if (v20.isPresent()) {
-            out.name("notes");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v20.get());
-        }
-        java.util.Optional<java.lang.String> v21 = v.osName();
+        java.util.Optional<java.lang.String> v21 = v.notes();
         if (v21.isPresent()) {
-            out.name("os_name");
+            out.name("notes");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v21.get());
         }
-        java.util.Optional<java.lang.String> v22 = v.osType();
+        java.util.Optional<java.lang.String> v22 = v.osName();
         if (v22.isPresent()) {
-            out.name("os_type");
+            out.name("os_name");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v22.get());
         }
-        java.util.Optional<java.lang.String> v23 = v.osVersion();
+        java.util.Optional<java.lang.String> v23 = v.osType();
         if (v23.isPresent()) {
-            out.name("os_version");
+            out.name("os_type");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v23.get());
         }
-        java.lang.String v24 = v.overallHealthStatus();
-        if (v24 != null) {
+        java.util.Optional<java.lang.String> v24 = v.osVersion();
+        if (v24.isPresent()) {
+            out.name("os_version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v24.get());
+        }
+        java.lang.String v25 = v.overallHealthStatus();
+        if (v25 != null) {
             out.name("overall_health_status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v24);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v25);
         }
-        java.util.Optional<java.lang.String> v25 = v.publicIpv4();
-        if (v25.isPresent()) {
+        java.util.Optional<java.lang.String> v26 = v.publicIpv4();
+        if (v26.isPresent()) {
             out.name("public_ipv4");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v25.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v26.get());
         }
-        java.lang.String v26 = v.securityHealthStatus();
-        if (v26 != null) {
+        java.lang.String v27 = v.securityHealthStatus();
+        if (v27 != null) {
             out.name("security_health_status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v26);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v27);
         }
-        java.util.Optional<com.watchtower15.api.models.ServersApproveServerProfile> v27 = v.serverProfile();
-        if (v27.isPresent()) {
-            out.name("server_profile");
-            com.watchtower15.internal.generated.ServersApproveServerProfileCodec.INSTANCE.write(out, v27.get());
-        }
-        java.util.Optional<java.lang.String> v28 = v.supplierIdentifier();
+        java.util.Optional<com.watchtower15.api.models.ServersApproveServerProfile> v28 = v.serverProfile();
         if (v28.isPresent()) {
-            out.name("supplier_identifier");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v28.get());
+            out.name("server_profile");
+            com.watchtower15.internal.generated.ServersApproveServerProfileCodec.INSTANCE.write(out, v28.get());
         }
-        java.util.Optional<java.lang.String> v29 = v.supplierName();
+        java.util.Optional<java.lang.String> v29 = v.supplierIdentifier();
         if (v29.isPresent()) {
-            out.name("supplier_name");
+            out.name("supplier_identifier");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v29.get());
         }
-        java.util.List<com.watchtower15.api.models.ServersApproveTagsItem> v30 = v.tags();
-        if (v30 != null) {
+        java.util.Optional<java.lang.String> v30 = v.supplierName();
+        if (v30.isPresent()) {
+            out.name("supplier_name");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v30.get());
+        }
+        java.util.List<com.watchtower15.api.models.ServersApproveTagsItem> v31 = v.tags();
+        if (v31 != null) {
             out.name("tags");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveTagsItemCodec.INSTANCE).write(out, v30);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.ServersApproveTagsItemCodec.INSTANCE).write(out, v31);
         }
-        java.util.Optional<java.lang.String> v31 = v.timezone();
-        if (v31.isPresent()) {
-            out.name("timezone");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v31.get());
-        }
-        java.util.Optional<java.lang.Long> v32 = v.totalMemoryMb();
+        java.util.Optional<java.lang.String> v32 = v.timezone();
         if (v32.isPresent()) {
-            out.name("total_memory_mb");
-            com.watchtower15.internal.json.Codecs.LONG.write(out, v32.get());
+            out.name("timezone");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v32.get());
         }
-        java.util.Optional<java.lang.Long> v33 = v.utcOffsetSeconds();
+        java.util.Optional<java.lang.Long> v33 = v.totalMemoryMb();
         if (v33.isPresent()) {
-            out.name("utc_offset_seconds");
+            out.name("total_memory_mb");
             com.watchtower15.internal.json.Codecs.LONG.write(out, v33.get());
         }
-        java.lang.String v34 = v.uuid();
-        if (v34 != null) {
+        java.util.Optional<java.lang.Long> v34 = v.utcOffsetSeconds();
+        if (v34.isPresent()) {
+            out.name("utc_offset_seconds");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v34.get());
+        }
+        java.lang.String v35 = v.uuid();
+        if (v35 != null) {
             out.name("uuid");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v34);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v35);
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

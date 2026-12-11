@@ -5,6 +5,8 @@ package com.watchtower15.api.models;
 public final class Set implements com.watchtower15.internal.json.OpenEnum {
     /** <code>cloud</code>. */
     public static final Set CLOUD = new Set("cloud");
+    /** <code>pool_databases</code>. */
+    public static final Set POOL_DATABASES = new Set("pool_databases");
 
     private final java.lang.String value;
 
@@ -17,6 +19,8 @@ public final class Set implements com.watchtower15.internal.json.OpenEnum {
         switch (value) {
             case "cloud":
                 return CLOUD;
+            case "pool_databases":
+                return POOL_DATABASES;
             default:
                 return new Set(value);
         }
@@ -33,6 +37,8 @@ public final class Set implements com.watchtower15.internal.json.OpenEnum {
         switch (value) {
             case "cloud":
                 return Known.CLOUD;
+            case "pool_databases":
+                return Known.POOL_DATABASES;
             default:
                 return Known._UNKNOWN;
         }
@@ -56,6 +62,7 @@ public final class Set implements com.watchtower15.internal.json.OpenEnum {
     /** The values this SDK knows. */
     public enum Known {
         CLOUD,
+        POOL_DATABASES,
         _UNKNOWN
     }
 }

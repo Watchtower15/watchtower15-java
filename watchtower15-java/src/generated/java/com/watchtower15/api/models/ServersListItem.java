@@ -9,6 +9,7 @@ public final class ServersListItem {
     private final java.lang.@org.jspecify.annotations.Nullable String agentVersion;
     private final java.time.@org.jspecify.annotations.Nullable Instant alarmSnoozedUntil;
     private final java.time.@org.jspecify.annotations.Nullable Instant archivedAt;
+    private final com.watchtower15.api.models.ServersListItemAttention attention;
     private final java.lang.@org.jspecify.annotations.Nullable String connectivityState;
     private final java.lang.String consoleUrl;
     private final java.lang.String healthStatus;
@@ -33,6 +34,7 @@ public final class ServersListItem {
         this.agentVersion = b.agentVersion;
         this.alarmSnoozedUntil = b.alarmSnoozedUntil;
         this.archivedAt = b.archivedAt;
+        this.attention = com.watchtower15.internal.Require.field(b.attention, "attention");
         this.connectivityState = b.connectivityState;
         this.consoleUrl = com.watchtower15.internal.Require.field(b.consoleUrl, "console_url");
         this.healthStatus = com.watchtower15.internal.Require.field(b.healthStatus, "health_status");
@@ -79,6 +81,11 @@ public final class ServersListItem {
     /** Epoch milliseconds. When the server was archived; null for a server that is not archived. */
     public java.util.Optional<java.time.Instant> archivedAt() {
         return java.util.Optional.ofNullable(archivedAt);
+    }
+
+    /** Why the server needs attention now, built as the console builds its Attention column. <code>count</code> is 0, and <code>reasons</code> empty, when nothing needs attention, and for an archived server. */
+    public com.watchtower15.api.models.ServersListItemAttention attention() {
+        return attention;
     }
 
     /** Connected, catching up, delayed, unreachable, rejected, powered off or never seen: an open set. Null when no agent reports (pending, revoked, no agent, or monitoring off). */
@@ -180,6 +187,7 @@ public final class ServersListItem {
         b.agentVersion = agentVersion;
         b.alarmSnoozedUntil = alarmSnoozedUntil;
         b.archivedAt = archivedAt;
+        b.attention = attention;
         b.connectivityState = connectivityState;
         b.consoleUrl = consoleUrl;
         b.healthStatus = healthStatus;
@@ -214,6 +222,7 @@ public final class ServersListItem {
                 && java.util.Objects.equals(agentVersion, o.agentVersion)
                 && java.util.Objects.equals(alarmSnoozedUntil, o.alarmSnoozedUntil)
                 && java.util.Objects.equals(archivedAt, o.archivedAt)
+                && java.util.Objects.equals(attention, o.attention)
                 && java.util.Objects.equals(connectivityState, o.connectivityState)
                 && java.util.Objects.equals(consoleUrl, o.consoleUrl)
                 && java.util.Objects.equals(healthStatus, o.healthStatus)
@@ -234,12 +243,12 @@ public final class ServersListItem {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(active, agentLastSeenAt, agentStatus, agentVersion, alarmSnoozedUntil, archivedAt, connectivityState, consoleUrl, healthStatus, hostname, ipAddress, monitoringHealthStatus, name, osType, overallHealthStatus, pendingReason, securityHealthStatus, supplierIdentifier, supplierName, tags, uuid, additionalProperties);
+        return java.util.Objects.hash(active, agentLastSeenAt, agentStatus, agentVersion, alarmSnoozedUntil, archivedAt, attention, connectivityState, consoleUrl, healthStatus, hostname, ipAddress, monitoringHealthStatus, name, osType, overallHealthStatus, pendingReason, securityHealthStatus, supplierIdentifier, supplierName, tags, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServersListItem{" + "active=" + active + ", agent_last_seen_at=" + agentLastSeenAt + ", agent_status=" + agentStatus + ", agent_version=" + agentVersion + ", alarm_snoozed_until=" + alarmSnoozedUntil + ", archived_at=" + archivedAt + ", connectivity_state=" + connectivityState + ", console_url=" + consoleUrl + ", health_status=" + healthStatus + ", hostname=" + hostname + ", ip_address=" + ipAddress + ", monitoring_health_status=" + monitoringHealthStatus + ", name=" + name + ", os_type=" + osType + ", overall_health_status=" + overallHealthStatus + ", pending_reason=" + pendingReason + ", security_health_status=" + securityHealthStatus + ", supplier_identifier=" + supplierIdentifier + ", supplier_name=" + supplierName + ", tags=" + tags + ", uuid=" + uuid + "}";
+        return "ServersListItem{" + "active=" + active + ", agent_last_seen_at=" + agentLastSeenAt + ", agent_status=" + agentStatus + ", agent_version=" + agentVersion + ", alarm_snoozed_until=" + alarmSnoozedUntil + ", archived_at=" + archivedAt + ", attention=" + attention + ", connectivity_state=" + connectivityState + ", console_url=" + consoleUrl + ", health_status=" + healthStatus + ", hostname=" + hostname + ", ip_address=" + ipAddress + ", monitoring_health_status=" + monitoringHealthStatus + ", name=" + name + ", os_type=" + osType + ", overall_health_status=" + overallHealthStatus + ", pending_reason=" + pendingReason + ", security_health_status=" + securityHealthStatus + ", supplier_identifier=" + supplierIdentifier + ", supplier_name=" + supplierName + ", tags=" + tags + ", uuid=" + uuid + "}";
     }
 
     /** Builds a ServersListItem. */
@@ -250,6 +259,7 @@ public final class ServersListItem {
         private java.lang.@org.jspecify.annotations.Nullable String agentVersion;
         private java.time.@org.jspecify.annotations.Nullable Instant alarmSnoozedUntil;
         private java.time.@org.jspecify.annotations.Nullable Instant archivedAt;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServersListItemAttention attention;
         private java.lang.@org.jspecify.annotations.Nullable String connectivityState;
         private java.lang.@org.jspecify.annotations.Nullable String consoleUrl;
         private java.lang.@org.jspecify.annotations.Nullable String healthStatus;
@@ -296,6 +306,11 @@ public final class ServersListItem {
 
         public Builder archivedAt(java.time.@org.jspecify.annotations.Nullable Instant v) {
             this.archivedAt = v;
+            return this;
+        }
+
+        public Builder attention(com.watchtower15.api.models.ServersListItemAttention v) {
+            this.attention = v;
             return this;
         }
 

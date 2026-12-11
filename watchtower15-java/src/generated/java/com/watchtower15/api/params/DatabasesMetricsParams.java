@@ -26,7 +26,7 @@ public final class DatabasesMetricsParams implements com.watchtower15.internal.O
         return java.util.Optional.ofNullable(period.valueOrNull());
     }
 
-    /** <code>cloud</code> reads the cloud provider's series of the database's host (for a database that runs on a cloud service); omit it for the database's own series. */
+    /** <code>cloud</code> reads the cloud provider's series of the database's host (for a database that runs on a cloud service); <code>pool_databases</code> reads an Azure elastic pool's per-database series, one per pool database, told apart by <code>labels.database_key</code> (an empty <code>series</code> on any other database); omit it for the database's own series. */
     public java.util.Optional<com.watchtower15.api.models.Set> set() {
         return java.util.Optional.ofNullable(set.valueOrNull());
     }
@@ -121,7 +121,7 @@ public final class DatabasesMetricsParams implements com.watchtower15.internal.O
             return this;
         }
 
-        /** <code>cloud</code> reads the cloud provider's series of the database's host (for a database that runs on a cloud service); omit it for the database's own series. */
+        /** <code>cloud</code> reads the cloud provider's series of the database's host (for a database that runs on a cloud service); <code>pool_databases</code> reads an Azure elastic pool's per-database series, one per pool database, told apart by <code>labels.database_key</code> (an empty <code>series</code> on any other database); omit it for the database's own series. */
         public Builder set(com.watchtower15.api.models.@org.jspecify.annotations.Nullable Set v) {
             this.set = com.watchtower15.internal.Slot.of(v);
             return this;

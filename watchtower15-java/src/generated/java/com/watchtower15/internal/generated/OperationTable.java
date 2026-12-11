@@ -5,7 +5,7 @@ package com.watchtower15.internal.generated;
 /** Each operation of the spec: its table row, and the spec's version. */
 public final class OperationTable {
     /** The version of the spec this SDK was generated from. */
-    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.aa0004a24452";
+    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.1d1708708b16";
 
     /** public.alarmChannels.create. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_ALARM_CHANNELS_CREATE = new com.watchtower15.internal.OperationSpec(
@@ -253,6 +253,12 @@ public final class OperationTable {
             java.util.List.of("database_uuid", "finding_uuid"), java.util.List.of(), java.util.List.of("reason"),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "dismissFinding");
+    /** public.databases.elasticPool. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_ELASTIC_POOL = new com.watchtower15.internal.OperationSpec(
+            "public.databases.elasticPool", "GET", "/databases/{database_uuid}/elastic-pool",
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of(),
+            false, "read", java.util.List.of("database.view"),
+            200, "data", "databases", "elasticPool");
     /** public.databases.failovers. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_FAILOVERS = new com.watchtower15.internal.OperationSpec(
             "public.databases.failovers", "GET", "/databases/{database_uuid}/failovers",
@@ -283,6 +289,12 @@ public final class OperationTable {
             java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of(),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "pause");
+    /** public.databases.providerPause. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_PROVIDER_PAUSE = new com.watchtower15.internal.OperationSpec(
+            "public.databases.providerPause", "GET", "/databases/{database_uuid}/provider-pause",
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of(),
+            false, "read", java.util.List.of("database.view"),
+            200, "data", "databases", "providerPause");
     /** public.databases.queries. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_QUERIES = new com.watchtower15.internal.OperationSpec(
             "public.databases.queries", "GET", "/databases/{database_uuid}/queries",
@@ -334,7 +346,7 @@ public final class OperationTable {
     /** public.databases.update. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_UPDATE = new com.watchtower15.internal.OperationSpec(
             "public.databases.update", "PUT", "/databases/{database_uuid}",
-            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "ca_source", "cloud_identity_ref", "cloud_resource_ref", "collectors", "connection_type", "credential_ref", "description", "endpoint_host", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "azure_elastic_pool", "azure_unit", "ca_source", "cloud_identity_ref", "cloud_resource_ref", "collectors", "connection_type", "credential_ref", "description", "endpoint_database", "endpoint_host", "endpoint_instance_name", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "update");
     /** public.databases.verify. */
@@ -814,7 +826,7 @@ public final class OperationTable {
     /** public.servers.list. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVERS_LIST = new com.watchtower15.internal.OperationSpec(
             "public.servers.list", "GET", "/servers",
-            java.util.List.of(), java.util.List.of("archived", "connectivity", "direction", "health", "include_total", "limit", "os_type", "page", "per_page", "search", "security_health", "sort", "status", "tag_uuids"), java.util.List.of(),
+            java.util.List.of(), java.util.List.of("archived", "attention", "connectivity", "direction", "health", "include_total", "limit", "os_type", "page", "per_page", "search", "security_health", "sort", "status", "tag_uuids", "untagged"), java.util.List.of(),
             true, "read", java.util.List.of("servers.view"),
             200, "page", "servers", "list");
     /** public.servers.metrics. */
@@ -871,6 +883,12 @@ public final class OperationTable {
             java.util.List.of("server_uuid"), java.util.List.of(), java.util.List.of(),
             false, "idempotent_write", java.util.List.of("security.edit"),
             202, "data", "servers", "recheckPosture");
+    /** public.servers.requestSecurityMatch. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVERS_REQUEST_SECURITY_MATCH = new com.watchtower15.internal.OperationSpec(
+            "public.servers.requestSecurityMatch", "POST", "/servers/{server_uuid}/security/match",
+            java.util.List.of("server_uuid"), java.util.List.of(), java.util.List.of(),
+            false, "idempotent_write", java.util.List.of("security.edit"),
+            202, "data", "servers", "requestSecurityMatch");
     /** public.servers.restoreSecurityFinding. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVERS_RESTORE_SECURITY_FINDING = new com.watchtower15.internal.OperationSpec(
             "public.servers.restoreSecurityFinding", "POST", "/servers/{server_uuid}/security-findings/{finding_uuid}/restore",
@@ -901,6 +919,12 @@ public final class OperationTable {
             java.util.List.of("server_uuid"), java.util.List.of("container_uuid", "include_total", "kev", "kind", "limit", "location", "package", "page", "per_page", "severity", "source", "status", "vulnerability_id"), java.util.List.of(),
             true, "read", java.util.List.of("security.view"),
             200, "page", "servers", "securityFindings");
+    /** public.servers.securityMatch. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVERS_SECURITY_MATCH = new com.watchtower15.internal.OperationSpec(
+            "public.servers.securityMatch", "GET", "/servers/{server_uuid}/security/match",
+            java.util.List.of("server_uuid"), java.util.List.of(), java.util.List.of(),
+            false, "read", java.util.List.of("servers.view"),
+            200, "data", "servers", "securityMatch");
     /** public.servers.setAlarmSnooze. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVERS_SET_ALARM_SNOOZE = new com.watchtower15.internal.OperationSpec(
             "public.servers.setAlarmSnooze", "PUT", "/servers/{server_uuid}/alarm-snooze",
@@ -1215,11 +1239,13 @@ public final class OperationTable {
             PUBLIC_DATABASES_CREATE,
             PUBLIC_DATABASES_DELETE,
             PUBLIC_DATABASES_DISMISS_FINDING,
+            PUBLIC_DATABASES_ELASTIC_POOL,
             PUBLIC_DATABASES_FAILOVERS,
             PUBLIC_DATABASES_FINDINGS,
             PUBLIC_DATABASES_LIST,
             PUBLIC_DATABASES_METRICS,
             PUBLIC_DATABASES_PAUSE,
+            PUBLIC_DATABASES_PROVIDER_PAUSE,
             PUBLIC_DATABASES_QUERIES,
             PUBLIC_DATABASES_REASSIGN,
             PUBLIC_DATABASES_REFRESH_SCHEMA,
@@ -1318,11 +1344,13 @@ public final class OperationTable {
             PUBLIC_SERVERS_REACTIVATE,
             PUBLIC_SERVERS_RECHECK_OS_UPDATES,
             PUBLIC_SERVERS_RECHECK_POSTURE,
+            PUBLIC_SERVERS_REQUEST_SECURITY_MATCH,
             PUBLIC_SERVERS_RESTORE_SECURITY_FINDING,
             PUBLIC_SERVERS_REVOKE,
             PUBLIC_SERVERS_ROTATE_TOKEN,
             PUBLIC_SERVERS_SECURITY_FINDING,
             PUBLIC_SERVERS_SECURITY_FINDINGS,
+            PUBLIC_SERVERS_SECURITY_MATCH,
             PUBLIC_SERVERS_SET_ALARM_SNOOZE,
             PUBLIC_SERVERS_SYSTEM_SERVICES,
             PUBLIC_SERVERS_UPDATE,

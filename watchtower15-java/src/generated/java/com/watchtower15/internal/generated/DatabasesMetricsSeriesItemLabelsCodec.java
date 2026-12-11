@@ -22,6 +22,13 @@ public final class DatabasesMetricsSeriesItemLabelsCodec implements com.watchtow
                         b.cpu(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     }
                     break;
+                case "database_key":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.databaseKey(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "device":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -67,25 +74,30 @@ public final class DatabasesMetricsSeriesItemLabelsCodec implements com.watchtow
             out.name("cpu");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
         }
-        java.util.Optional<java.lang.String> v1 = v.device();
+        java.util.Optional<java.lang.String> v1 = v.databaseKey();
         if (v1.isPresent()) {
-            out.name("device");
+            out.name("database_key");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        java.util.Optional<java.lang.String> v2 = v.interface_();
+        java.util.Optional<java.lang.String> v2 = v.device();
         if (v2.isPresent()) {
-            out.name("interface");
+            out.name("device");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        java.util.Optional<java.lang.String> v3 = v.mount();
+        java.util.Optional<java.lang.String> v3 = v.interface_();
         if (v3.isPresent()) {
-            out.name("mount");
+            out.name("interface");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        java.util.Optional<java.lang.String> v4 = v.state();
+        java.util.Optional<java.lang.String> v4 = v.mount();
         if (v4.isPresent()) {
-            out.name("state");
+            out.name("mount");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
+        }
+        java.util.Optional<java.lang.String> v5 = v.state();
+        if (v5.isPresent()) {
+            out.name("state");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

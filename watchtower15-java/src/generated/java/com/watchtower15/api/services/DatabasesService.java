@@ -148,6 +148,18 @@ public interface DatabasesService {
     }
 
     /**
+     * Returns the databases an Azure elastic pool holds, as the collector last read them: each database's key and state, and the CPU of the ten busiest at that read. A pool monitored as Counts only returns the number of databases in each state and no key. A database that is not an elastic pool, and a pool not read yet, return every field null.
+     *
+     * Needs the <code>database.view</code> scope.
+     */
+    com.watchtower15.api.models.DatabasesElasticPool elasticPool(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default com.watchtower15.api.models.DatabasesElasticPool elasticPool(java.lang.String databaseUuid) {
+        return elasticPool(databaseUuid, null);
+    }
+
+    /**
      * Lists the failovers detected on a database, newest first, one page at a time, over an optional time window; without a window every failover is listed. A server is identified by its uuid only. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
      *
      * Needs the <code>database.view</code> scope.
@@ -248,6 +260,18 @@ public interface DatabasesService {
     }
 
     /**
+     * Returns whether the database's cloud provider (AWS or Azure) has paused it, the kind of pause, when the database last started and last resumed from a pause, and the Azure serverless facts. This is the provider's pause, not the pause WatchTower15 applies with <code>POST /v1/databases/{database_uuid}/pause</code>; on a database WatchTower15 has paused nothing is collected, so every field is as last read and <code>azure.facts_at</code> shows its age.
+     *
+     * Needs the <code>database.view</code> scope.
+     */
+    com.watchtower15.api.models.DatabasesProviderPause providerPause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default com.watchtower15.api.models.DatabasesProviderPause providerPause(java.lang.String databaseUuid) {
+        return providerPause(databaseUuid, null);
+    }
+
+    /**
      * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
      *
      * Needs the <code>database.view</code> scope.
@@ -330,7 +354,7 @@ public interface DatabasesService {
     }
 
     /**
-     * Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. Object names are returned only when the database shows identifiers; the keys always tell objects apart. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+     * Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. A kind the database's engine never records answers an empty page. Object names are returned only when the database shows identifiers; the keys always tell objects apart. A PostgreSQL database's own markers (created, dropped, history stopped) carry the schema key of their database, never its name. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
      *
      * Needs the <code>database.view</code> scope.
      */
@@ -552,6 +576,18 @@ public interface DatabasesService {
         }
 
         /**
+         * Returns the databases an Azure elastic pool holds, as the collector last read them: each database's key and state, and the CPU of the ten busiest at that read. A pool monitored as Counts only returns the number of databases in each state and no key. A database that is not an elastic pool, and a pool not read yet, return every field null.
+         *
+         * Needs the <code>database.view</code> scope.
+         */
+        com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesElasticPool> elasticPool(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesElasticPool> elasticPool(java.lang.String databaseUuid) {
+            return elasticPool(databaseUuid, null);
+        }
+
+        /**
          * Lists the failovers detected on a database, newest first, one page at a time, over an optional time window; without a window every failover is listed. A server is identified by its uuid only. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
          *
          * Needs the <code>database.view</code> scope.
@@ -652,6 +688,18 @@ public interface DatabasesService {
         }
 
         /**
+         * Returns whether the database's cloud provider (AWS or Azure) has paused it, the kind of pause, when the database last started and last resumed from a pause, and the Azure serverless facts. This is the provider's pause, not the pause WatchTower15 applies with <code>POST /v1/databases/{database_uuid}/pause</code>; on a database WatchTower15 has paused nothing is collected, so every field is as last read and <code>azure.facts_at</code> shows its age.
+         *
+         * Needs the <code>database.view</code> scope.
+         */
+        com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesProviderPause> providerPause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesProviderPause> providerPause(java.lang.String databaseUuid) {
+            return providerPause(databaseUuid, null);
+        }
+
+        /**
          * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
          *
          * Needs the <code>database.view</code> scope.
@@ -734,7 +782,7 @@ public interface DatabasesService {
         }
 
         /**
-         * Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. Object names are returned only when the database shows identifiers; the keys always tell objects apart. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+         * Lists the changes detected in a database's schema, newest first, one page at a time. Filter by kind, action or schema, and by a time window; without a window every change is listed. A kind the database's engine never records answers an empty page. Object names are returned only when the database shows identifiers; the keys always tell objects apart. A PostgreSQL database's own markers (created, dropped, history stopped) carry the schema key of their database, never its name. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
          *
          * Needs the <code>database.view</code> scope.
          */

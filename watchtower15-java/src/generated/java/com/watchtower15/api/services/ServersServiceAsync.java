@@ -382,6 +382,18 @@ public interface ServersServiceAsync {
     }
 
     /**
+     * Asks the server's agent to read its packages now and matches them against today's vulnerability database as soon as a run can take them, so a patched server's findings are current within minutes instead of at tomorrow's daily run. The agent reads what the host's package manager left; it never runs it. The call returns at once with the request's block, and <code>servers.securityMatch</code> shows its progress in <code>request</code>: <code>reading</code>, <code>queued</code>, <code>matching</code>, then <code>done</code> or <code>unchanged</code> (the packages are already matched), or a failure. It is refused for a Windows server, a container, an agent that needs updating, an operating system matching does not cover, an inactive server, and when asked again within an hour for the same server; read <code>state</code> first to know.
+     *
+     * Needs the <code>security.edit</code> scope.
+     */
+    java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersRequestSecurityMatch> requestSecurityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersRequestSecurityMatch> requestSecurityMatch(java.lang.String serverUuid) {
+        return requestSecurityMatch(serverUuid, null);
+    }
+
+    /**
      * Lifts the dismissal of a finding so it counts again. Answers the finding after the change.
      *
      * Needs the <code>security.edit</code> scope.
@@ -453,6 +465,18 @@ public interface ServersServiceAsync {
     /** As above, with no params and no request options. */
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServersSecurityFindingsItem>> securityFindings(java.lang.String serverUuid) {
         return securityFindings(serverUuid, null, null);
+    }
+
+    /**
+     * Shows whether a match of the server's vulnerabilities can be requested now (<code>state</code>, <code>button</code>, <code>available_at</code>) and, while a request is open or has just ended, its progress in <code>request</code>: <code>reading</code>, <code>queued</code>, <code>matching</code>, then <code>done</code> or <code>unchanged</code>, or a failure with its <code>reason</code>. Read <code>poll_seconds</code> for how often to ask again while a request is open.
+     *
+     * Needs the <code>servers.view</code> scope.
+     */
+    java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersSecurityMatch> securityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServersSecurityMatch> securityMatch(java.lang.String serverUuid) {
+        return securityMatch(serverUuid, null);
     }
 
     /**
@@ -978,6 +1002,18 @@ public interface ServersServiceAsync {
         }
 
         /**
+         * Asks the server's agent to read its packages now and matches them against today's vulnerability database as soon as a run can take them, so a patched server's findings are current within minutes instead of at tomorrow's daily run. The agent reads what the host's package manager left; it never runs it. The call returns at once with the request's block, and <code>servers.securityMatch</code> shows its progress in <code>request</code>: <code>reading</code>, <code>queued</code>, <code>matching</code>, then <code>done</code> or <code>unchanged</code> (the packages are already matched), or a failure. It is refused for a Windows server, a container, an agent that needs updating, an operating system matching does not cover, an inactive server, and when asked again within an hour for the same server; read <code>state</code> first to know.
+         *
+         * Needs the <code>security.edit</code> scope.
+         */
+        java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRequestSecurityMatch>> requestSecurityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersRequestSecurityMatch>> requestSecurityMatch(java.lang.String serverUuid) {
+            return requestSecurityMatch(serverUuid, null);
+        }
+
+        /**
          * Lifts the dismissal of a finding so it counts again. Answers the finding after the change.
          *
          * Needs the <code>security.edit</code> scope.
@@ -1049,6 +1085,18 @@ public interface ServersServiceAsync {
         /** As above, with no params and no request options. */
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServersSecurityFindingsItem>>> securityFindings(java.lang.String serverUuid) {
             return securityFindings(serverUuid, null, null);
+        }
+
+        /**
+         * Shows whether a match of the server's vulnerabilities can be requested now (<code>state</code>, <code>button</code>, <code>available_at</code>) and, while a request is open or has just ended, its progress in <code>request</code>: <code>reading</code>, <code>queued</code>, <code>matching</code>, then <code>done</code> or <code>unchanged</code>, or a failure with its <code>reason</code>. Read <code>poll_seconds</code> for how often to ask again while a request is open.
+         *
+         * Needs the <code>servers.view</code> scope.
+         */
+        java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersSecurityMatch>> securityMatch(java.lang.String serverUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServersSecurityMatch>> securityMatch(java.lang.String serverUuid) {
+            return securityMatch(serverUuid, null);
         }
 
         /**
