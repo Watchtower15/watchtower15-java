@@ -33,7 +33,7 @@ public final class DatabasesStorage {
         return ceiling;
     }
 
-    /** Days until the storage is full. */
+    /** Days until the storage is full. On SQL Server it is the binding constraint's: the soonest of a host volume, a file group with a maximum size and a database's size limit. */
     public java.util.Optional<java.lang.Long> daysToFull() {
         return java.util.Optional.ofNullable(daysToFull);
     }

@@ -27,7 +27,7 @@ public final class DatabasesRefreshSchemaStorage {
         return java.util.Optional.ofNullable(ceilingGib);
     }
 
-    /** The forecast number of days until the storage is full; null when it cannot be forecast. */
+    /** The forecast number of days until the storage is full; null when it cannot be forecast. On SQL Server it is the binding constraint's: the soonest of a host volume, a file group with a maximum size and a database's size limit. */
     public java.util.Optional<java.lang.Long> daysToFull() {
         return java.util.Optional.ofNullable(daysToFull);
     }

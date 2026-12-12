@@ -15,6 +15,8 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
     public static final DatabasesSchemaChangesKind ROUTINE = new DatabasesSchemaChangesKind("routine");
     /** <code>sequence</code>. */
     public static final DatabasesSchemaChangesKind SEQUENCE = new DatabasesSchemaChangesKind("sequence");
+    /** <code>synonym</code>. */
+    public static final DatabasesSchemaChangesKind SYNONYM = new DatabasesSchemaChangesKind("synonym");
     /** <code>table</code>. */
     public static final DatabasesSchemaChangesKind TABLE = new DatabasesSchemaChangesKind("table");
     /** <code>trigger</code>. */
@@ -45,6 +47,8 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
                 return ROUTINE;
             case "sequence":
                 return SEQUENCE;
+            case "synonym":
+                return SYNONYM;
             case "table":
                 return TABLE;
             case "trigger":
@@ -79,6 +83,8 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
                 return Known.ROUTINE;
             case "sequence":
                 return Known.SEQUENCE;
+            case "synonym":
+                return Known.SYNONYM;
             case "table":
                 return Known.TABLE;
             case "trigger":
@@ -115,6 +121,7 @@ public final class DatabasesSchemaChangesKind implements com.watchtower15.intern
         POLICY,
         ROUTINE,
         SEQUENCE,
+        SYNONYM,
         TABLE,
         TRIGGER,
         TYPE,

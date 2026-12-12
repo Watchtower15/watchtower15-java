@@ -19,7 +19,7 @@ public final class DatabasesStorageCeiling {
         return java.util.Optional.ofNullable(bytes);
     }
 
-    /** One of <code>volume</code>, <code>manual</code>, <code>reported</code>, <code>none</code>. */
+    /** One of <code>volume</code>, <code>manual</code>, <code>reported</code>, <code>engine</code>, <code>none</code>. */
     public java.util.Optional<java.lang.String> source() {
         return java.util.Optional.ofNullable(source);
     }

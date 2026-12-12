@@ -5,7 +5,7 @@ package com.watchtower15.internal.generated;
 /** Each operation of the spec: its table row, and the spec's version. */
 public final class OperationTable {
     /** The version of the spec this SDK was generated from. */
-    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.1d1708708b16";
+    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.3dafabeed710";
 
     /** public.alarmChannels.create. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_ALARM_CHANNELS_CREATE = new com.watchtower15.internal.OperationSpec(
