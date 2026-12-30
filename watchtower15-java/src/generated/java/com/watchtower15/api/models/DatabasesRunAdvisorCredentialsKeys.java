@@ -6,6 +6,7 @@ package com.watchtower15.api.models;
 public final class DatabasesRunAdvisorCredentialsKeys {
     private final java.lang.@org.jspecify.annotations.Nullable String keytab;
     private final java.lang.@org.jspecify.annotations.Nullable String password;
+    private final java.lang.@org.jspecify.annotations.Nullable String providerApiKey;
     private final java.lang.String redactionKey;
     private final java.lang.@org.jspecify.annotations.Nullable String user;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
@@ -13,6 +14,7 @@ public final class DatabasesRunAdvisorCredentialsKeys {
     private DatabasesRunAdvisorCredentialsKeys(Builder b) {
         this.keytab = b.keytab;
         this.password = b.password;
+        this.providerApiKey = b.providerApiKey;
         this.redactionKey = com.watchtower15.internal.Require.field(b.redactionKey, "redaction_key");
         this.user = b.user;
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
@@ -26,6 +28,11 @@ public final class DatabasesRunAdvisorCredentialsKeys {
     /** The name of the JSON key inside the secret that holds the password: a key name, never the password. */
     public java.util.Optional<java.lang.String> password() {
         return java.util.Optional.ofNullable(password);
+    }
+
+    /** On a database whose provider takes a provider API key (Neon): the name of the JSON key inside the secret that holds it, a key name, never the key. Optional; null when none is set. */
+    public java.util.Optional<java.lang.String> providerApiKey() {
+        return java.util.Optional.ofNullable(providerApiKey);
     }
 
     /** The name of the JSON key inside the secret that holds the redaction key. */
@@ -58,6 +65,7 @@ public final class DatabasesRunAdvisorCredentialsKeys {
         Builder b = new Builder();
         b.keytab = keytab;
         b.password = password;
+        b.providerApiKey = providerApiKey;
         b.redactionKey = redactionKey;
         b.user = user;
         b.additionalProperties.putAll(additionalProperties);
@@ -75,6 +83,7 @@ public final class DatabasesRunAdvisorCredentialsKeys {
         DatabasesRunAdvisorCredentialsKeys o = (DatabasesRunAdvisorCredentialsKeys) other;
         return java.util.Objects.equals(keytab, o.keytab)
                 && java.util.Objects.equals(password, o.password)
+                && java.util.Objects.equals(providerApiKey, o.providerApiKey)
                 && java.util.Objects.equals(redactionKey, o.redactionKey)
                 && java.util.Objects.equals(user, o.user)
                 && additionalProperties.equals(o.additionalProperties);
@@ -82,18 +91,19 @@ public final class DatabasesRunAdvisorCredentialsKeys {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(keytab, password, redactionKey, user, additionalProperties);
+        return java.util.Objects.hash(keytab, password, providerApiKey, redactionKey, user, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesRunAdvisorCredentialsKeys{" + "keytab=" + keytab + ", password=" + password + ", redaction_key=" + redactionKey + ", user=" + user + "}";
+        return "DatabasesRunAdvisorCredentialsKeys{" + "keytab=" + keytab + ", password=" + password + ", provider_api_key=" + providerApiKey + ", redaction_key=" + redactionKey + ", user=" + user + "}";
     }
 
     /** Builds a DatabasesRunAdvisorCredentialsKeys. */
     public static final class Builder {
         private java.lang.@org.jspecify.annotations.Nullable String keytab;
         private java.lang.@org.jspecify.annotations.Nullable String password;
+        private java.lang.@org.jspecify.annotations.Nullable String providerApiKey;
         private java.lang.@org.jspecify.annotations.Nullable String redactionKey;
         private java.lang.@org.jspecify.annotations.Nullable String user;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
@@ -107,6 +117,11 @@ public final class DatabasesRunAdvisorCredentialsKeys {
 
         public Builder password(java.lang.String v) {
             this.password = v;
+            return this;
+        }
+
+        public Builder providerApiKey(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.providerApiKey = v;
             return this;
         }
 

@@ -5,6 +5,7 @@ package com.watchtower15.api.models;
 /** The top statements of the window, the other statements and the totals. */
 public final class DatabasesQueries {
     private final java.lang.Boolean available;
+    private final java.lang.String engine;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesQueriesOther other;
     private final java.lang.@org.jspecify.annotations.Nullable String reason;
     private final java.util.List<com.watchtower15.api.models.DatabasesQueriesStatementsItem> statements;
@@ -14,6 +15,7 @@ public final class DatabasesQueries {
 
     private DatabasesQueries(Builder b) {
         this.available = com.watchtower15.internal.Require.field(b.available, "available");
+        this.engine = com.watchtower15.internal.Require.field(b.engine, "engine");
         this.other = b.other;
         this.reason = b.reason;
         this.statements = com.watchtower15.internal.Require.field(b.statements, "statements");
@@ -25,6 +27,11 @@ public final class DatabasesQueries {
     /** Whether the database keeps per-statement data: false for a counts-only database. */
     public boolean available() {
         return available == null ? false : available;
+    }
+
+    /** The engine of the database, which tells which counters carry values: <code>mysql</code>, <code>postgresql</code> or <code>sqlserver</code>. */
+    public java.lang.String engine() {
+        return engine;
     }
 
     /** All the other statements: the window's totals less the rows shown; null for a counts-only database. */
@@ -71,6 +78,7 @@ public final class DatabasesQueries {
     public Builder toBuilder() {
         Builder b = new Builder();
         b.available = available;
+        b.engine = engine;
         b.other = other;
         b.reason = reason;
         b.statements = statements;
@@ -90,6 +98,7 @@ public final class DatabasesQueries {
         }
         DatabasesQueries o = (DatabasesQueries) other;
         return java.util.Objects.equals(available, o.available)
+                && java.util.Objects.equals(engine, o.engine)
                 && java.util.Objects.equals(other, o.other)
                 && java.util.Objects.equals(reason, o.reason)
                 && java.util.Objects.equals(statements, o.statements)
@@ -100,17 +109,18 @@ public final class DatabasesQueries {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(available, other, reason, statements, totals, window, additionalProperties);
+        return java.util.Objects.hash(available, engine, other, reason, statements, totals, window, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesQueries{" + "available=" + available + ", other=" + other + ", reason=" + reason + ", statements=" + statements + ", totals=" + totals + ", window=" + window + "}";
+        return "DatabasesQueries{" + "available=" + available + ", engine=" + engine + ", other=" + other + ", reason=" + reason + ", statements=" + statements + ", totals=" + totals + ", window=" + window + "}";
     }
 
     /** Builds a DatabasesQueries. */
     public static final class Builder {
         private java.lang.@org.jspecify.annotations.Nullable Boolean available;
+        private java.lang.@org.jspecify.annotations.Nullable String engine;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesQueriesOther other;
         private java.lang.@org.jspecify.annotations.Nullable String reason;
         private java.util.@org.jspecify.annotations.Nullable List<com.watchtower15.api.models.DatabasesQueriesStatementsItem> statements;
@@ -122,6 +132,11 @@ public final class DatabasesQueries {
 
         public Builder available(boolean v) {
             this.available = v;
+            return this;
+        }
+
+        public Builder engine(java.lang.String v) {
+            this.engine = v;
             return this;
         }
 

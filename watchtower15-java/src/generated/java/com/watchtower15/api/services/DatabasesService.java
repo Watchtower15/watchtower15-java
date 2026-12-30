@@ -248,6 +248,18 @@ public interface DatabasesService {
     }
 
     /**
+     * Returns whether a database's point-in-time recovery is covered: its availability, the remedy code and reason when it is not, the latest restorable time and when it was read, how far behind it is, the backup retention in days and whether the time is the cluster's. The recovery is null for a database whose engine has no such card. No identifier, endpoint or other operations data is returned.
+     *
+     * Needs the <code>database.view</code> scope.
+     */
+    com.watchtower15.api.models.DatabasesOperations operations(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default com.watchtower15.api.models.DatabasesOperations operations(java.lang.String databaseUuid) {
+        return operations(databaseUuid, null);
+    }
+
+    /**
      * Pauses a database: nothing is collected, no alarm evaluates and nothing is billed until it is resumed, and its setup is kept. Refused for a draft and for a database that is already paused. Answers the database as <code>databases.view</code> does.
      *
      * Needs the <code>database.edit</code> scope.
@@ -272,7 +284,7 @@ public interface DatabasesService {
     }
 
     /**
-     * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
+     * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window, and the <code>engine</code> of the database: the launched fields keep their names for every engine (an engine's own counter fills the ones that fit and the rest are 0), and the counters an engine adds are integers where it has them and null elsewhere. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
      *
      * Needs the <code>database.view</code> scope.
      */
@@ -676,6 +688,18 @@ public interface DatabasesService {
         }
 
         /**
+         * Returns whether a database's point-in-time recovery is covered: its availability, the remedy code and reason when it is not, the latest restorable time and when it was read, how far behind it is, the backup retention in days and whether the time is the cluster's. The recovery is null for a database whose engine has no such card. No identifier, endpoint or other operations data is returned.
+         *
+         * Needs the <code>database.view</code> scope.
+         */
+        com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesOperations> operations(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesOperations> operations(java.lang.String databaseUuid) {
+            return operations(databaseUuid, null);
+        }
+
+        /**
          * Pauses a database: nothing is collected, no alarm evaluates and nothing is billed until it is resumed, and its setup is kept. Refused for a draft and for a database that is already paused. Answers the database as <code>databases.view</code> does.
          *
          * Needs the <code>database.edit</code> scope.
@@ -700,7 +724,7 @@ public interface DatabasesService {
         }
 
         /**
-         * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
+         * Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window, and the <code>engine</code> of the database: the launched fields keep their names for every engine (an engine's own counter fills the ones that fit and the rest are 0), and the counters an engine adds are integers where it has them and null elsewhere. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers.
          *
          * Needs the <code>database.view</code> scope.
          */

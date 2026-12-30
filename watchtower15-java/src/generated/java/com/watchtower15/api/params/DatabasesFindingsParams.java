@@ -24,7 +24,7 @@ public final class DatabasesFindingsParams implements com.watchtower15.internal.
         this.status = b.status;
     }
 
-    /** Only findings of rules in this group: <code>config</code>, <code>schema</code>, <code>workload</code> or <code>hardening</code>. */
+    /** Only findings of rules in this group: <code>configuration</code>, <code>durability</code>, <code>maintenance</code>, <code>databases</code>, <code>operations</code>, <code>schema</code>, <code>workload</code>, <code>hardening</code> or <code>lifecycle</code>. */
     public java.util.Optional<com.watchtower15.api.models.Group> group() {
         return java.util.Optional.ofNullable(group.valueOrNull());
     }
@@ -166,7 +166,7 @@ public final class DatabasesFindingsParams implements com.watchtower15.internal.
 
         private Builder() {}
 
-        /** Only findings of rules in this group: <code>config</code>, <code>schema</code>, <code>workload</code> or <code>hardening</code>. */
+        /** Only findings of rules in this group: <code>configuration</code>, <code>durability</code>, <code>maintenance</code>, <code>databases</code>, <code>operations</code>, <code>schema</code>, <code>workload</code>, <code>hardening</code> or <code>lifecycle</code>. */
         public Builder group(com.watchtower15.api.models.@org.jspecify.annotations.Nullable Group v) {
             this.group = com.watchtower15.internal.Slot.of(v);
             return this;

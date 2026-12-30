@@ -53,6 +53,13 @@ public final class DatabasesRefreshSchemaCredentialsCodec implements com.watchto
                         b.passwordParameter(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     }
                     break;
+                case "provider_api_key_parameter":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.providerApiKeyParameter(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "realm":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -130,30 +137,35 @@ public final class DatabasesRefreshSchemaCredentialsCodec implements com.watchto
             out.name("password_parameter");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
         }
-        java.util.Optional<java.lang.String> v6 = v.realm();
+        java.util.Optional<java.lang.String> v6 = v.providerApiKeyParameter();
         if (v6.isPresent()) {
-            out.name("realm");
+            out.name("provider_api_key_parameter");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v6.get());
         }
-        java.util.Optional<java.lang.String> v7 = v.redactionKeyParameter();
+        java.util.Optional<java.lang.String> v7 = v.realm();
         if (v7.isPresent()) {
-            out.name("redaction_key_parameter");
+            out.name("realm");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
         }
-        java.util.Optional<java.lang.String> v8 = v.secret();
+        java.util.Optional<java.lang.String> v8 = v.redactionKeyParameter();
         if (v8.isPresent()) {
-            out.name("secret");
+            out.name("redaction_key_parameter");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        java.util.Optional<java.lang.String> v9 = v.spn();
+        java.util.Optional<java.lang.String> v9 = v.secret();
         if (v9.isPresent()) {
-            out.name("spn");
+            out.name("secret");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
         }
-        java.util.Optional<java.lang.String> v10 = v.user();
+        java.util.Optional<java.lang.String> v10 = v.spn();
         if (v10.isPresent()) {
-            out.name("user");
+            out.name("spn");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
+        }
+        java.util.Optional<java.lang.String> v11 = v.user();
+        if (v11.isPresent()) {
+            out.name("user");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v11.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

@@ -102,7 +102,7 @@ public interface ServicesServiceAsync {
     }
 
     /**
-     * Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+     * Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. With <code>with_figures</code> each row also has the service's uptime, run time, collectors' pass rates and what needs attention over a time window (one day by default, at most the last 30 days), and <code>meta</code> counts the services by section; that form fails with a 503 when the metric store does not answer. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
      *
      * Needs the <code>services.view</code> scope.
      */
@@ -121,6 +121,28 @@ public interface ServicesServiceAsync {
     /** As above, with no params and no request options. */
     default java.util.concurrent.CompletableFuture<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServicesListItem>> list() {
         return list(null, null);
+    }
+
+    /**
+     * Returns how a service's runs went over a time window: how many ran and passed, the 95th percentile of their duration, the same as <code>[t, value]</code> series with <code>t</code> in epoch milliseconds, and each step's runs, failures and duration. The window defaults to one day and is at most 31 days. A window that starts more than 30 days ago is read from the hourly rollup, which keeps the average duration and not the 95th percentile, and its steps cover the last 30 days only (<code>steps_from</code>). Fails with a 503 when the metric store does not answer.
+     *
+     * Needs the <code>services.view</code> scope.
+     */
+    java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServicesMetrics> metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+    /** As above, with no request options. */
+    default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServicesMetrics> metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params) {
+        return metrics(serviceUuid, params, null);
+    }
+
+    /** As above, with no params. */
+    default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServicesMetrics> metrics(java.lang.String serviceUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return metrics(serviceUuid, null, options);
+    }
+
+    /** As above, with no params and no request options. */
+    default java.util.concurrent.CompletableFuture<com.watchtower15.api.models.ServicesMetrics> metrics(java.lang.String serviceUuid) {
+        return metrics(serviceUuid, null, null);
     }
 
     /**
@@ -444,7 +466,7 @@ public interface ServicesServiceAsync {
         }
 
         /**
-         * Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
+         * Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. With <code>with_figures</code> each row also has the service's uptime, run time, collectors' pass rates and what needs attention over a time window (one day by default, at most the last 30 days), and <code>meta</code> counts the services by section; that form fails with a 503 when the metric store does not answer. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>.
          *
          * Needs the <code>services.view</code> scope.
          */
@@ -463,6 +485,28 @@ public interface ServicesServiceAsync {
         /** As above, with no params and no request options. */
         default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.AsyncPage<com.watchtower15.api.models.ServicesListItem>>> list() {
             return list(null, null);
+        }
+
+        /**
+         * Returns how a service's runs went over a time window: how many ran and passed, the 95th percentile of their duration, the same as <code>[t, value]</code> series with <code>t</code> in epoch milliseconds, and each step's runs, failures and duration. The window defaults to one day and is at most 31 days. A window that starts more than 30 days ago is read from the hourly rollup, which keeps the average duration and not the 95th percentile, and its steps cover the last 30 days only (<code>steps_from</code>). Fails with a 503 when the metric store does not answer.
+         *
+         * Needs the <code>services.view</code> scope.
+         */
+        java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesMetrics>> metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options);
+
+        /** As above, with no request options. */
+        default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesMetrics>> metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params) {
+            return metrics(serviceUuid, params, null);
+        }
+
+        /** As above, with no params. */
+        default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesMetrics>> metrics(java.lang.String serviceUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return metrics(serviceUuid, null, options);
+        }
+
+        /** As above, with no params and no request options. */
+        default java.util.concurrent.CompletableFuture<com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesMetrics>> metrics(java.lang.String serviceUuid) {
+            return metrics(serviceUuid, null, null);
         }
 
         /**

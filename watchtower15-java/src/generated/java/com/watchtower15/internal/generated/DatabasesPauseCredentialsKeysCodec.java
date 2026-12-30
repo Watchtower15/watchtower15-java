@@ -29,6 +29,13 @@ public final class DatabasesPauseCredentialsKeysCodec implements com.watchtower1
                         b.password(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     }
                     break;
+                case "provider_api_key":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.providerApiKey(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "redaction_key":
                     b.redactionKey(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     break;
@@ -61,15 +68,20 @@ public final class DatabasesPauseCredentialsKeysCodec implements com.watchtower1
             out.name("password");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
         }
-        java.lang.String v2 = v.redactionKey();
-        if (v2 != null) {
-            out.name("redaction_key");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+        java.util.Optional<java.lang.String> v2 = v.providerApiKey();
+        if (v2.isPresent()) {
+            out.name("provider_api_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
         }
-        java.util.Optional<java.lang.String> v3 = v.user();
-        if (v3.isPresent()) {
+        java.lang.String v3 = v.redactionKey();
+        if (v3 != null) {
+            out.name("redaction_key");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        }
+        java.util.Optional<java.lang.String> v4 = v.user();
+        if (v4.isPresent()) {
             out.name("user");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

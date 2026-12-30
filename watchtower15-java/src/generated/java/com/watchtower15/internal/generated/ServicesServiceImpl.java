@@ -58,6 +58,11 @@ public final class ServicesServiceImpl implements com.watchtower15.api.services.
     }
 
     @Override
+    public com.watchtower15.api.models.ServicesMetrics metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_METRICS, new java.lang.String[] {serviceUuid}, params, com.watchtower15.internal.generated.ServicesMetricsCodec.INSTANCE, options);
+    }
+
+    @Override
     public com.watchtower15.api.models.ServicesParameterTestResult parameterTestResult(java.lang.String serviceUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_PARAMETER_TEST_RESULT, new java.lang.String[] {serviceUuid}, null, com.watchtower15.internal.generated.ServicesParameterTestResultCodec.INSTANCE, options);
     }
@@ -187,6 +192,11 @@ public final class ServicesServiceImpl implements com.watchtower15.api.services.
         @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.Page<com.watchtower15.api.models.ServicesListItem>> list(com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesListParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.pageRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_LIST, new java.lang.String[] {}, params, com.watchtower15.internal.generated.ServicesListItemCodec.INSTANCE, options);
+        }
+
+        @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.ServicesMetrics> metrics(java.lang.String serviceUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable ServicesMetricsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_SERVICES_METRICS, new java.lang.String[] {serviceUuid}, params, com.watchtower15.internal.generated.ServicesMetricsCodec.INSTANCE, options);
         }
 
         @Override

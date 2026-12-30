@@ -39,6 +39,13 @@ public final class DatabasesUpdateCodec implements com.watchtower15.internal.jso
                 case "collector_pool":
                     b.collectorPool(com.watchtower15.internal.generated.DatabasesUpdateCollectorPoolCodec.INSTANCE.read(in));
                     break;
+                case "connection_database":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.connectionDatabase(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "connection_type":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -75,6 +82,13 @@ public final class DatabasesUpdateCodec implements com.watchtower15.internal.jso
                         in.nextNull();
                     } else {
                         b.engineFlavour(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
+                case "engine_support":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.engineSupport(com.watchtower15.internal.generated.DatabasesUpdateEngineSupportCodec.INSTANCE.read(in));
                     }
                     break;
                 case "engine_version":
@@ -195,122 +209,132 @@ public final class DatabasesUpdateCodec implements com.watchtower15.internal.jso
             out.name("collector_pool");
             com.watchtower15.internal.generated.DatabasesUpdateCollectorPoolCodec.INSTANCE.write(out, v3);
         }
-        java.util.Optional<java.lang.String> v4 = v.connectionType();
+        java.util.Optional<java.lang.String> v4 = v.connectionDatabase();
         if (v4.isPresent()) {
-            out.name("connection_type");
+            out.name("connection_database");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
         }
-        java.lang.String v5 = v.consoleUrl();
-        if (v5 != null) {
+        java.util.Optional<java.lang.String> v5 = v.connectionType();
+        if (v5.isPresent()) {
+            out.name("connection_type");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
+        }
+        java.lang.String v6 = v.consoleUrl();
+        if (v6 != null) {
             out.name("console_url");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
         }
-        java.util.Optional<com.watchtower15.api.models.DatabasesUpdateCredentials> v6 = v.credentials();
-        if (v6.isPresent()) {
-            out.name("credentials");
-            com.watchtower15.internal.generated.DatabasesUpdateCredentialsCodec.INSTANCE.write(out, v6.get());
-        }
-        java.util.Optional<java.lang.String> v7 = v.description();
+        java.util.Optional<com.watchtower15.api.models.DatabasesUpdateCredentials> v7 = v.credentials();
         if (v7.isPresent()) {
-            out.name("description");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
+            out.name("credentials");
+            com.watchtower15.internal.generated.DatabasesUpdateCredentialsCodec.INSTANCE.write(out, v7.get());
         }
-        java.util.Optional<java.lang.String> v8 = v.engine();
+        java.util.Optional<java.lang.String> v8 = v.description();
         if (v8.isPresent()) {
-            out.name("engine");
+            out.name("description");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v8.get());
         }
-        java.util.Optional<java.lang.String> v9 = v.engineFlavour();
+        java.util.Optional<java.lang.String> v9 = v.engine();
         if (v9.isPresent()) {
-            out.name("engine_flavour");
+            out.name("engine");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v9.get());
         }
-        java.util.Optional<java.lang.String> v10 = v.engineVersion();
+        java.util.Optional<java.lang.String> v10 = v.engineFlavour();
         if (v10.isPresent()) {
-            out.name("engine_version");
+            out.name("engine_flavour");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v10.get());
         }
-        java.lang.String v11 = v.healthStatus();
-        if (v11 != null) {
-            out.name("health_status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v11);
+        java.util.Optional<com.watchtower15.api.models.DatabasesUpdateEngineSupport> v11 = v.engineSupport();
+        if (v11.isPresent()) {
+            out.name("engine_support");
+            com.watchtower15.internal.generated.DatabasesUpdateEngineSupportCodec.INSTANCE.write(out, v11.get());
         }
-        java.util.Optional<java.time.Instant> v12 = v.lastReceivedAt();
+        java.util.Optional<java.lang.String> v12 = v.engineVersion();
         if (v12.isPresent()) {
+            out.name("engine_version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v12.get());
+        }
+        java.lang.String v13 = v.healthStatus();
+        if (v13 != null) {
+            out.name("health_status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v13);
+        }
+        java.util.Optional<java.time.Instant> v14 = v.lastReceivedAt();
+        if (v14.isPresent()) {
             out.name("last_received_at");
-            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v12.get());
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v14.get());
         }
-        java.util.Optional<java.util.Map<java.lang.String, java.lang.Boolean>> v13 = v.layersAvailable();
-        if (v13.isPresent()) {
+        java.util.Optional<java.util.Map<java.lang.String, java.lang.Boolean>> v15 = v.layersAvailable();
+        if (v15.isPresent()) {
             out.name("layers_available");
-            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.BOOLEAN).write(out, v13.get());
+            com.watchtower15.internal.json.Codecs.map(com.watchtower15.internal.json.Codecs.BOOLEAN).write(out, v15.get());
         }
-        java.lang.String v14 = v.name();
-        if (v14 != null) {
+        java.lang.String v16 = v.name();
+        if (v16 != null) {
             out.name("name");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v14);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
         }
         out.name("over_privileged");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.overPrivileged());
-        java.lang.String v16 = v.privacyMode();
-        if (v16 != null) {
+        java.lang.String v18 = v.privacyMode();
+        if (v18 != null) {
             out.name("privacy_mode");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v16);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v18);
         }
-        java.util.Optional<java.lang.String> v17 = v.provider();
-        if (v17.isPresent()) {
-            out.name("provider");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v17.get());
-        }
-        java.util.Optional<java.lang.String> v18 = v.providerEdition();
-        if (v18.isPresent()) {
-            out.name("provider_edition");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v18.get());
-        }
-        java.util.Optional<java.lang.String> v19 = v.referenceKeyFingerprint();
+        java.util.Optional<java.lang.String> v19 = v.provider();
         if (v19.isPresent()) {
-            out.name("reference_key_fingerprint");
+            out.name("provider");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v19.get());
         }
-        java.util.List<java.lang.String> v20 = v.reportedKeyFingerprints();
-        if (v20 != null) {
-            out.name("reported_key_fingerprints");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v20);
+        java.util.Optional<java.lang.String> v20 = v.providerEdition();
+        if (v20.isPresent()) {
+            out.name("provider_edition");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v20.get());
         }
-        com.watchtower15.api.models.DatabasesUpdateSchema v21 = v.schema();
-        if (v21 != null) {
-            out.name("schema");
-            com.watchtower15.internal.generated.DatabasesUpdateSchemaCodec.INSTANCE.write(out, v21);
+        java.util.Optional<java.lang.String> v21 = v.referenceKeyFingerprint();
+        if (v21.isPresent()) {
+            out.name("reference_key_fingerprint");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v21.get());
         }
-        java.lang.String v22 = v.status();
+        java.util.List<java.lang.String> v22 = v.reportedKeyFingerprints();
         if (v22 != null) {
-            out.name("status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v22);
+            out.name("reported_key_fingerprints");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v22);
         }
-        java.util.Optional<java.lang.String> v23 = v.statusReason();
-        if (v23.isPresent()) {
-            out.name("status_reason");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v23.get());
+        com.watchtower15.api.models.DatabasesUpdateSchema v23 = v.schema();
+        if (v23 != null) {
+            out.name("schema");
+            com.watchtower15.internal.generated.DatabasesUpdateSchemaCodec.INSTANCE.write(out, v23);
         }
-        com.watchtower15.api.models.DatabasesUpdateStorage v24 = v.storage();
+        java.lang.String v24 = v.status();
         if (v24 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v24);
+        }
+        java.util.Optional<java.lang.String> v25 = v.statusReason();
+        if (v25.isPresent()) {
+            out.name("status_reason");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v25.get());
+        }
+        com.watchtower15.api.models.DatabasesUpdateStorage v26 = v.storage();
+        if (v26 != null) {
             out.name("storage");
-            com.watchtower15.internal.generated.DatabasesUpdateStorageCodec.INSTANCE.write(out, v24);
+            com.watchtower15.internal.generated.DatabasesUpdateStorageCodec.INSTANCE.write(out, v26);
         }
-        java.util.List<com.watchtower15.api.models.DatabasesUpdateTagsItem> v25 = v.tags();
-        if (v25 != null) {
-            out.name("tags");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesUpdateTagsItemCodec.INSTANCE).write(out, v25);
-        }
-        java.util.Optional<java.lang.String> v26 = v.tlsMode();
-        if (v26.isPresent()) {
-            out.name("tls_mode");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v26.get());
-        }
-        java.lang.String v27 = v.uuid();
+        java.util.List<com.watchtower15.api.models.DatabasesUpdateTagsItem> v27 = v.tags();
         if (v27 != null) {
+            out.name("tags");
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesUpdateTagsItemCodec.INSTANCE).write(out, v27);
+        }
+        java.util.Optional<java.lang.String> v28 = v.tlsMode();
+        if (v28.isPresent()) {
+            out.name("tls_mode");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v28.get());
+        }
+        java.lang.String v29 = v.uuid();
+        if (v29 != null) {
             out.name("uuid");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v27);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v29);
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

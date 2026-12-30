@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.models;
 
-/** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
+/** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code>, <code>aws_iam</code> and <code>gcp_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>, each of the last two with an optional provider API key reference on a database whose provider takes one, either sent back as null or left out; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
 public final class DatabasesResumeCredentials {
     private final java.lang.@org.jspecify.annotations.Nullable String domain;
     private final java.util.@org.jspecify.annotations.Nullable List<java.lang.String> kdc;
@@ -10,6 +10,7 @@ public final class DatabasesResumeCredentials {
     private final java.lang.@org.jspecify.annotations.Nullable String keytabParameter;
     private final java.lang.String method;
     private final java.lang.@org.jspecify.annotations.Nullable String passwordParameter;
+    private final java.lang.@org.jspecify.annotations.Nullable String providerApiKeyParameter;
     private final java.lang.@org.jspecify.annotations.Nullable String realm;
     private final java.lang.@org.jspecify.annotations.Nullable String redactionKeyParameter;
     private final java.lang.@org.jspecify.annotations.Nullable String secret;
@@ -24,6 +25,7 @@ public final class DatabasesResumeCredentials {
         this.keytabParameter = b.keytabParameter;
         this.method = com.watchtower15.internal.Require.field(b.method, "method");
         this.passwordParameter = b.passwordParameter;
+        this.providerApiKeyParameter = b.providerApiKeyParameter;
         this.realm = b.realm;
         this.redactionKeyParameter = b.redactionKeyParameter;
         this.secret = b.secret;
@@ -52,7 +54,7 @@ public final class DatabasesResumeCredentials {
         return java.util.Optional.ofNullable(keytabParameter);
     }
 
-    /** How the collector finds its credentials: <code>file</code>, <code>socket</code>, <code>aws_secrets_manager</code>, <code>aws_ssm_parameter</code> or <code>aws_iam</code>. More methods may be added. */
+    /** How the collector finds its credentials: <code>file</code>, <code>socket</code>, <code>aws_secrets_manager</code>, <code>aws_ssm_parameter</code>, <code>aws_iam</code>, <code>azure_key_vault</code>, <code>entra_managed_identity</code> or <code>gcp_iam</code>. More methods may be added. */
     public java.lang.String method() {
         return method;
     }
@@ -60,6 +62,11 @@ public final class DatabasesResumeCredentials {
     /** With <code>aws_ssm_parameter</code>: the name of the SSM parameter that holds the password, a reference, never its value. */
     public java.util.Optional<java.lang.String> passwordParameter() {
         return java.util.Optional.ofNullable(passwordParameter);
+    }
+
+    /** On a database whose provider takes a provider API key (Neon), with <code>aws_ssm_parameter</code>: the name of the SSM parameter that holds it, a reference, never its value. Optional; null when none is set. */
+    public java.util.Optional<java.lang.String> providerApiKeyParameter() {
+        return java.util.Optional.ofNullable(providerApiKeyParameter);
     }
 
     /** With a Kerberos login: the Kerberos realm in capitals, such as <code>CORP.EXAMPLE.COM</code>. */
@@ -82,7 +89,7 @@ public final class DatabasesResumeCredentials {
         return java.util.Optional.ofNullable(spn);
     }
 
-    /** The database user the collector signs in as; with <code>socket</code>, <code>aws_ssm_parameter</code> and <code>aws_iam</code>. */
+    /** The database user the collector signs in as; with <code>socket</code>, <code>aws_ssm_parameter</code>, <code>aws_iam</code> and <code>gcp_iam</code> (the service account's IAM database user). */
     public java.util.Optional<java.lang.String> user() {
         return java.util.Optional.ofNullable(user);
     }
@@ -111,6 +118,7 @@ public final class DatabasesResumeCredentials {
         b.keytabParameter = keytabParameter;
         b.method = method;
         b.passwordParameter = passwordParameter;
+        b.providerApiKeyParameter = providerApiKeyParameter;
         b.realm = realm;
         b.redactionKeyParameter = redactionKeyParameter;
         b.secret = secret;
@@ -135,6 +143,7 @@ public final class DatabasesResumeCredentials {
                 && java.util.Objects.equals(keytabParameter, o.keytabParameter)
                 && java.util.Objects.equals(method, o.method)
                 && java.util.Objects.equals(passwordParameter, o.passwordParameter)
+                && java.util.Objects.equals(providerApiKeyParameter, o.providerApiKeyParameter)
                 && java.util.Objects.equals(realm, o.realm)
                 && java.util.Objects.equals(redactionKeyParameter, o.redactionKeyParameter)
                 && java.util.Objects.equals(secret, o.secret)
@@ -145,12 +154,12 @@ public final class DatabasesResumeCredentials {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(domain, kdc, keys, keytabParameter, method, passwordParameter, realm, redactionKeyParameter, secret, spn, user, additionalProperties);
+        return java.util.Objects.hash(domain, kdc, keys, keytabParameter, method, passwordParameter, providerApiKeyParameter, realm, redactionKeyParameter, secret, spn, user, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesResumeCredentials{" + "domain=" + domain + ", kdc=" + kdc + ", keys=" + keys + ", keytab_parameter=" + keytabParameter + ", method=" + method + ", password_parameter=" + passwordParameter + ", realm=" + realm + ", redaction_key_parameter=" + redactionKeyParameter + ", secret=" + secret + ", spn=" + spn + ", user=" + user + "}";
+        return "DatabasesResumeCredentials{" + "domain=" + domain + ", kdc=" + kdc + ", keys=" + keys + ", keytab_parameter=" + keytabParameter + ", method=" + method + ", password_parameter=" + passwordParameter + ", provider_api_key_parameter=" + providerApiKeyParameter + ", realm=" + realm + ", redaction_key_parameter=" + redactionKeyParameter + ", secret=" + secret + ", spn=" + spn + ", user=" + user + "}";
     }
 
     /** Builds a DatabasesResumeCredentials. */
@@ -161,6 +170,7 @@ public final class DatabasesResumeCredentials {
         private java.lang.@org.jspecify.annotations.Nullable String keytabParameter;
         private java.lang.@org.jspecify.annotations.Nullable String method;
         private java.lang.@org.jspecify.annotations.Nullable String passwordParameter;
+        private java.lang.@org.jspecify.annotations.Nullable String providerApiKeyParameter;
         private java.lang.@org.jspecify.annotations.Nullable String realm;
         private java.lang.@org.jspecify.annotations.Nullable String redactionKeyParameter;
         private java.lang.@org.jspecify.annotations.Nullable String secret;
@@ -197,6 +207,11 @@ public final class DatabasesResumeCredentials {
 
         public Builder passwordParameter(java.lang.String v) {
             this.passwordParameter = v;
+            return this;
+        }
+
+        public Builder providerApiKeyParameter(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.providerApiKeyParameter = v;
             return this;
         }
 

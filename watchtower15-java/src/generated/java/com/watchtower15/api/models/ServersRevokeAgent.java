@@ -7,6 +7,8 @@ public final class ServersRevokeAgent {
     private final java.util.List<java.lang.String> capabilities;
     private final java.lang.@org.jspecify.annotations.Nullable String connectivityState;
     private final java.time.@org.jspecify.annotations.Nullable Instant lastSeenAt;
+    private final java.lang.@org.jspecify.annotations.Nullable String networkAccount;
+    private final java.lang.@org.jspecify.annotations.Nullable String serviceAccount;
     private final java.lang.String status;
     private final java.lang.@org.jspecify.annotations.Nullable String version;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
@@ -15,6 +17,8 @@ public final class ServersRevokeAgent {
         this.capabilities = com.watchtower15.internal.Require.field(b.capabilities, "capabilities");
         this.connectivityState = b.connectivityState;
         this.lastSeenAt = b.lastSeenAt;
+        this.networkAccount = b.networkAccount;
+        this.serviceAccount = b.serviceAccount;
         this.status = com.watchtower15.internal.Require.field(b.status, "status");
         this.version = b.version;
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
@@ -33,6 +37,16 @@ public final class ServersRevokeAgent {
     /** Epoch milliseconds. When the agent last reported; null when it never did. */
     public java.util.Optional<java.time.Instant> lastSeenAt() {
         return java.util.Optional.ofNullable(lastSeenAt);
+    }
+
+    /** The Windows account the agent is on the network, such as <code>CORP&#92;WEB01$</code>; null on Linux, on a server outside a domain, and until the agent reports it. */
+    public java.util.Optional<java.lang.String> networkAccount() {
+        return java.util.Optional.ofNullable(networkAccount);
+    }
+
+    /** The Windows account the agent's service runs as, such as <code>NT SERVICE&#92;wt15-server-agent</code>; null on Linux, and until the agent reports it. */
+    public java.util.Optional<java.lang.String> serviceAccount() {
+        return java.util.Optional.ofNullable(serviceAccount);
     }
 
     /** One of <code>active</code>, <code>pending_approval</code>, <code>revoked</code>. */
@@ -66,6 +80,8 @@ public final class ServersRevokeAgent {
         b.capabilities = capabilities;
         b.connectivityState = connectivityState;
         b.lastSeenAt = lastSeenAt;
+        b.networkAccount = networkAccount;
+        b.serviceAccount = serviceAccount;
         b.status = status;
         b.version = version;
         b.additionalProperties.putAll(additionalProperties);
@@ -84,6 +100,8 @@ public final class ServersRevokeAgent {
         return java.util.Objects.equals(capabilities, o.capabilities)
                 && java.util.Objects.equals(connectivityState, o.connectivityState)
                 && java.util.Objects.equals(lastSeenAt, o.lastSeenAt)
+                && java.util.Objects.equals(networkAccount, o.networkAccount)
+                && java.util.Objects.equals(serviceAccount, o.serviceAccount)
                 && java.util.Objects.equals(status, o.status)
                 && java.util.Objects.equals(version, o.version)
                 && additionalProperties.equals(o.additionalProperties);
@@ -91,12 +109,12 @@ public final class ServersRevokeAgent {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(capabilities, connectivityState, lastSeenAt, status, version, additionalProperties);
+        return java.util.Objects.hash(capabilities, connectivityState, lastSeenAt, networkAccount, serviceAccount, status, version, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServersRevokeAgent{" + "capabilities=" + capabilities + ", connectivity_state=" + connectivityState + ", last_seen_at=" + lastSeenAt + ", status=" + status + ", version=" + version + "}";
+        return "ServersRevokeAgent{" + "capabilities=" + capabilities + ", connectivity_state=" + connectivityState + ", last_seen_at=" + lastSeenAt + ", network_account=" + networkAccount + ", service_account=" + serviceAccount + ", status=" + status + ", version=" + version + "}";
     }
 
     /** Builds a ServersRevokeAgent. */
@@ -104,6 +122,8 @@ public final class ServersRevokeAgent {
         private java.util.@org.jspecify.annotations.Nullable List<java.lang.String> capabilities;
         private java.lang.@org.jspecify.annotations.Nullable String connectivityState;
         private java.time.@org.jspecify.annotations.Nullable Instant lastSeenAt;
+        private java.lang.@org.jspecify.annotations.Nullable String networkAccount;
+        private java.lang.@org.jspecify.annotations.Nullable String serviceAccount;
         private java.lang.@org.jspecify.annotations.Nullable String status;
         private java.lang.@org.jspecify.annotations.Nullable String version;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
@@ -122,6 +142,16 @@ public final class ServersRevokeAgent {
 
         public Builder lastSeenAt(java.time.@org.jspecify.annotations.Nullable Instant v) {
             this.lastSeenAt = v;
+            return this;
+        }
+
+        public Builder networkAccount(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.networkAccount = v;
+            return this;
+        }
+
+        public Builder serviceAccount(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.serviceAccount = v;
             return this;
         }
 

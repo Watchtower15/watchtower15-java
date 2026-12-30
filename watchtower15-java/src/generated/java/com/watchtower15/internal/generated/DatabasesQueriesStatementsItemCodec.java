@@ -15,6 +15,13 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
         while (in.hasNext()) {
             java.lang.String name = in.nextName();
             switch (name) {
+                case "active_max":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.activeMax(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "avg_wait_us":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -22,8 +29,43 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                         b.avgWaitUs(com.watchtower15.internal.json.Codecs.DOUBLE.read(in));
                     }
                     break;
+                case "blocked_ticks":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.blockedTicks(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "blocking_max":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.blockingMax(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "blocking_ticks":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.blockingTicks(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "calls":
                     b.calls(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    break;
+                case "cpu_time_us":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.cpuTimeUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "deadlocks":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.deadlocks(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
                     break;
                 case "digest_key":
                     b.digestKey(com.watchtower15.internal.json.Codecs.STRING.read(in));
@@ -51,6 +93,20 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                         b.impactIndex(com.watchtower15.internal.json.Codecs.DOUBLE.read(in));
                     }
                     break;
+                case "io_read_us":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.ioReadUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "io_write_us":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.ioWriteUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "last_seen_at":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -58,8 +114,50 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                         b.lastSeenAt(com.watchtower15.internal.json.Codecs.INSTANT.read(in));
                     }
                     break;
+                case "local_blks_hit":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.localBlksHit(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "local_blks_read":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.localBlksRead(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "local_blks_written":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.localBlksWritten(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "lock_time_us":
                     b.lockTimeUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    break;
+                case "logical_reads":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.logicalReads(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "logical_writes":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.logicalWrites(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "memory_used_kb":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.memoryUsedKb(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
                     break;
                 case "no_good_index_used":
                     b.noGoodIndexUsed(com.watchtower15.internal.json.Codecs.LONG.read(in));
@@ -73,6 +171,34 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                     break;
                 case "no_index_used":
                     b.noIndexUsed(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    break;
+                case "physical_reads":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.physicalReads(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "plan_count":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.planCount(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "plan_us":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.planUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "rows":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.rows(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
                     break;
                 case "rows_affected":
                     b.rowsAffected(com.watchtower15.internal.json.Codecs.LONG.read(in));
@@ -100,14 +226,63 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                         b.schemaName(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     }
                     break;
+                case "shared_blks_dirtied":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.sharedBlksDirtied(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "shared_blks_hit":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.sharedBlksHit(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "shared_blks_read":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.sharedBlksRead(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "shared_blks_written":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.sharedBlksWritten(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "sort_merge_passes":
                     b.sortMergePasses(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    break;
+                case "spills":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.spills(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
                     break;
                 case "statement_text":
                     if (in.peekNull()) {
                         in.nextNull();
                     } else {
                         b.statementText(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
+                case "temp_blks_read":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.tempBlksRead(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
+                case "temp_blks_written":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.tempBlksWritten(com.watchtower15.internal.json.Codecs.LONG.read(in));
                     }
                     break;
                 case "text_truncated":
@@ -123,8 +298,22 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
                 case "tmp_tables":
                     b.tmpTables(com.watchtower15.internal.json.Codecs.LONG.read(in));
                     break;
+                case "total_exec_us":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.totalExecUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
+                    break;
                 case "total_wait_us":
                     b.totalWaitUs(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    break;
+                case "wal_bytes":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.walBytes(com.watchtower15.internal.json.Codecs.LONG.read(in));
+                    }
                     break;
                 case "warnings":
                     b.warnings(com.watchtower15.internal.json.Codecs.LONG.read(in));
@@ -141,89 +330,224 @@ public final class DatabasesQueriesStatementsItemCodec implements com.watchtower
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesQueriesStatementsItem v) {
         out.beginObject();
-        java.util.Optional<java.lang.Double> v0 = v.avgWaitUs();
+        java.util.Optional<java.lang.Long> v0 = v.activeMax();
         if (v0.isPresent()) {
+            out.name("active_max");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v0.get());
+        }
+        java.util.Optional<java.lang.Double> v1 = v.avgWaitUs();
+        if (v1.isPresent()) {
             out.name("avg_wait_us");
-            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v0.get());
+            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v1.get());
+        }
+        java.util.Optional<java.lang.Long> v2 = v.blockedTicks();
+        if (v2.isPresent()) {
+            out.name("blocked_ticks");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v2.get());
+        }
+        java.util.Optional<java.lang.Long> v3 = v.blockingMax();
+        if (v3.isPresent()) {
+            out.name("blocking_max");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v3.get());
+        }
+        java.util.Optional<java.lang.Long> v4 = v.blockingTicks();
+        if (v4.isPresent()) {
+            out.name("blocking_ticks");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v4.get());
         }
         out.name("calls");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.calls());
-        java.lang.String v2 = v.digestKey();
-        if (v2 != null) {
+        java.util.Optional<java.lang.Long> v6 = v.cpuTimeUs();
+        if (v6.isPresent()) {
+            out.name("cpu_time_us");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v6.get());
+        }
+        java.util.Optional<java.lang.Long> v7 = v.deadlocks();
+        if (v7.isPresent()) {
+            out.name("deadlocks");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v7.get());
+        }
+        java.lang.String v8 = v.digestKey();
+        if (v8 != null) {
             out.name("digest_key");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v2);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v8);
         }
         out.name("errors");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.errors());
-        java.util.Optional<java.time.Instant> v4 = v.firstSeenAt();
-        if (v4.isPresent()) {
+        java.util.Optional<java.time.Instant> v10 = v.firstSeenAt();
+        if (v10.isPresent()) {
             out.name("first_seen_at");
-            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v10.get());
         }
         out.name("full_joins");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.fullJoins());
         out.name("full_scans");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.fullScans());
-        java.util.Optional<java.lang.Double> v7 = v.impactIndex();
-        if (v7.isPresent()) {
+        java.util.Optional<java.lang.Double> v13 = v.impactIndex();
+        if (v13.isPresent()) {
             out.name("impact_index");
-            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v7.get());
+            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v13.get());
         }
-        java.util.Optional<java.time.Instant> v8 = v.lastSeenAt();
-        if (v8.isPresent()) {
+        java.util.Optional<java.lang.Long> v14 = v.ioReadUs();
+        if (v14.isPresent()) {
+            out.name("io_read_us");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v14.get());
+        }
+        java.util.Optional<java.lang.Long> v15 = v.ioWriteUs();
+        if (v15.isPresent()) {
+            out.name("io_write_us");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v15.get());
+        }
+        java.util.Optional<java.time.Instant> v16 = v.lastSeenAt();
+        if (v16.isPresent()) {
             out.name("last_seen_at");
-            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v8.get());
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v16.get());
+        }
+        java.util.Optional<java.lang.Long> v17 = v.localBlksHit();
+        if (v17.isPresent()) {
+            out.name("local_blks_hit");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v17.get());
+        }
+        java.util.Optional<java.lang.Long> v18 = v.localBlksRead();
+        if (v18.isPresent()) {
+            out.name("local_blks_read");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v18.get());
+        }
+        java.util.Optional<java.lang.Long> v19 = v.localBlksWritten();
+        if (v19.isPresent()) {
+            out.name("local_blks_written");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v19.get());
         }
         out.name("lock_time_us");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.lockTimeUs());
+        java.util.Optional<java.lang.Long> v21 = v.logicalReads();
+        if (v21.isPresent()) {
+            out.name("logical_reads");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v21.get());
+        }
+        java.util.Optional<java.lang.Long> v22 = v.logicalWrites();
+        if (v22.isPresent()) {
+            out.name("logical_writes");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v22.get());
+        }
+        java.util.Optional<java.lang.Long> v23 = v.memoryUsedKb();
+        if (v23.isPresent()) {
+            out.name("memory_used_kb");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v23.get());
+        }
         out.name("no_good_index_used");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.noGoodIndexUsed());
-        java.util.Optional<java.lang.Double> v11 = v.noIndexShare();
-        if (v11.isPresent()) {
+        java.util.Optional<java.lang.Double> v25 = v.noIndexShare();
+        if (v25.isPresent()) {
             out.name("no_index_share");
-            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v11.get());
+            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v25.get());
         }
         out.name("no_index_used");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.noIndexUsed());
+        java.util.Optional<java.lang.Long> v27 = v.physicalReads();
+        if (v27.isPresent()) {
+            out.name("physical_reads");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v27.get());
+        }
+        java.util.Optional<java.lang.Long> v28 = v.planCount();
+        if (v28.isPresent()) {
+            out.name("plan_count");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v28.get());
+        }
+        java.util.Optional<java.lang.Long> v29 = v.planUs();
+        if (v29.isPresent()) {
+            out.name("plan_us");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v29.get());
+        }
+        java.util.Optional<java.lang.Long> v30 = v.rows();
+        if (v30.isPresent()) {
+            out.name("rows");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v30.get());
+        }
         out.name("rows_affected");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.rowsAffected());
         out.name("rows_examined");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.rowsExamined());
-        java.util.Optional<java.lang.Double> v15 = v.rowsExaminedPerRowSent();
-        if (v15.isPresent()) {
+        java.util.Optional<java.lang.Double> v33 = v.rowsExaminedPerRowSent();
+        if (v33.isPresent()) {
             out.name("rows_examined_per_row_sent");
-            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v15.get());
+            com.watchtower15.internal.json.Codecs.DOUBLE.write(out, v33.get());
         }
         out.name("rows_sent");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.rowsSent());
-        java.lang.String v17 = v.schemaKey();
-        if (v17 != null) {
+        java.lang.String v35 = v.schemaKey();
+        if (v35 != null) {
             out.name("schema_key");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v17);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v35);
         }
-        java.util.Optional<java.lang.String> v18 = v.schemaName();
-        if (v18.isPresent()) {
+        java.util.Optional<java.lang.String> v36 = v.schemaName();
+        if (v36.isPresent()) {
             out.name("schema_name");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v18.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v36.get());
+        }
+        java.util.Optional<java.lang.Long> v37 = v.sharedBlksDirtied();
+        if (v37.isPresent()) {
+            out.name("shared_blks_dirtied");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v37.get());
+        }
+        java.util.Optional<java.lang.Long> v38 = v.sharedBlksHit();
+        if (v38.isPresent()) {
+            out.name("shared_blks_hit");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v38.get());
+        }
+        java.util.Optional<java.lang.Long> v39 = v.sharedBlksRead();
+        if (v39.isPresent()) {
+            out.name("shared_blks_read");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v39.get());
+        }
+        java.util.Optional<java.lang.Long> v40 = v.sharedBlksWritten();
+        if (v40.isPresent()) {
+            out.name("shared_blks_written");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v40.get());
         }
         out.name("sort_merge_passes");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.sortMergePasses());
-        java.util.Optional<java.lang.String> v20 = v.statementText();
-        if (v20.isPresent()) {
-            out.name("statement_text");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v20.get());
+        java.util.Optional<java.lang.Long> v42 = v.spills();
+        if (v42.isPresent()) {
+            out.name("spills");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v42.get());
         }
-        java.util.Optional<java.lang.Boolean> v21 = v.textTruncated();
-        if (v21.isPresent()) {
+        java.util.Optional<java.lang.String> v43 = v.statementText();
+        if (v43.isPresent()) {
+            out.name("statement_text");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v43.get());
+        }
+        java.util.Optional<java.lang.Long> v44 = v.tempBlksRead();
+        if (v44.isPresent()) {
+            out.name("temp_blks_read");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v44.get());
+        }
+        java.util.Optional<java.lang.Long> v45 = v.tempBlksWritten();
+        if (v45.isPresent()) {
+            out.name("temp_blks_written");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v45.get());
+        }
+        java.util.Optional<java.lang.Boolean> v46 = v.textTruncated();
+        if (v46.isPresent()) {
             out.name("text_truncated");
-            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v21.get());
+            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v46.get());
         }
         out.name("tmp_disk_tables");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.tmpDiskTables());
         out.name("tmp_tables");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.tmpTables());
+        java.util.Optional<java.lang.Long> v49 = v.totalExecUs();
+        if (v49.isPresent()) {
+            out.name("total_exec_us");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v49.get());
+        }
         out.name("total_wait_us");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.totalWaitUs());
+        java.util.Optional<java.lang.Long> v51 = v.walBytes();
+        if (v51.isPresent()) {
+            out.name("wal_bytes");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v51.get());
+        }
         out.name("warnings");
         com.watchtower15.internal.json.Codecs.LONG.write(out, v.warnings());
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {

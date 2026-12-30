@@ -5,7 +5,7 @@ package com.watchtower15.internal.generated;
 /** Each operation of the spec: its table row, and the spec's version. */
 public final class OperationTable {
     /** The version of the spec this SDK was generated from. */
-    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.3dafabeed710";
+    public static final java.lang.String SPEC_VERSION = "1.0.0+sha.78795012d91f";
 
     /** public.alarmChannels.create. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_ALARM_CHANNELS_CREATE = new com.watchtower15.internal.OperationSpec(
@@ -220,7 +220,7 @@ public final class OperationTable {
     /** public.databases.collectorPreview. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_COLLECTOR_PREVIEW = new com.watchtower15.internal.OperationSpec(
             "public.databases.collectorPreview", "POST", "/databases/collector-preview",
-            java.util.List.of(), java.util.List.of(), java.util.List.of("all", "any", "selection", "servers"),
+            java.util.List.of(), java.util.List.of(), java.util.List.of("all", "any", "auth_method", "connection_type", "provider", "selection", "servers"),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "collectorPreview");
     /** public.databases.collectors. */
@@ -283,6 +283,12 @@ public final class OperationTable {
             java.util.List.of("database_uuid"), java.util.List.of("from", "period", "set", "to"), java.util.List.of(),
             false, "read", java.util.List.of("database.view"),
             200, "data", "databases", "metrics");
+    /** public.databases.operations. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_OPERATIONS = new com.watchtower15.internal.OperationSpec(
+            "public.databases.operations", "GET", "/databases/{database_uuid}/operations",
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of(),
+            false, "read", java.util.List.of("database.view"),
+            200, "data", "databases", "operations");
     /** public.databases.pause. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_PAUSE = new com.watchtower15.internal.OperationSpec(
             "public.databases.pause", "POST", "/databases/{database_uuid}/pause",
@@ -346,7 +352,7 @@ public final class OperationTable {
     /** public.databases.update. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_DATABASES_UPDATE = new com.watchtower15.internal.OperationSpec(
             "public.databases.update", "PUT", "/databases/{database_uuid}",
-            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "azure_elastic_pool", "azure_unit", "ca_source", "cloud_identity_ref", "cloud_resource_ref", "collectors", "connection_type", "credential_ref", "description", "endpoint_database", "endpoint_host", "endpoint_instance_name", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
+            java.util.List.of("database_uuid"), java.util.List.of(), java.util.List.of("auth_method", "azure_elastic_pool", "azure_unit", "ca_source", "cloud_identity_ref", "cloud_resource_ref", "collectors", "connection_database", "connection_type", "credential_ref", "description", "endpoint_database", "endpoint_host", "endpoint_instance_name", "endpoint_port", "host_server_uuid", "name", "privacy_mode", "provider", "provider_edition", "redaction_key_ref", "setup_complete", "socket_path", "storage", "tag_uuids", "tls_mode", "tls_server_name"),
             false, "idempotent_write", java.util.List.of("database.edit"),
             200, "data", "databases", "update");
     /** public.databases.verify. */
@@ -1018,9 +1024,15 @@ public final class OperationTable {
     /** public.services.list. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_LIST = new com.watchtower15.internal.OperationSpec(
             "public.services.list", "GET", "/services",
-            java.util.List.of(), java.util.List.of("direction", "include_total", "limit", "page", "per_page", "search", "sort", "tag_uuids"), java.util.List.of(),
+            java.util.List.of(), java.util.List.of("attention", "collector_state", "direction", "from", "health_status", "include_total", "limit", "page", "per_page", "period", "search", "sort", "step_types", "tag_uuids", "to", "with_figures"), java.util.List.of(),
             true, "read", java.util.List.of("services.view"),
             200, "page", "services", "list");
+    /** public.services.metrics. */
+    public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_METRICS = new com.watchtower15.internal.OperationSpec(
+            "public.services.metrics", "GET", "/services/{service_uuid}/metrics",
+            java.util.List.of("service_uuid"), java.util.List.of("from", "period", "to"), java.util.List.of(),
+            false, "read", java.util.List.of("services.view"),
+            200, "data", "services", "metrics");
     /** public.services.parameterTestResult. */
     public static final com.watchtower15.internal.OperationSpec PUBLIC_SERVICES_PARAMETER_TEST_RESULT = new com.watchtower15.internal.OperationSpec(
             "public.services.parameterTestResult", "GET", "/services/{service_uuid}/parameters/test",
@@ -1244,6 +1256,7 @@ public final class OperationTable {
             PUBLIC_DATABASES_FINDINGS,
             PUBLIC_DATABASES_LIST,
             PUBLIC_DATABASES_METRICS,
+            PUBLIC_DATABASES_OPERATIONS,
             PUBLIC_DATABASES_PAUSE,
             PUBLIC_DATABASES_PROVIDER_PAUSE,
             PUBLIC_DATABASES_QUERIES,
@@ -1367,6 +1380,7 @@ public final class OperationTable {
             PUBLIC_SERVICES_END_ALARM_SNOOZE,
             PUBLIC_SERVICES_IMPORT,
             PUBLIC_SERVICES_LIST,
+            PUBLIC_SERVICES_METRICS,
             PUBLIC_SERVICES_PARAMETER_TEST_RESULT,
             PUBLIC_SERVICES_PAUSE,
             PUBLIC_SERVICES_REASSIGN,

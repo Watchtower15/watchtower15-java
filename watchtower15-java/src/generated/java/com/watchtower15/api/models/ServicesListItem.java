@@ -9,6 +9,7 @@ public final class ServicesListItem {
     private final java.lang.String collectorStatus;
     private final java.lang.@org.jspecify.annotations.Nullable String collectorStatusReason;
     private final java.lang.String consoleUrl;
+    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesListItemFigures figures;
     private final java.lang.String healthStatus;
     private final java.time.@org.jspecify.annotations.Nullable Instant latestCheckedAt;
     private final java.lang.@org.jspecify.annotations.Nullable Long latestResponseTimeMs;
@@ -29,6 +30,7 @@ public final class ServicesListItem {
         this.collectorStatus = com.watchtower15.internal.Require.field(b.collectorStatus, "collector_status");
         this.collectorStatusReason = b.collectorStatusReason;
         this.consoleUrl = com.watchtower15.internal.Require.field(b.consoleUrl, "console_url");
+        this.figures = b.figures;
         this.healthStatus = com.watchtower15.internal.Require.field(b.healthStatus, "health_status");
         this.latestCheckedAt = b.latestCheckedAt;
         this.latestResponseTimeMs = b.latestResponseTimeMs;
@@ -71,6 +73,11 @@ public final class ServicesListItem {
     /** The service's page in the console. */
     public java.lang.String consoleUrl() {
         return consoleUrl;
+    }
+
+    /** The run figures over the window; null without <code>with_figures</code>. */
+    public java.util.Optional<com.watchtower15.api.models.ServicesListItemFigures> figures() {
+        return java.util.Optional.ofNullable(figures);
     }
 
     /** One of <code>unknown</code>, <code>healthy</code>, <code>warning</code>, <code>critical</code>: the effective health (no collectors reads <code>unknown</code>). */
@@ -152,6 +159,7 @@ public final class ServicesListItem {
         b.collectorStatus = collectorStatus;
         b.collectorStatusReason = collectorStatusReason;
         b.consoleUrl = consoleUrl;
+        b.figures = figures;
         b.healthStatus = healthStatus;
         b.latestCheckedAt = latestCheckedAt;
         b.latestResponseTimeMs = latestResponseTimeMs;
@@ -182,6 +190,7 @@ public final class ServicesListItem {
                 && java.util.Objects.equals(collectorStatus, o.collectorStatus)
                 && java.util.Objects.equals(collectorStatusReason, o.collectorStatusReason)
                 && java.util.Objects.equals(consoleUrl, o.consoleUrl)
+                && java.util.Objects.equals(figures, o.figures)
                 && java.util.Objects.equals(healthStatus, o.healthStatus)
                 && java.util.Objects.equals(latestCheckedAt, o.latestCheckedAt)
                 && java.util.Objects.equals(latestResponseTimeMs, o.latestResponseTimeMs)
@@ -198,12 +207,12 @@ public final class ServicesListItem {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(active, alarmSnooze, checkIntervalSeconds, collectorStatus, collectorStatusReason, consoleUrl, healthStatus, latestCheckedAt, latestResponseTimeMs, memberCount, name, poolMode, runBudgetSeconds, status, stepCount, stepTypes, uuid, additionalProperties);
+        return java.util.Objects.hash(active, alarmSnooze, checkIntervalSeconds, collectorStatus, collectorStatusReason, consoleUrl, figures, healthStatus, latestCheckedAt, latestResponseTimeMs, memberCount, name, poolMode, runBudgetSeconds, status, stepCount, stepTypes, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesListItem{" + "active=" + active + ", alarm_snooze=" + alarmSnooze + ", check_interval_seconds=" + checkIntervalSeconds + ", collector_status=" + collectorStatus + ", collector_status_reason=" + collectorStatusReason + ", console_url=" + consoleUrl + ", health_status=" + healthStatus + ", latest_checked_at=" + latestCheckedAt + ", latest_response_time_ms=" + latestResponseTimeMs + ", member_count=" + memberCount + ", name=" + name + ", pool_mode=" + poolMode + ", run_budget_seconds=" + runBudgetSeconds + ", status=" + status + ", step_count=" + stepCount + ", step_types=" + stepTypes + ", uuid=" + uuid + "}";
+        return "ServicesListItem{" + "active=" + active + ", alarm_snooze=" + alarmSnooze + ", check_interval_seconds=" + checkIntervalSeconds + ", collector_status=" + collectorStatus + ", collector_status_reason=" + collectorStatusReason + ", console_url=" + consoleUrl + ", figures=" + figures + ", health_status=" + healthStatus + ", latest_checked_at=" + latestCheckedAt + ", latest_response_time_ms=" + latestResponseTimeMs + ", member_count=" + memberCount + ", name=" + name + ", pool_mode=" + poolMode + ", run_budget_seconds=" + runBudgetSeconds + ", status=" + status + ", step_count=" + stepCount + ", step_types=" + stepTypes + ", uuid=" + uuid + "}";
     }
 
     /** Builds a ServicesListItem. */
@@ -214,6 +223,7 @@ public final class ServicesListItem {
         private java.lang.@org.jspecify.annotations.Nullable String collectorStatus;
         private java.lang.@org.jspecify.annotations.Nullable String collectorStatusReason;
         private java.lang.@org.jspecify.annotations.Nullable String consoleUrl;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesListItemFigures figures;
         private java.lang.@org.jspecify.annotations.Nullable String healthStatus;
         private java.time.@org.jspecify.annotations.Nullable Instant latestCheckedAt;
         private java.lang.@org.jspecify.annotations.Nullable Long latestResponseTimeMs;
@@ -256,6 +266,11 @@ public final class ServicesListItem {
 
         public Builder consoleUrl(java.lang.String v) {
             this.consoleUrl = v;
+            return this;
+        }
+
+        public Builder figures(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesListItemFigures v) {
+            this.figures = v;
             return this;
         }
 

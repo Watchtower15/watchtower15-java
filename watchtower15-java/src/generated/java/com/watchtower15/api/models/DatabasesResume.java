@@ -8,12 +8,14 @@ public final class DatabasesResume {
     private final java.lang.@org.jspecify.annotations.Nullable String azureUnit;
     private final java.lang.@org.jspecify.annotations.Nullable String caSource;
     private final com.watchtower15.api.models.DatabasesResumeCollectorPool collectorPool;
+    private final java.lang.@org.jspecify.annotations.Nullable String connectionDatabase;
     private final java.lang.@org.jspecify.annotations.Nullable String connectionType;
     private final java.lang.String consoleUrl;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeCredentials credentials;
     private final java.lang.@org.jspecify.annotations.Nullable String description;
     private final java.lang.@org.jspecify.annotations.Nullable String engine;
     private final java.lang.@org.jspecify.annotations.Nullable String engineFlavour;
+    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeEngineSupport engineSupport;
     private final java.lang.@org.jspecify.annotations.Nullable String engineVersion;
     private final java.lang.String healthStatus;
     private final java.time.@org.jspecify.annotations.Nullable Instant lastReceivedAt;
@@ -39,12 +41,14 @@ public final class DatabasesResume {
         this.azureUnit = b.azureUnit;
         this.caSource = b.caSource;
         this.collectorPool = com.watchtower15.internal.Require.field(b.collectorPool, "collector_pool");
+        this.connectionDatabase = b.connectionDatabase;
         this.connectionType = b.connectionType;
         this.consoleUrl = com.watchtower15.internal.Require.field(b.consoleUrl, "console_url");
         this.credentials = b.credentials;
         this.description = b.description;
         this.engine = b.engine;
         this.engineFlavour = b.engineFlavour;
+        this.engineSupport = b.engineSupport;
         this.engineVersion = b.engineVersion;
         this.healthStatus = com.watchtower15.internal.Require.field(b.healthStatus, "health_status");
         this.lastReceivedAt = b.lastReceivedAt;
@@ -86,7 +90,12 @@ public final class DatabasesResume {
         return collectorPool;
     }
 
-    /** One of <code>socket</code>, <code>loopback</code>, <code>private_network</code>, <code>public_endpoint</code>. */
+    /** The database the collector connects to first (PostgreSQL), such as <code>postgres</code>, <code>defaultdb</code> or <code>neondb</code>; null when the engine's default is used. */
+    public java.util.Optional<java.lang.String> connectionDatabase() {
+        return java.util.Optional.ofNullable(connectionDatabase);
+    }
+
+    /** One of <code>socket</code>, <code>loopback</code>, <code>private_network</code>, <code>public_endpoint</code>, <code>shared_memory</code>, <code>named_pipe</code>, or <code>supavisor_session</code> (Supabase's Supavisor session mode). */
     public java.util.Optional<java.lang.String> connectionType() {
         return java.util.Optional.ofNullable(connectionType);
     }
@@ -96,7 +105,7 @@ public final class DatabasesResume {
         return consoleUrl;
     }
 
-    /** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code> and <code>aws_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
+    /** Where the collector's credentials come from, by reference, never a secret: the method and, by method, the names it reads (<code>file</code> <code>{method}</code>, <code>socket</code>, <code>aws_iam</code> and <code>gcp_iam</code> <code>{method, user}</code>, <code>aws_secrets_manager</code> <code>{method, secret, keys}</code>, <code>aws_ssm_parameter</code> <code>{method, user, password_parameter, redaction_key_parameter}</code>, each of the last two with an optional provider API key reference on a database whose provider takes one, either sent back as null or left out; a Kerberos login, <code>realm</code> present, adds <code>realm</code>, <code>domain</code>, <code>kdc</code> and <code>spn</code> and takes a keytab where the others take a password); null when none is set. With <code>file</code> the collector reads <code>/etc/wt15-server-agent/databases.d/&lt;database uuid&gt;.cnf</code> on its server, a path WatchTower15 does not record. <code>PUT</code> takes the same object as <code>credential_ref</code>, so it can be sent back. */
     public java.util.Optional<com.watchtower15.api.models.DatabasesResumeCredentials> credentials() {
         return java.util.Optional.ofNullable(credentials);
     }
@@ -114,6 +123,11 @@ public final class DatabasesResume {
     /** The engine's flavour, such as <code>mariadb</code>; null until it is known. */
     public java.util.Optional<java.lang.String> engineFlavour() {
         return java.util.Optional.ofNullable(engineFlavour);
+    }
+
+    /** The support state of the engine version, computed live; null when it does not apply (no engine known yet). */
+    public java.util.Optional<com.watchtower15.api.models.DatabasesResumeEngineSupport> engineSupport() {
+        return java.util.Optional.ofNullable(engineSupport);
     }
 
     /** The engine's version as the collector reported it; null until a report arrives. */
@@ -228,12 +242,14 @@ public final class DatabasesResume {
         b.azureUnit = azureUnit;
         b.caSource = caSource;
         b.collectorPool = collectorPool;
+        b.connectionDatabase = connectionDatabase;
         b.connectionType = connectionType;
         b.consoleUrl = consoleUrl;
         b.credentials = credentials;
         b.description = description;
         b.engine = engine;
         b.engineFlavour = engineFlavour;
+        b.engineSupport = engineSupport;
         b.engineVersion = engineVersion;
         b.healthStatus = healthStatus;
         b.lastReceivedAt = lastReceivedAt;
@@ -269,12 +285,14 @@ public final class DatabasesResume {
                 && java.util.Objects.equals(azureUnit, o.azureUnit)
                 && java.util.Objects.equals(caSource, o.caSource)
                 && java.util.Objects.equals(collectorPool, o.collectorPool)
+                && java.util.Objects.equals(connectionDatabase, o.connectionDatabase)
                 && java.util.Objects.equals(connectionType, o.connectionType)
                 && java.util.Objects.equals(consoleUrl, o.consoleUrl)
                 && java.util.Objects.equals(credentials, o.credentials)
                 && java.util.Objects.equals(description, o.description)
                 && java.util.Objects.equals(engine, o.engine)
                 && java.util.Objects.equals(engineFlavour, o.engineFlavour)
+                && java.util.Objects.equals(engineSupport, o.engineSupport)
                 && java.util.Objects.equals(engineVersion, o.engineVersion)
                 && java.util.Objects.equals(healthStatus, o.healthStatus)
                 && java.util.Objects.equals(lastReceivedAt, o.lastReceivedAt)
@@ -298,12 +316,12 @@ public final class DatabasesResume {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(authMethod, azureUnit, caSource, collectorPool, connectionType, consoleUrl, credentials, description, engine, engineFlavour, engineVersion, healthStatus, lastReceivedAt, layersAvailable, name, overPrivileged, privacyMode, provider, providerEdition, referenceKeyFingerprint, reportedKeyFingerprints, schema, status, statusReason, storage, tags, tlsMode, uuid, additionalProperties);
+        return java.util.Objects.hash(authMethod, azureUnit, caSource, collectorPool, connectionDatabase, connectionType, consoleUrl, credentials, description, engine, engineFlavour, engineSupport, engineVersion, healthStatus, lastReceivedAt, layersAvailable, name, overPrivileged, privacyMode, provider, providerEdition, referenceKeyFingerprint, reportedKeyFingerprints, schema, status, statusReason, storage, tags, tlsMode, uuid, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesResume{" + "auth_method=" + authMethod + ", azure_unit=" + azureUnit + ", ca_source=" + caSource + ", collector_pool=" + collectorPool + ", connection_type=" + connectionType + ", console_url=" + consoleUrl + ", credentials=" + credentials + ", description=" + description + ", engine=" + engine + ", engine_flavour=" + engineFlavour + ", engine_version=" + engineVersion + ", health_status=" + healthStatus + ", last_received_at=" + lastReceivedAt + ", layers_available=" + layersAvailable + ", name=" + name + ", over_privileged=" + overPrivileged + ", privacy_mode=" + privacyMode + ", provider=" + provider + ", provider_edition=" + providerEdition + ", reference_key_fingerprint=" + referenceKeyFingerprint + ", reported_key_fingerprints=" + reportedKeyFingerprints + ", schema=" + schema + ", status=" + status + ", status_reason=" + statusReason + ", storage=" + storage + ", tags=" + tags + ", tls_mode=" + tlsMode + ", uuid=" + uuid + "}";
+        return "DatabasesResume{" + "auth_method=" + authMethod + ", azure_unit=" + azureUnit + ", ca_source=" + caSource + ", collector_pool=" + collectorPool + ", connection_database=" + connectionDatabase + ", connection_type=" + connectionType + ", console_url=" + consoleUrl + ", credentials=" + credentials + ", description=" + description + ", engine=" + engine + ", engine_flavour=" + engineFlavour + ", engine_support=" + engineSupport + ", engine_version=" + engineVersion + ", health_status=" + healthStatus + ", last_received_at=" + lastReceivedAt + ", layers_available=" + layersAvailable + ", name=" + name + ", over_privileged=" + overPrivileged + ", privacy_mode=" + privacyMode + ", provider=" + provider + ", provider_edition=" + providerEdition + ", reference_key_fingerprint=" + referenceKeyFingerprint + ", reported_key_fingerprints=" + reportedKeyFingerprints + ", schema=" + schema + ", status=" + status + ", status_reason=" + statusReason + ", storage=" + storage + ", tags=" + tags + ", tls_mode=" + tlsMode + ", uuid=" + uuid + "}";
     }
 
     /** Builds a DatabasesResume. */
@@ -312,12 +330,14 @@ public final class DatabasesResume {
         private java.lang.@org.jspecify.annotations.Nullable String azureUnit;
         private java.lang.@org.jspecify.annotations.Nullable String caSource;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeCollectorPool collectorPool;
+        private java.lang.@org.jspecify.annotations.Nullable String connectionDatabase;
         private java.lang.@org.jspecify.annotations.Nullable String connectionType;
         private java.lang.@org.jspecify.annotations.Nullable String consoleUrl;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeCredentials credentials;
         private java.lang.@org.jspecify.annotations.Nullable String description;
         private java.lang.@org.jspecify.annotations.Nullable String engine;
         private java.lang.@org.jspecify.annotations.Nullable String engineFlavour;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeEngineSupport engineSupport;
         private java.lang.@org.jspecify.annotations.Nullable String engineVersion;
         private java.lang.@org.jspecify.annotations.Nullable String healthStatus;
         private java.time.@org.jspecify.annotations.Nullable Instant lastReceivedAt;
@@ -360,6 +380,11 @@ public final class DatabasesResume {
             return this;
         }
 
+        public Builder connectionDatabase(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.connectionDatabase = v;
+            return this;
+        }
+
         public Builder connectionType(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.connectionType = v;
             return this;
@@ -387,6 +412,11 @@ public final class DatabasesResume {
 
         public Builder engineFlavour(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.engineFlavour = v;
+            return this;
+        }
+
+        public Builder engineSupport(com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesResumeEngineSupport v) {
+            this.engineSupport = v;
             return this;
         }
 

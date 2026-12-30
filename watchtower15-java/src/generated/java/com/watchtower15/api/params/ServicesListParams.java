@@ -2,31 +2,67 @@
 
 package com.watchtower15.api.params;
 
-/** Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
+/** Returns the organisation's services, filtered by search text or tags and sorted by name, health, last scan or response time. Each row summarises the service's definition, status, health, latest response time and collector pool. With <code>with_figures</code> each row also has the service's uptime, run time, collectors' pass rates and what needs attention over a time window (one day by default, at most the last 30 days), and <code>meta</code> counts the services by section; that form fails with a 503 when the metric store does not answer. Pages by <code>page</code> and <code>per_page</code> (<code>limit</code> is the same as <code>per_page</code>); every page carries <code>current_page</code>, <code>per_page</code>, <code>last_page</code> and <code>total</code>. */
 public final class ServicesListParams implements com.watchtower15.internal.OperationParams {
+    private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.ServicesListAttention>> attention;
+    private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.CollectorState>> collectorState;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Direction> direction;
+    private final com.watchtower15.internal.Slot<java.lang.String> from;
+    private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.HealthStatus>> healthStatus;
     private final com.watchtower15.internal.Slot<java.lang.Boolean> includeTotal;
     private final com.watchtower15.internal.Slot<java.lang.Long> limit;
     private final com.watchtower15.internal.Slot<java.lang.Long> page;
     private final com.watchtower15.internal.Slot<java.lang.Long> perPage;
+    private final com.watchtower15.internal.Slot<java.lang.String> period;
     private final com.watchtower15.internal.Slot<java.lang.String> search;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ServicesListSort> sort;
+    private final com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.StepTypes>> stepTypes;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> tagUuids;
+    private final com.watchtower15.internal.Slot<java.lang.String> to;
+    private final com.watchtower15.internal.Slot<java.lang.Boolean> withFigures;
 
     private ServicesListParams(Builder b) {
+        this.attention = b.attention;
+        this.collectorState = b.collectorState;
         this.direction = b.direction;
+        this.from = b.from;
+        this.healthStatus = b.healthStatus;
         this.includeTotal = b.includeTotal;
         this.limit = b.limit;
         this.page = b.page;
         this.perPage = b.perPage;
+        this.period = b.period;
         this.search = b.search;
         this.sort = b.sort;
+        this.stepTypes = b.stepTypes;
         this.tagUuids = b.tagUuids;
+        this.to = b.to;
+        this.withFigures = b.withFigures;
     }
 
-    /** The sort direction, <code>asc</code> (the default) or <code>desc</code>. */
+    /** Only services that need this attention, any of: <code>down</code> (checked, and its health is critical), <code>degrading</code> (a warning, a run time at 70 % or more of the run budget, or a collector passing under 90 % of its runs), <code>unchecked</code> (nothing checks it) and <code>snoozed</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>attention=down&amp;attention=degrading</code>) or send one value (<code>attention=down</code>); <code>attention[]=down</code> is accepted too. */
+    public java.util.Optional<java.util.List<com.watchtower15.api.models.ServicesListAttention>> attention() {
+        return java.util.Optional.ofNullable(attention.valueOrNull());
+    }
+
+    /** Only services whose collectors are in this state, any of: <code>running</code>, <code>no_collector</code>, <code>refused</code> and <code>paused</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>collector_state=running&amp;collector_state=no_collector</code>) or send one value (<code>collector_state=running</code>); <code>collector_state[]=running</code> is accepted too. */
+    public java.util.Optional<java.util.List<com.watchtower15.api.models.CollectorState>> collectorState() {
+        return java.util.Optional.ofNullable(collectorState.valueOrNull());
+    }
+
+    /** The sort direction, <code>asc</code> (the default) or <code>desc</code>; ignored when <code>with_figures</code> is on and no <code>sort</code> is given. */
     public java.util.Optional<com.watchtower15.api.models.Direction> direction() {
         return java.util.Optional.ofNullable(direction.valueOrNull());
+    }
+
+    /** The start of a pinned window, epoch milliseconds or RFC 3339 with an offset. Needs <code>to</code>. A start before the oldest data kept is served from it. */
+    public java.util.Optional<java.lang.String> from() {
+        return java.util.Optional.ofNullable(from.valueOrNull());
+    }
+
+    /** Only services of this health, any of: <code>critical</code>, <code>warning</code>, <code>healthy</code>, <code>unknown</code> and <code>paused</code> (switched off). Needs <code>with_figures</code>. A list: repeat the parameter (<code>health_status=critical&amp;health_status=warning</code>) or send one value (<code>health_status=critical</code>); <code>health_status[]=critical</code> is accepted too. */
+    public java.util.Optional<java.util.List<com.watchtower15.api.models.HealthStatus>> healthStatus() {
+        return java.util.Optional.ofNullable(healthStatus.valueOrNull());
     }
 
     /** Ignored: <code>total</code> is always present. */
@@ -49,19 +85,39 @@ public final class ServicesListParams implements com.watchtower15.internal.Opera
         return java.util.Optional.ofNullable(perPage.valueOrNull());
     }
 
+    /** A relative window ending now: 1 to 9999 minutes, hours, days or weeks (<code>3h</code>, <code>2w</code>). Not with <code>from</code> and <code>to</code>. The operation names its longest window and its default. */
+    public java.util.Optional<java.lang.String> period() {
+        return java.util.Optional.ofNullable(period.valueOrNull());
+    }
+
     /** Only services whose name or host contains this text. */
     public java.util.Optional<java.lang.String> search() {
         return java.util.Optional.ofNullable(search.valueOrNull());
     }
 
-    /** The column to sort by: <code>name</code>, <code>health</code>, <code>last_scan</code> or <code>response_time</code>. */
+    /** The column to sort by: <code>name</code> (the default), <code>health</code> (by severity), <code>last_scan</code> or <code>response_time</code>; with <code>with_figures</code> also <code>uptime</code> and <code>budget_share</code>, no <code>sort</code> is worst first, and <code>health</code> is that same order. */
     public java.util.Optional<com.watchtower15.api.models.ServicesListSort> sort() {
         return java.util.Optional.ofNullable(sort.valueOrNull());
     }
 
-    /** Only services carrying at least one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
+    /** Only services with a step of this type, any of: <code>http</code>, <code>grpc</code>, <code>websocket</code>, <code>tcp</code>, <code>udp</code>, <code>icmp</code>, <code>dns</code>, <code>tls</code>, <code>smtp</code> and <code>wait</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>step_types=http&amp;step_types=grpc</code>) or send one value (<code>step_types=http</code>); <code>step_types[]=http</code> is accepted too. */
+    public java.util.Optional<java.util.List<com.watchtower15.api.models.StepTypes>> stepTypes() {
+        return java.util.Optional.ofNullable(stepTypes.valueOrNull());
+    }
+
+    /** Only services carrying these tags, as tag UUIDs: all of them, or with <code>with_figures</code> at least one of them. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
     public java.util.Optional<java.util.List<java.lang.String>> tagUuids() {
         return java.util.Optional.ofNullable(tagUuids.valueOrNull());
+    }
+
+    /** The end of a pinned window, epoch milliseconds or RFC 3339 with an offset, after <code>from</code>. A window that ends before the oldest data kept, or in the future, is refused. */
+    public java.util.Optional<java.lang.String> to() {
+        return java.util.Optional.ofNullable(to.valueOrNull());
+    }
+
+    /** Adds each service's run figures over a time window (<code>figures</code>) and the counts of <code>meta</code>. It changes three other parameters: <code>tag_uuids</code> matches any of the tags, no <code>sort</code> means worst first, and <code>sort=health</code> is that same order. The window and the filters below need it. */
+    public java.util.Optional<java.lang.Boolean> withFigures() {
+        return java.util.Optional.ofNullable(withFigures.valueOrNull());
     }
 
     /** A new builder. */
@@ -72,21 +128,41 @@ public final class ServicesListParams implements com.watchtower15.internal.Opera
     /** A builder that starts as this object. */
     public Builder toBuilder() {
         Builder b = new Builder();
+        b.attention = attention;
+        b.collectorState = collectorState;
         b.direction = direction;
+        b.from = from;
+        b.healthStatus = healthStatus;
         b.includeTotal = includeTotal;
         b.limit = limit;
         b.page = page;
         b.perPage = perPage;
+        b.period = period;
         b.search = search;
         b.sort = sort;
+        b.stepTypes = stepTypes;
         b.tagUuids = tagUuids;
+        b.to = to;
+        b.withFigures = withFigures;
         return b;
     }
 
     @Override
     public void writeQuery(com.watchtower15.internal.QueryWriter q) {
+        if (attention.isSet()) {
+            q.put("attention", attention.valueOrNull());
+        }
+        if (collectorState.isSet()) {
+            q.put("collector_state", collectorState.valueOrNull());
+        }
         if (direction.isSet()) {
             q.put("direction", direction.valueOrNull());
+        }
+        if (from.isSet()) {
+            q.put("from", from.valueOrNull());
+        }
+        if (healthStatus.isSet()) {
+            q.put("health_status", healthStatus.valueOrNull());
         }
         if (includeTotal.isSet()) {
             q.put("include_total", includeTotal.valueOrNull());
@@ -100,14 +176,26 @@ public final class ServicesListParams implements com.watchtower15.internal.Opera
         if (perPage.isSet()) {
             q.put("per_page", perPage.valueOrNull());
         }
+        if (period.isSet()) {
+            q.put("period", period.valueOrNull());
+        }
         if (search.isSet()) {
             q.put("search", search.valueOrNull());
         }
         if (sort.isSet()) {
             q.put("sort", sort.valueOrNull());
         }
+        if (stepTypes.isSet()) {
+            q.put("step_types", stepTypes.valueOrNull());
+        }
         if (tagUuids.isSet()) {
             q.put("tag_uuids", tagUuids.valueOrNull());
+        }
+        if (to.isSet()) {
+            q.put("to", to.valueOrNull());
+        }
+        if (withFigures.isSet()) {
+            q.put("with_figures", withFigures.valueOrNull());
         }
     }
 
@@ -133,42 +221,82 @@ public final class ServicesListParams implements com.watchtower15.internal.Opera
             return false;
         }
         ServicesListParams o = (ServicesListParams) other;
-        return direction.equals(o.direction)
+        return attention.equals(o.attention)
+                && collectorState.equals(o.collectorState)
+                && direction.equals(o.direction)
+                && from.equals(o.from)
+                && healthStatus.equals(o.healthStatus)
                 && includeTotal.equals(o.includeTotal)
                 && limit.equals(o.limit)
                 && page.equals(o.page)
                 && perPage.equals(o.perPage)
+                && period.equals(o.period)
                 && search.equals(o.search)
                 && sort.equals(o.sort)
-                && tagUuids.equals(o.tagUuids);
+                && stepTypes.equals(o.stepTypes)
+                && tagUuids.equals(o.tagUuids)
+                && to.equals(o.to)
+                && withFigures.equals(o.withFigures);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(direction, includeTotal, limit, page, perPage, search, sort, tagUuids);
+        return java.util.Objects.hash(attention, collectorState, direction, from, healthStatus, includeTotal, limit, page, perPage, period, search, sort, stepTypes, tagUuids, to, withFigures);
     }
 
     @Override
     public java.lang.String toString() {
-        return "ServicesListParams{" + "direction=" + direction + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "search=" + search + ", " + "sort=" + sort + ", " + "tag_uuids=" + tagUuids + "}";
+        return "ServicesListParams{" + "attention=" + attention + ", " + "collector_state=" + collectorState + ", " + "direction=" + direction + ", " + "from=" + from + ", " + "health_status=" + healthStatus + ", " + "include_total=" + includeTotal + ", " + "limit=" + limit + ", " + "page=" + page + ", " + "per_page=" + perPage + ", " + "period=" + period + ", " + "search=" + search + ", " + "sort=" + sort + ", " + "step_types=" + stepTypes + ", " + "tag_uuids=" + tagUuids + ", " + "to=" + to + ", " + "with_figures=" + withFigures + "}";
     }
 
     /** Builds a ServicesListParams. */
     public static final class Builder {
+        private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.ServicesListAttention>> attention = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.CollectorState>> collectorState = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.Direction> direction = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> from = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.HealthStatus>> healthStatus = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Boolean> includeTotal = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> limit = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> page = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.Long> perPage = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> period = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> search = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.ServicesListSort> sort = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.util.List<com.watchtower15.api.models.StepTypes>> stepTypes = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> tagUuids = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> to = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.Boolean> withFigures = com.watchtower15.internal.Slot.unset();
 
         private Builder() {}
 
-        /** The sort direction, <code>asc</code> (the default) or <code>desc</code>. */
+        /** Only services that need this attention, any of: <code>down</code> (checked, and its health is critical), <code>degrading</code> (a warning, a run time at 70 % or more of the run budget, or a collector passing under 90 % of its runs), <code>unchecked</code> (nothing checks it) and <code>snoozed</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>attention=down&amp;attention=degrading</code>) or send one value (<code>attention=down</code>); <code>attention[]=down</code> is accepted too. */
+        public Builder attention(java.util.@org.jspecify.annotations.Nullable List<com.watchtower15.api.models.ServicesListAttention> v) {
+            this.attention = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** Only services whose collectors are in this state, any of: <code>running</code>, <code>no_collector</code>, <code>refused</code> and <code>paused</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>collector_state=running&amp;collector_state=no_collector</code>) or send one value (<code>collector_state=running</code>); <code>collector_state[]=running</code> is accepted too. */
+        public Builder collectorState(java.util.@org.jspecify.annotations.Nullable List<com.watchtower15.api.models.CollectorState> v) {
+            this.collectorState = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** The sort direction, <code>asc</code> (the default) or <code>desc</code>; ignored when <code>with_figures</code> is on and no <code>sort</code> is given. */
         public Builder direction(com.watchtower15.api.models.@org.jspecify.annotations.Nullable Direction v) {
             this.direction = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** The start of a pinned window, epoch milliseconds or RFC 3339 with an offset. Needs <code>to</code>. A start before the oldest data kept is served from it. */
+        public Builder from(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.from = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** Only services of this health, any of: <code>critical</code>, <code>warning</code>, <code>healthy</code>, <code>unknown</code> and <code>paused</code> (switched off). Needs <code>with_figures</code>. A list: repeat the parameter (<code>health_status=critical&amp;health_status=warning</code>) or send one value (<code>health_status=critical</code>); <code>health_status[]=critical</code> is accepted too. */
+        public Builder healthStatus(java.util.@org.jspecify.annotations.Nullable List<com.watchtower15.api.models.HealthStatus> v) {
+            this.healthStatus = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
             return this;
         }
 
@@ -196,21 +324,45 @@ public final class ServicesListParams implements com.watchtower15.internal.Opera
             return this;
         }
 
+        /** A relative window ending now: 1 to 9999 minutes, hours, days or weeks (<code>3h</code>, <code>2w</code>). Not with <code>from</code> and <code>to</code>. The operation names its longest window and its default. */
+        public Builder period(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.period = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
         /** Only services whose name or host contains this text. */
         public Builder search(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.search = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 
-        /** The column to sort by: <code>name</code>, <code>health</code>, <code>last_scan</code> or <code>response_time</code>. */
+        /** The column to sort by: <code>name</code> (the default), <code>health</code> (by severity), <code>last_scan</code> or <code>response_time</code>; with <code>with_figures</code> also <code>uptime</code> and <code>budget_share</code>, no <code>sort</code> is worst first, and <code>health</code> is that same order. */
         public Builder sort(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ServicesListSort v) {
             this.sort = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 
-        /** Only services carrying at least one of these tags, as tag UUIDs. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
+        /** Only services with a step of this type, any of: <code>http</code>, <code>grpc</code>, <code>websocket</code>, <code>tcp</code>, <code>udp</code>, <code>icmp</code>, <code>dns</code>, <code>tls</code>, <code>smtp</code> and <code>wait</code>. Needs <code>with_figures</code>. A list: repeat the parameter (<code>step_types=http&amp;step_types=grpc</code>) or send one value (<code>step_types=http</code>); <code>step_types[]=http</code> is accepted too. */
+        public Builder stepTypes(java.util.@org.jspecify.annotations.Nullable List<com.watchtower15.api.models.StepTypes> v) {
+            this.stepTypes = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** Only services carrying these tags, as tag UUIDs: all of them, or with <code>with_figures</code> at least one of them. A list: repeat the parameter (<code>tag_uuids=&lt;uuid&gt;&amp;tag_uuids=&lt;uuid&gt;</code>) or send one value (<code>tag_uuids=&lt;uuid&gt;</code>); <code>tag_uuids[]=&lt;uuid&gt;</code> is accepted too. */
         public Builder tagUuids(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.tagUuids = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** The end of a pinned window, epoch milliseconds or RFC 3339 with an offset, after <code>from</code>. A window that ends before the oldest data kept, or in the future, is refused. */
+        public Builder to(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.to = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** Adds each service's run figures over a time window (<code>figures</code>) and the counts of <code>meta</code>. It changes three other parameters: <code>tag_uuids</code> matches any of the tags, no <code>sort</code> means worst first, and <code>sort=health</code> is that same order. The window and the filters below need it. */
+        public Builder withFigures(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
+            this.withFigures = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

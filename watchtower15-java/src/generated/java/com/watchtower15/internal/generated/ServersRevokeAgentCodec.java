@@ -32,6 +32,20 @@ public final class ServersRevokeAgentCodec implements com.watchtower15.internal.
                         b.lastSeenAt(com.watchtower15.internal.json.Codecs.INSTANT.read(in));
                     }
                     break;
+                case "network_account":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.networkAccount(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
+                case "service_account":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.serviceAccount(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "status":
                     b.status(com.watchtower15.internal.json.Codecs.STRING.read(in));
                     break;
@@ -69,15 +83,25 @@ public final class ServersRevokeAgentCodec implements com.watchtower15.internal.
             out.name("last_seen_at");
             com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
         }
-        java.lang.String v3 = v.status();
-        if (v3 != null) {
-            out.name("status");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v3);
+        java.util.Optional<java.lang.String> v3 = v.networkAccount();
+        if (v3.isPresent()) {
+            out.name("network_account");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        java.util.Optional<java.lang.String> v4 = v.version();
+        java.util.Optional<java.lang.String> v4 = v.serviceAccount();
         if (v4.isPresent()) {
-            out.name("version");
+            out.name("service_account");
             com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
+        }
+        java.lang.String v5 = v.status();
+        if (v5 != null) {
+            out.name("status");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5);
+        }
+        java.util.Optional<java.lang.String> v6 = v.version();
+        if (v6.isPresent()) {
+            out.name("version");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v6.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

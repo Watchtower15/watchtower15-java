@@ -5,16 +5,32 @@ package com.watchtower15.api.models;
 public final class DatabasesQueriesSort implements com.watchtower15.internal.json.OpenEnum {
     /** <code>avg_time</code>. */
     public static final DatabasesQueriesSort AVG_TIME = new DatabasesQueriesSort("avg_time");
+    /** <code>blocking</code>. */
+    public static final DatabasesQueriesSort BLOCKING = new DatabasesQueriesSort("blocking");
     /** <code>calls</code>. */
     public static final DatabasesQueriesSort CALLS = new DatabasesQueriesSort("calls");
+    /** <code>cpu</code>. */
+    public static final DatabasesQueriesSort CPU = new DatabasesQueriesSort("cpu");
     /** <code>errors</code>. */
     public static final DatabasesQueriesSort ERRORS = new DatabasesQueriesSort("errors");
     /** <code>impact</code>. */
     public static final DatabasesQueriesSort IMPACT = new DatabasesQueriesSort("impact");
+    /** <code>logical_reads</code>. */
+    public static final DatabasesQueriesSort LOGICAL_READS = new DatabasesQueriesSort("logical_reads");
     /** <code>no_index</code>. */
     public static final DatabasesQueriesSort NO_INDEX = new DatabasesQueriesSort("no_index");
+    /** <code>physical_reads</code>. */
+    public static final DatabasesQueriesSort PHYSICAL_READS = new DatabasesQueriesSort("physical_reads");
+    /** <code>plan_count</code>. */
+    public static final DatabasesQueriesSort PLAN_COUNT = new DatabasesQueriesSort("plan_count");
+    /** <code>rows</code>. */
+    public static final DatabasesQueriesSort ROWS = new DatabasesQueriesSort("rows");
     /** <code>rows_examined</code>. */
     public static final DatabasesQueriesSort ROWS_EXAMINED = new DatabasesQueriesSort("rows_examined");
+    /** <code>shared_read</code>. */
+    public static final DatabasesQueriesSort SHARED_READ = new DatabasesQueriesSort("shared_read");
+    /** <code>temp_written</code>. */
+    public static final DatabasesQueriesSort TEMP_WRITTEN = new DatabasesQueriesSort("temp_written");
     /** <code>total_time</code>. */
     public static final DatabasesQueriesSort TOTAL_TIME = new DatabasesQueriesSort("total_time");
 
@@ -29,16 +45,32 @@ public final class DatabasesQueriesSort implements com.watchtower15.internal.jso
         switch (value) {
             case "avg_time":
                 return AVG_TIME;
+            case "blocking":
+                return BLOCKING;
             case "calls":
                 return CALLS;
+            case "cpu":
+                return CPU;
             case "errors":
                 return ERRORS;
             case "impact":
                 return IMPACT;
+            case "logical_reads":
+                return LOGICAL_READS;
             case "no_index":
                 return NO_INDEX;
+            case "physical_reads":
+                return PHYSICAL_READS;
+            case "plan_count":
+                return PLAN_COUNT;
+            case "rows":
+                return ROWS;
             case "rows_examined":
                 return ROWS_EXAMINED;
+            case "shared_read":
+                return SHARED_READ;
+            case "temp_written":
+                return TEMP_WRITTEN;
             case "total_time":
                 return TOTAL_TIME;
             default:
@@ -57,16 +89,32 @@ public final class DatabasesQueriesSort implements com.watchtower15.internal.jso
         switch (value) {
             case "avg_time":
                 return Known.AVG_TIME;
+            case "blocking":
+                return Known.BLOCKING;
             case "calls":
                 return Known.CALLS;
+            case "cpu":
+                return Known.CPU;
             case "errors":
                 return Known.ERRORS;
             case "impact":
                 return Known.IMPACT;
+            case "logical_reads":
+                return Known.LOGICAL_READS;
             case "no_index":
                 return Known.NO_INDEX;
+            case "physical_reads":
+                return Known.PHYSICAL_READS;
+            case "plan_count":
+                return Known.PLAN_COUNT;
+            case "rows":
+                return Known.ROWS;
             case "rows_examined":
                 return Known.ROWS_EXAMINED;
+            case "shared_read":
+                return Known.SHARED_READ;
+            case "temp_written":
+                return Known.TEMP_WRITTEN;
             case "total_time":
                 return Known.TOTAL_TIME;
             default:
@@ -92,11 +140,19 @@ public final class DatabasesQueriesSort implements com.watchtower15.internal.jso
     /** The values this SDK knows. */
     public enum Known {
         AVG_TIME,
+        BLOCKING,
         CALLS,
+        CPU,
         ERRORS,
         IMPACT,
+        LOGICAL_READS,
         NO_INDEX,
+        PHYSICAL_READS,
+        PLAN_COUNT,
+        ROWS,
         ROWS_EXAMINED,
+        SHARED_READ,
+        TEMP_WRITTEN,
         TOTAL_TIME,
         _UNKNOWN
     }

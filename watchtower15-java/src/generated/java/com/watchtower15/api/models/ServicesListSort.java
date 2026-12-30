@@ -3,6 +3,8 @@
 package com.watchtower15.api.models;
 
 public final class ServicesListSort implements com.watchtower15.internal.json.OpenEnum {
+    /** <code>budget_share</code>. */
+    public static final ServicesListSort BUDGET_SHARE = new ServicesListSort("budget_share");
     /** <code>health</code>. */
     public static final ServicesListSort HEALTH = new ServicesListSort("health");
     /** <code>last_scan</code>. */
@@ -11,6 +13,8 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
     public static final ServicesListSort NAME = new ServicesListSort("name");
     /** <code>response_time</code>. */
     public static final ServicesListSort RESPONSE_TIME = new ServicesListSort("response_time");
+    /** <code>uptime</code>. */
+    public static final ServicesListSort UPTIME = new ServicesListSort("uptime");
 
     private final java.lang.String value;
 
@@ -21,6 +25,8 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
     /** The constant for a value, or a new instance for a value newer than this SDK. */
     public static ServicesListSort of(java.lang.String value) {
         switch (value) {
+            case "budget_share":
+                return BUDGET_SHARE;
             case "health":
                 return HEALTH;
             case "last_scan":
@@ -29,6 +35,8 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
                 return NAME;
             case "response_time":
                 return RESPONSE_TIME;
+            case "uptime":
+                return UPTIME;
             default:
                 return new ServicesListSort(value);
         }
@@ -43,6 +51,8 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
     /** The known value, or <code>_UNKNOWN</code> for one newer than this SDK. */
     public Known known() {
         switch (value) {
+            case "budget_share":
+                return Known.BUDGET_SHARE;
             case "health":
                 return Known.HEALTH;
             case "last_scan":
@@ -51,6 +61,8 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
                 return Known.NAME;
             case "response_time":
                 return Known.RESPONSE_TIME;
+            case "uptime":
+                return Known.UPTIME;
             default:
                 return Known._UNKNOWN;
         }
@@ -73,10 +85,12 @@ public final class ServicesListSort implements com.watchtower15.internal.json.Op
 
     /** The values this SDK knows. */
     public enum Known {
+        BUDGET_SHARE,
         HEALTH,
         LAST_SCAN,
         NAME,
         RESPONSE_TIME,
+        UPTIME,
         _UNKNOWN
     }
 }

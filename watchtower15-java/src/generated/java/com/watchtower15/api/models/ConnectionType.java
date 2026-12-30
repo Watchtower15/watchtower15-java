@@ -2,14 +2,18 @@
 
 package com.watchtower15.api.models;
 
-/** How the collector reaches the database: <code>socket</code>, <code>loopback</code>, <code>private_network</code> or <code>public_endpoint</code>. */
+/** How the collector will reach the database. Servers whose operating system cannot use it are left out; give <code>provider</code> with it. */
 public final class ConnectionType implements com.watchtower15.internal.json.OpenEnum {
     /** <code>loopback</code>. */
     public static final ConnectionType LOOPBACK = new ConnectionType("loopback");
+    /** <code>named_pipe</code>. */
+    public static final ConnectionType NAMED_PIPE = new ConnectionType("named_pipe");
     /** <code>private_network</code>. */
     public static final ConnectionType PRIVATE_NETWORK = new ConnectionType("private_network");
     /** <code>public_endpoint</code>. */
     public static final ConnectionType PUBLIC_ENDPOINT = new ConnectionType("public_endpoint");
+    /** <code>shared_memory</code>. */
+    public static final ConnectionType SHARED_MEMORY = new ConnectionType("shared_memory");
     /** <code>socket</code>. */
     public static final ConnectionType SOCKET = new ConnectionType("socket");
 
@@ -24,10 +28,14 @@ public final class ConnectionType implements com.watchtower15.internal.json.Open
         switch (value) {
             case "loopback":
                 return LOOPBACK;
+            case "named_pipe":
+                return NAMED_PIPE;
             case "private_network":
                 return PRIVATE_NETWORK;
             case "public_endpoint":
                 return PUBLIC_ENDPOINT;
+            case "shared_memory":
+                return SHARED_MEMORY;
             case "socket":
                 return SOCKET;
             default:
@@ -46,10 +54,14 @@ public final class ConnectionType implements com.watchtower15.internal.json.Open
         switch (value) {
             case "loopback":
                 return Known.LOOPBACK;
+            case "named_pipe":
+                return Known.NAMED_PIPE;
             case "private_network":
                 return Known.PRIVATE_NETWORK;
             case "public_endpoint":
                 return Known.PUBLIC_ENDPOINT;
+            case "shared_memory":
+                return Known.SHARED_MEMORY;
             case "socket":
                 return Known.SOCKET;
             default:
@@ -75,8 +87,10 @@ public final class ConnectionType implements com.watchtower15.internal.json.Open
     /** The values this SDK knows. */
     public enum Known {
         LOOPBACK,
+        NAMED_PIPE,
         PRIVATE_NETWORK,
         PUBLIC_ENDPOINT,
+        SHARED_MEMORY,
         SOCKET,
         _UNKNOWN
     }

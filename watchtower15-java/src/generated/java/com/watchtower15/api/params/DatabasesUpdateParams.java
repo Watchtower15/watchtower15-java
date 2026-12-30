@@ -11,7 +11,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
     private final com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef;
     private final com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.params.DatabasesUpdateParamsCollectors> collectors;
-    private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType;
+    private final com.watchtower15.internal.Slot<java.lang.String> connectionDatabase;
+    private final com.watchtower15.internal.Slot<com.watchtower15.api.models.DatabasesUpdateBodyConnectionType> connectionType;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef;
     private final com.watchtower15.internal.Slot<java.lang.String> description;
     private final com.watchtower15.internal.Slot<java.lang.String> endpointDatabase;
@@ -39,6 +40,7 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         this.cloudIdentityRef = b.cloudIdentityRef;
         this.cloudResourceRef = b.cloudResourceRef;
         this.collectors = b.collectors;
+        this.connectionDatabase = b.connectionDatabase;
         this.connectionType = b.connectionType;
         this.credentialRef = b.credentialRef;
         this.description = b.description;
@@ -95,8 +97,13 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         return java.util.Optional.ofNullable(collectors.valueOrNull());
     }
 
-    /** How the collector reaches the database: <code>socket</code>, <code>loopback</code>, <code>private_network</code> or <code>public_endpoint</code>. */
-    public java.util.Optional<com.watchtower15.api.models.ConnectionType> connectionType() {
+    /** The database the collector connects to first (PostgreSQL), such as <code>postgres</code>, <code>defaultdb</code> or <code>neondb</code>; at most 63 bytes. Null leaves the engine's default. */
+    public java.util.Optional<java.lang.String> connectionDatabase() {
+        return java.util.Optional.ofNullable(connectionDatabase.valueOrNull());
+    }
+
+    /** How the collector reaches the database: <code>socket</code>, <code>loopback</code>, <code>private_network</code>, <code>public_endpoint</code>, or, for SQL Server on the Windows server that runs it, <code>shared_memory</code> or <code>named_pipe</code>. */
+    public java.util.Optional<com.watchtower15.api.models.DatabasesUpdateBodyConnectionType> connectionType() {
         return java.util.Optional.ofNullable(connectionType.valueOrNull());
     }
 
@@ -205,6 +212,7 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         b.cloudIdentityRef = cloudIdentityRef;
         b.cloudResourceRef = cloudResourceRef;
         b.collectors = collectors;
+        b.connectionDatabase = connectionDatabase;
         b.connectionType = connectionType;
         b.credentialRef = credentialRef;
         b.description = description;
@@ -302,13 +310,22 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 com.watchtower15.internal.json.Codecs.<com.watchtower15.api.params.DatabasesUpdateParamsCollectors>writable().write(out, v);
             }
         }
-        if (connectionType.isSet()) {
-            out.name("connection_type");
-            com.watchtower15.api.models.ConnectionType v = connectionType.valueOrNull();
+        if (connectionDatabase.isSet()) {
+            out.name("connection_database");
+            java.lang.String v = connectionDatabase.valueOrNull();
             if (v == null) {
                 out.nullValue();
             } else {
-                com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.ConnectionType::of).write(out, v);
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
+        if (connectionType.isSet()) {
+            out.name("connection_type");
+            com.watchtower15.api.models.DatabasesUpdateBodyConnectionType v = connectionType.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.DatabasesUpdateBodyConnectionType::of).write(out, v);
             }
         }
         if (credentialRef.isSet()) {
@@ -489,6 +506,7 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
                 && cloudIdentityRef.equals(o.cloudIdentityRef)
                 && cloudResourceRef.equals(o.cloudResourceRef)
                 && collectors.equals(o.collectors)
+                && connectionDatabase.equals(o.connectionDatabase)
                 && connectionType.equals(o.connectionType)
                 && credentialRef.equals(o.credentialRef)
                 && description.equals(o.description)
@@ -512,12 +530,12 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(authMethod, azureElasticPool, azureUnit, caSource, cloudIdentityRef, cloudResourceRef, collectors, connectionType, credentialRef, description, endpointDatabase, endpointHost, endpointInstanceName, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
+        return java.util.Objects.hash(authMethod, azureElasticPool, azureUnit, caSource, cloudIdentityRef, cloudResourceRef, collectors, connectionDatabase, connectionType, credentialRef, description, endpointDatabase, endpointHost, endpointInstanceName, endpointPort, hostServerUuid, name, privacyMode, provider, providerEdition, redactionKeyRef, setupComplete, socketPath, storage, tagUuids, tlsMode, tlsServerName);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "azure_elastic_pool=" + azureElasticPool + ", " + "azure_unit=" + azureUnit + ", " + "ca_source=" + caSource + ", " + "cloud_identity_ref=" + cloudIdentityRef + ", " + "cloud_resource_ref=" + cloudResourceRef + ", " + "collectors=" + collectors + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_database=" + endpointDatabase + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_instance_name=" + endpointInstanceName + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
+        return "DatabasesUpdateParams{" + "auth_method=" + authMethod + ", " + "azure_elastic_pool=" + azureElasticPool + ", " + "azure_unit=" + azureUnit + ", " + "ca_source=" + caSource + ", " + "cloud_identity_ref=" + cloudIdentityRef + ", " + "cloud_resource_ref=" + cloudResourceRef + ", " + "collectors=" + collectors + ", " + "connection_database=" + connectionDatabase + ", " + "connection_type=" + connectionType + ", " + "credential_ref=" + credentialRef + ", " + "description=" + description + ", " + "endpoint_database=" + endpointDatabase + ", " + "endpoint_host=" + endpointHost + ", " + "endpoint_instance_name=" + endpointInstanceName + ", " + "endpoint_port=" + endpointPort + ", " + "host_server_uuid=" + hostServerUuid + ", " + "name=" + name + ", " + "privacy_mode=" + privacyMode + ", " + "provider=" + provider + ", " + "provider_edition=" + providerEdition + ", " + "redaction_key_ref=" + redactionKeyRef + ", " + "setup_complete=" + setupComplete + ", " + "socket_path=" + socketPath + ", " + "storage=" + storage + ", " + "tag_uuids=" + tagUuids + ", " + "tls_mode=" + tlsMode + ", " + "tls_server_name=" + tlsServerName + "}";
     }
 
     /** Builds a DatabasesUpdateParams. */
@@ -529,7 +547,8 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
         private com.watchtower15.internal.Slot<java.lang.String> cloudIdentityRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> cloudResourceRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.params.DatabasesUpdateParamsCollectors> collectors = com.watchtower15.internal.Slot.unset();
-        private com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> connectionDatabase = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<com.watchtower15.api.models.DatabasesUpdateBodyConnectionType> connectionType = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> credentialRef = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> description = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.lang.String> endpointDatabase = com.watchtower15.internal.Slot.unset();
@@ -593,8 +612,14 @@ public final class DatabasesUpdateParams implements com.watchtower15.internal.Op
             return this;
         }
 
-        /** How the collector reaches the database: <code>socket</code>, <code>loopback</code>, <code>private_network</code> or <code>public_endpoint</code>. */
-        public Builder connectionType(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ConnectionType v) {
+        /** The database the collector connects to first (PostgreSQL), such as <code>postgres</code>, <code>defaultdb</code> or <code>neondb</code>; at most 63 bytes. Null leaves the engine's default. */
+        public Builder connectionDatabase(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.connectionDatabase = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** How the collector reaches the database: <code>socket</code>, <code>loopback</code>, <code>private_network</code>, <code>public_endpoint</code>, or, for SQL Server on the Windows server that runs it, <code>shared_memory</code> or <code>named_pipe</code>. */
+        public Builder connectionType(com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesUpdateBodyConnectionType v) {
             this.connectionType = com.watchtower15.internal.Slot.of(v);
             return this;
         }

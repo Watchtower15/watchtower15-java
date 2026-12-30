@@ -93,6 +93,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
     }
 
     @Override
+    public com.watchtower15.api.models.DatabasesOperations operations(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+        return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_OPERATIONS, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesOperationsCodec.INSTANCE, options);
+    }
+
+    @Override
     public com.watchtower15.api.models.DatabasesPause pause(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
         return runner.send(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_PAUSE, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesPauseCodec.INSTANCE, options);
     }
@@ -237,6 +242,11 @@ public final class DatabasesServiceImpl implements com.watchtower15.api.services
         @Override
         public com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesMetrics> metrics(java.lang.String databaseUuid, com.watchtower15.api.params.@org.jspecify.annotations.Nullable DatabasesMetricsParams params, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
             return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_METRICS, new java.lang.String[] {databaseUuid}, params, com.watchtower15.internal.generated.DatabasesMetricsCodec.INSTANCE, options);
+        }
+
+        @Override
+        public com.watchtower15.RawResponse<com.watchtower15.api.models.DatabasesOperations> operations(java.lang.String databaseUuid, com.watchtower15.@org.jspecify.annotations.Nullable RequestOptions options) {
+            return runner.sendRaw(com.watchtower15.internal.generated.OperationTable.PUBLIC_DATABASES_OPERATIONS, new java.lang.String[] {databaseUuid}, null, com.watchtower15.internal.generated.DatabasesOperationsCodec.INSTANCE, options);
         }
 
         @Override

@@ -3,26 +3,44 @@
 package com.watchtower15.api.models;
 
 public final class DatabasesCollectorsCollectorsItem {
+    private final java.lang.@org.jspecify.annotations.Nullable String agentNetworkAccount;
+    private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCollectorsCollectorsItemAuthWarning authWarning;
     private final java.lang.Boolean eligible;
     private final java.lang.@org.jspecify.annotations.Nullable String excludedBecause;
     private final java.time.@org.jspecify.annotations.Nullable Instant lastProbeAt;
+    private final java.lang.@org.jspecify.annotations.Nullable String lastProbeAuthScheme;
     private final java.lang.@org.jspecify.annotations.Nullable Boolean lastProbeOk;
     private final java.lang.@org.jspecify.annotations.Nullable String lastProbeReason;
+    private final java.lang.@org.jspecify.annotations.Nullable Long lastProbeTcpPort;
     private final java.lang.Boolean probePending;
     private final java.lang.String role;
     private final com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCollectorsCollectorsItemServer server;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
 
     private DatabasesCollectorsCollectorsItem(Builder b) {
+        this.agentNetworkAccount = b.agentNetworkAccount;
+        this.authWarning = b.authWarning;
         this.eligible = com.watchtower15.internal.Require.field(b.eligible, "eligible");
         this.excludedBecause = b.excludedBecause;
         this.lastProbeAt = b.lastProbeAt;
+        this.lastProbeAuthScheme = b.lastProbeAuthScheme;
         this.lastProbeOk = b.lastProbeOk;
         this.lastProbeReason = b.lastProbeReason;
+        this.lastProbeTcpPort = b.lastProbeTcpPort;
         this.probePending = com.watchtower15.internal.Require.field(b.probePending, "probe_pending");
         this.role = com.watchtower15.internal.Require.field(b.role, "role");
         this.server = b.server;
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
+    }
+
+    /** The Windows account the server is on the network; null unless the key also holds the servers.view scope and its owner may view servers, on Linux, and until the agent reports it. */
+    public java.util.Optional<java.lang.String> agentNetworkAccount() {
+        return java.util.Optional.ofNullable(agentNetworkAccount);
+    }
+
+    /** Set when a Windows login over the network fell back to NTLM; null otherwise. */
+    public java.util.Optional<com.watchtower15.api.models.DatabasesCollectorsCollectorsItemAuthWarning> authWarning() {
+        return java.util.Optional.ofNullable(authWarning);
     }
 
     /** Whether the server can take the collector's place right now. */
@@ -40,6 +58,11 @@ public final class DatabasesCollectorsCollectorsItem {
         return java.util.Optional.ofNullable(lastProbeAt);
     }
 
+    /** How the collector's last connection signed in, as the server named it: <code>SQL</code>, <code>NTLM</code> or <code>KERBEROS</code>; null when it did not say. */
+    public java.util.Optional<java.lang.String> lastProbeAuthScheme() {
+        return java.util.Optional.ofNullable(lastProbeAuthScheme);
+    }
+
     /** Whether the last probe succeeded; null before the first probe. */
     public java.util.Optional<java.lang.Boolean> lastProbeOk() {
         return java.util.Optional.ofNullable(lastProbeOk);
@@ -48,6 +71,11 @@ public final class DatabasesCollectorsCollectorsItem {
     /** Why the last probe failed, in a short code; null when it succeeded or has not run. */
     public java.util.Optional<java.lang.String> lastProbeReason() {
         return java.util.Optional.ofNullable(lastProbeReason);
+    }
+
+    /** The server port the last connection reached; null for a connection that uses none, and when it did not say. */
+    public java.util.Optional<java.lang.Long> lastProbeTcpPort() {
+        return java.util.Optional.ofNullable(lastProbeTcpPort);
     }
 
     /** Whether a probe has been requested and has not answered yet. */
@@ -83,11 +111,15 @@ public final class DatabasesCollectorsCollectorsItem {
     /** A builder that starts as this object. */
     public Builder toBuilder() {
         Builder b = new Builder();
+        b.agentNetworkAccount = agentNetworkAccount;
+        b.authWarning = authWarning;
         b.eligible = eligible;
         b.excludedBecause = excludedBecause;
         b.lastProbeAt = lastProbeAt;
+        b.lastProbeAuthScheme = lastProbeAuthScheme;
         b.lastProbeOk = lastProbeOk;
         b.lastProbeReason = lastProbeReason;
+        b.lastProbeTcpPort = lastProbeTcpPort;
         b.probePending = probePending;
         b.role = role;
         b.server = server;
@@ -104,11 +136,15 @@ public final class DatabasesCollectorsCollectorsItem {
             return false;
         }
         DatabasesCollectorsCollectorsItem o = (DatabasesCollectorsCollectorsItem) other;
-        return java.util.Objects.equals(eligible, o.eligible)
+        return java.util.Objects.equals(agentNetworkAccount, o.agentNetworkAccount)
+                && java.util.Objects.equals(authWarning, o.authWarning)
+                && java.util.Objects.equals(eligible, o.eligible)
                 && java.util.Objects.equals(excludedBecause, o.excludedBecause)
                 && java.util.Objects.equals(lastProbeAt, o.lastProbeAt)
+                && java.util.Objects.equals(lastProbeAuthScheme, o.lastProbeAuthScheme)
                 && java.util.Objects.equals(lastProbeOk, o.lastProbeOk)
                 && java.util.Objects.equals(lastProbeReason, o.lastProbeReason)
+                && java.util.Objects.equals(lastProbeTcpPort, o.lastProbeTcpPort)
                 && java.util.Objects.equals(probePending, o.probePending)
                 && java.util.Objects.equals(role, o.role)
                 && java.util.Objects.equals(server, o.server)
@@ -117,27 +153,41 @@ public final class DatabasesCollectorsCollectorsItem {
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(eligible, excludedBecause, lastProbeAt, lastProbeOk, lastProbeReason, probePending, role, server, additionalProperties);
+        return java.util.Objects.hash(agentNetworkAccount, authWarning, eligible, excludedBecause, lastProbeAt, lastProbeAuthScheme, lastProbeOk, lastProbeReason, lastProbeTcpPort, probePending, role, server, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesCollectorsCollectorsItem{" + "eligible=" + eligible + ", excluded_because=" + excludedBecause + ", last_probe_at=" + lastProbeAt + ", last_probe_ok=" + lastProbeOk + ", last_probe_reason=" + lastProbeReason + ", probe_pending=" + probePending + ", role=" + role + ", server=" + server + "}";
+        return "DatabasesCollectorsCollectorsItem{" + "agent_network_account=" + agentNetworkAccount + ", auth_warning=" + authWarning + ", eligible=" + eligible + ", excluded_because=" + excludedBecause + ", last_probe_at=" + lastProbeAt + ", last_probe_auth_scheme=" + lastProbeAuthScheme + ", last_probe_ok=" + lastProbeOk + ", last_probe_reason=" + lastProbeReason + ", last_probe_tcp_port=" + lastProbeTcpPort + ", probe_pending=" + probePending + ", role=" + role + ", server=" + server + "}";
     }
 
     /** Builds a DatabasesCollectorsCollectorsItem. */
     public static final class Builder {
+        private java.lang.@org.jspecify.annotations.Nullable String agentNetworkAccount;
+        private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCollectorsCollectorsItemAuthWarning authWarning;
         private java.lang.@org.jspecify.annotations.Nullable Boolean eligible;
         private java.lang.@org.jspecify.annotations.Nullable String excludedBecause;
         private java.time.@org.jspecify.annotations.Nullable Instant lastProbeAt;
+        private java.lang.@org.jspecify.annotations.Nullable String lastProbeAuthScheme;
         private java.lang.@org.jspecify.annotations.Nullable Boolean lastProbeOk;
         private java.lang.@org.jspecify.annotations.Nullable String lastProbeReason;
+        private java.lang.@org.jspecify.annotations.Nullable Long lastProbeTcpPort;
         private java.lang.@org.jspecify.annotations.Nullable Boolean probePending;
         private java.lang.@org.jspecify.annotations.Nullable String role;
         private com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCollectorsCollectorsItemServer server;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
 
         private Builder() {}
+
+        public Builder agentNetworkAccount(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.agentNetworkAccount = v;
+            return this;
+        }
+
+        public Builder authWarning(com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesCollectorsCollectorsItemAuthWarning v) {
+            this.authWarning = v;
+            return this;
+        }
 
         public Builder eligible(boolean v) {
             this.eligible = v;
@@ -154,6 +204,11 @@ public final class DatabasesCollectorsCollectorsItem {
             return this;
         }
 
+        public Builder lastProbeAuthScheme(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.lastProbeAuthScheme = v;
+            return this;
+        }
+
         public Builder lastProbeOk(java.lang.@org.jspecify.annotations.Nullable Boolean v) {
             this.lastProbeOk = v;
             return this;
@@ -161,6 +216,11 @@ public final class DatabasesCollectorsCollectorsItem {
 
         public Builder lastProbeReason(java.lang.@org.jspecify.annotations.Nullable String v) {
             this.lastProbeReason = v;
+            return this;
+        }
+
+        public Builder lastProbeTcpPort(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.lastProbeTcpPort = v;
             return this;
         }
 

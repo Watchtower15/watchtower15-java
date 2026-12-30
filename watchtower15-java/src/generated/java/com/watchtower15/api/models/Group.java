@@ -5,8 +5,18 @@ package com.watchtower15.api.models;
 public final class Group implements com.watchtower15.internal.json.OpenEnum {
     /** <code>configuration</code>. */
     public static final Group CONFIGURATION = new Group("configuration");
+    /** <code>databases</code>. */
+    public static final Group DATABASES = new Group("databases");
+    /** <code>durability</code>. */
+    public static final Group DURABILITY = new Group("durability");
     /** <code>hardening</code>. */
     public static final Group HARDENING = new Group("hardening");
+    /** <code>lifecycle</code>. */
+    public static final Group LIFECYCLE = new Group("lifecycle");
+    /** <code>maintenance</code>. */
+    public static final Group MAINTENANCE = new Group("maintenance");
+    /** <code>operations</code>. */
+    public static final Group OPERATIONS = new Group("operations");
     /** <code>schema</code>. */
     public static final Group SCHEMA = new Group("schema");
     /** <code>workload</code>. */
@@ -23,8 +33,18 @@ public final class Group implements com.watchtower15.internal.json.OpenEnum {
         switch (value) {
             case "configuration":
                 return CONFIGURATION;
+            case "databases":
+                return DATABASES;
+            case "durability":
+                return DURABILITY;
             case "hardening":
                 return HARDENING;
+            case "lifecycle":
+                return LIFECYCLE;
+            case "maintenance":
+                return MAINTENANCE;
+            case "operations":
+                return OPERATIONS;
             case "schema":
                 return SCHEMA;
             case "workload":
@@ -45,8 +65,18 @@ public final class Group implements com.watchtower15.internal.json.OpenEnum {
         switch (value) {
             case "configuration":
                 return Known.CONFIGURATION;
+            case "databases":
+                return Known.DATABASES;
+            case "durability":
+                return Known.DURABILITY;
             case "hardening":
                 return Known.HARDENING;
+            case "lifecycle":
+                return Known.LIFECYCLE;
+            case "maintenance":
+                return Known.MAINTENANCE;
+            case "operations":
+                return Known.OPERATIONS;
             case "schema":
                 return Known.SCHEMA;
             case "workload":
@@ -74,7 +104,12 @@ public final class Group implements com.watchtower15.internal.json.OpenEnum {
     /** The values this SDK knows. */
     public enum Known {
         CONFIGURATION,
+        DATABASES,
+        DURABILITY,
         HARDENING,
+        LIFECYCLE,
+        MAINTENANCE,
+        OPERATIONS,
         SCHEMA,
         WORKLOAD,
         _UNKNOWN

@@ -5,43 +5,91 @@ package com.watchtower15.api.models;
 /** All the other statements: the window's totals less the rows shown; null for a counts-only database. */
 public final class DatabasesQueriesOther {
     private final java.lang.@org.jspecify.annotations.Nullable Double avgWaitUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long blockedTicks;
+    private final java.lang.@org.jspecify.annotations.Nullable Long blockingTicks;
     private final java.lang.Long calls;
+    private final java.lang.@org.jspecify.annotations.Nullable Long cpuTimeUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long deadlocks;
     private final java.lang.Long errors;
     private final java.lang.Long fullJoins;
     private final java.lang.Long fullScans;
+    private final java.lang.@org.jspecify.annotations.Nullable Long ioReadUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long ioWriteUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long localBlksHit;
+    private final java.lang.@org.jspecify.annotations.Nullable Long localBlksRead;
+    private final java.lang.@org.jspecify.annotations.Nullable Long localBlksWritten;
     private final java.lang.Long lockTimeUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long logicalReads;
+    private final java.lang.@org.jspecify.annotations.Nullable Long logicalWrites;
+    private final java.lang.@org.jspecify.annotations.Nullable Long memoryUsedKb;
     private final java.lang.Long noGoodIndexUsed;
     private final java.lang.@org.jspecify.annotations.Nullable Double noIndexShare;
     private final java.lang.Long noIndexUsed;
+    private final java.lang.@org.jspecify.annotations.Nullable Long physicalReads;
+    private final java.lang.@org.jspecify.annotations.Nullable Long planUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long rows;
     private final java.lang.Long rowsAffected;
     private final java.lang.Long rowsExamined;
     private final java.lang.@org.jspecify.annotations.Nullable Double rowsExaminedPerRowSent;
     private final java.lang.Long rowsSent;
+    private final java.lang.@org.jspecify.annotations.Nullable Long sharedBlksDirtied;
+    private final java.lang.@org.jspecify.annotations.Nullable Long sharedBlksHit;
+    private final java.lang.@org.jspecify.annotations.Nullable Long sharedBlksRead;
+    private final java.lang.@org.jspecify.annotations.Nullable Long sharedBlksWritten;
     private final java.lang.Long sortMergePasses;
+    private final java.lang.@org.jspecify.annotations.Nullable Long spills;
+    private final java.lang.@org.jspecify.annotations.Nullable Long tempBlksRead;
+    private final java.lang.@org.jspecify.annotations.Nullable Long tempBlksWritten;
     private final java.lang.Long tmpDiskTables;
     private final java.lang.Long tmpTables;
+    private final java.lang.@org.jspecify.annotations.Nullable Long totalExecUs;
     private final java.lang.Long totalWaitUs;
+    private final java.lang.@org.jspecify.annotations.Nullable Long walBytes;
     private final java.lang.Long warnings;
     private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties;
 
     private DatabasesQueriesOther(Builder b) {
         this.avgWaitUs = b.avgWaitUs;
+        this.blockedTicks = b.blockedTicks;
+        this.blockingTicks = b.blockingTicks;
         this.calls = com.watchtower15.internal.Require.field(b.calls, "calls");
+        this.cpuTimeUs = b.cpuTimeUs;
+        this.deadlocks = b.deadlocks;
         this.errors = com.watchtower15.internal.Require.field(b.errors, "errors");
         this.fullJoins = com.watchtower15.internal.Require.field(b.fullJoins, "full_joins");
         this.fullScans = com.watchtower15.internal.Require.field(b.fullScans, "full_scans");
+        this.ioReadUs = b.ioReadUs;
+        this.ioWriteUs = b.ioWriteUs;
+        this.localBlksHit = b.localBlksHit;
+        this.localBlksRead = b.localBlksRead;
+        this.localBlksWritten = b.localBlksWritten;
         this.lockTimeUs = com.watchtower15.internal.Require.field(b.lockTimeUs, "lock_time_us");
+        this.logicalReads = b.logicalReads;
+        this.logicalWrites = b.logicalWrites;
+        this.memoryUsedKb = b.memoryUsedKb;
         this.noGoodIndexUsed = com.watchtower15.internal.Require.field(b.noGoodIndexUsed, "no_good_index_used");
         this.noIndexShare = b.noIndexShare;
         this.noIndexUsed = com.watchtower15.internal.Require.field(b.noIndexUsed, "no_index_used");
+        this.physicalReads = b.physicalReads;
+        this.planUs = b.planUs;
+        this.rows = b.rows;
         this.rowsAffected = com.watchtower15.internal.Require.field(b.rowsAffected, "rows_affected");
         this.rowsExamined = com.watchtower15.internal.Require.field(b.rowsExamined, "rows_examined");
         this.rowsExaminedPerRowSent = b.rowsExaminedPerRowSent;
         this.rowsSent = com.watchtower15.internal.Require.field(b.rowsSent, "rows_sent");
+        this.sharedBlksDirtied = b.sharedBlksDirtied;
+        this.sharedBlksHit = b.sharedBlksHit;
+        this.sharedBlksRead = b.sharedBlksRead;
+        this.sharedBlksWritten = b.sharedBlksWritten;
         this.sortMergePasses = com.watchtower15.internal.Require.field(b.sortMergePasses, "sort_merge_passes");
+        this.spills = b.spills;
+        this.tempBlksRead = b.tempBlksRead;
+        this.tempBlksWritten = b.tempBlksWritten;
         this.tmpDiskTables = com.watchtower15.internal.Require.field(b.tmpDiskTables, "tmp_disk_tables");
         this.tmpTables = com.watchtower15.internal.Require.field(b.tmpTables, "tmp_tables");
+        this.totalExecUs = b.totalExecUs;
         this.totalWaitUs = com.watchtower15.internal.Require.field(b.totalWaitUs, "total_wait_us");
+        this.walBytes = b.walBytes;
         this.warnings = com.watchtower15.internal.Require.field(b.warnings, "warnings");
         this.additionalProperties = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(b.additionalProperties));
     }
@@ -51,9 +99,29 @@ public final class DatabasesQueriesOther {
         return java.util.Optional.ofNullable(avgWaitUs);
     }
 
+    /** The number of checks in the window at which this statement were held up by another one; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> blockedTicks() {
+        return java.util.Optional.ofNullable(blockedTicks);
+    }
+
+    /** The number of checks in the window at which this statement were holding up another one; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> blockingTicks() {
+        return java.util.Optional.ofNullable(blockingTicks);
+    }
+
     /** The number of executions of all the other statements in the window. */
     public long calls() {
         return calls == null ? 0L : calls;
+    }
+
+    /** The CPU time all the other statements in the window used, in microseconds; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> cpuTimeUs() {
+        return java.util.Optional.ofNullable(cpuTimeUs);
+    }
+
+    /** The number of deadlocks in the window that this statement were a party to; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> deadlocks() {
+        return java.util.Optional.ofNullable(deadlocks);
     }
 
     /** The number of executions of all the other statements in the window that raised an error. */
@@ -71,9 +139,49 @@ public final class DatabasesQueriesOther {
         return fullScans == null ? 0L : fullScans;
     }
 
+    /** The time all the other statements in the window spent reading blocks, in microseconds; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> ioReadUs() {
+        return java.util.Optional.ofNullable(ioReadUs);
+    }
+
+    /** The time all the other statements in the window spent writing blocks, in microseconds; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> ioWriteUs() {
+        return java.util.Optional.ofNullable(ioWriteUs);
+    }
+
+    /** The number of local buffer blocks all the other statements in the window found in the cache; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> localBlksHit() {
+        return java.util.Optional.ofNullable(localBlksHit);
+    }
+
+    /** The number of local buffer blocks all the other statements in the window read; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> localBlksRead() {
+        return java.util.Optional.ofNullable(localBlksRead);
+    }
+
+    /** The number of local buffer blocks all the other statements in the window wrote; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> localBlksWritten() {
+        return java.util.Optional.ofNullable(localBlksWritten);
+    }
+
     /** The total time all the other statements in the window spent waiting for locks, in microseconds. */
     public long lockTimeUs() {
         return lockTimeUs == null ? 0L : lockTimeUs;
+    }
+
+    /** The number of pages all the other statements in the window read from the buffer cache; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> logicalReads() {
+        return java.util.Optional.ofNullable(logicalReads);
+    }
+
+    /** The number of pages all the other statements in the window wrote in the buffer cache; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> logicalWrites() {
+        return java.util.Optional.ofNullable(logicalWrites);
+    }
+
+    /** The query memory all the other statements in the window were granted, in kilobytes; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> memoryUsedKb() {
+        return java.util.Optional.ofNullable(memoryUsedKb);
     }
 
     /** The number of executions of all the other statements in the window that used no good index. */
@@ -89,6 +197,21 @@ public final class DatabasesQueriesOther {
     /** The number of executions of all the other statements in the window that used no index. */
     public long noIndexUsed() {
         return noIndexUsed == null ? 0L : noIndexUsed;
+    }
+
+    /** The number of pages all the other statements in the window read from disk; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> physicalReads() {
+        return java.util.Optional.ofNullable(physicalReads);
+    }
+
+    /** The total planning time of all the other statements in the window, in microseconds; null where the engine does not report it. */
+    public java.util.Optional<java.lang.Long> planUs() {
+        return java.util.Optional.ofNullable(planUs);
+    }
+
+    /** The number of rows returned or changed by all the other statements in the window; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> rows() {
+        return java.util.Optional.ofNullable(rows);
     }
 
     /** The number of rows changed by all the other statements in the window. */
@@ -111,9 +234,44 @@ public final class DatabasesQueriesOther {
         return rowsSent == null ? 0L : rowsSent;
     }
 
+    /** The number of shared buffer blocks all the other statements in the window dirtied; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> sharedBlksDirtied() {
+        return java.util.Optional.ofNullable(sharedBlksDirtied);
+    }
+
+    /** The number of shared buffer blocks all the other statements in the window found in the cache; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> sharedBlksHit() {
+        return java.util.Optional.ofNullable(sharedBlksHit);
+    }
+
+    /** The number of shared buffer blocks all the other statements in the window had to read; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> sharedBlksRead() {
+        return java.util.Optional.ofNullable(sharedBlksRead);
+    }
+
+    /** The number of shared buffer blocks all the other statements in the window wrote; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> sharedBlksWritten() {
+        return java.util.Optional.ofNullable(sharedBlksWritten);
+    }
+
     /** The number of merge passes the sorts of all the other statements in the window needed. */
     public long sortMergePasses() {
         return sortMergePasses == null ? 0L : sortMergePasses;
+    }
+
+    /** The number of pages all the other statements in the window spilled to disk; null where the engine or its source does not report it. */
+    public java.util.Optional<java.lang.Long> spills() {
+        return java.util.Optional.ofNullable(spills);
+    }
+
+    /** The number of temporary file blocks all the other statements in the window read; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> tempBlksRead() {
+        return java.util.Optional.ofNullable(tempBlksRead);
+    }
+
+    /** The number of temporary file blocks all the other statements in the window wrote; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> tempBlksWritten() {
+        return java.util.Optional.ofNullable(tempBlksWritten);
     }
 
     /** The number of temporary tables all the other statements in the window created on disk. */
@@ -126,9 +284,19 @@ public final class DatabasesQueriesOther {
         return tmpTables == null ? 0L : tmpTables;
     }
 
+    /** The total execution time of all the other statements in the window, in microseconds, as the engine counts it; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> totalExecUs() {
+        return java.util.Optional.ofNullable(totalExecUs);
+    }
+
     /** The total execution time of all the other statements in the window, in microseconds. */
     public long totalWaitUs() {
         return totalWaitUs == null ? 0L : totalWaitUs;
+    }
+
+    /** The bytes of write-ahead log all the other statements in the window generated; null where the engine has no such counter. */
+    public java.util.Optional<java.lang.Long> walBytes() {
+        return java.util.Optional.ofNullable(walBytes);
     }
 
     /** The number of warnings raised by all the other statements in the window. */
@@ -155,22 +323,46 @@ public final class DatabasesQueriesOther {
     public Builder toBuilder() {
         Builder b = new Builder();
         b.avgWaitUs = avgWaitUs;
+        b.blockedTicks = blockedTicks;
+        b.blockingTicks = blockingTicks;
         b.calls = calls;
+        b.cpuTimeUs = cpuTimeUs;
+        b.deadlocks = deadlocks;
         b.errors = errors;
         b.fullJoins = fullJoins;
         b.fullScans = fullScans;
+        b.ioReadUs = ioReadUs;
+        b.ioWriteUs = ioWriteUs;
+        b.localBlksHit = localBlksHit;
+        b.localBlksRead = localBlksRead;
+        b.localBlksWritten = localBlksWritten;
         b.lockTimeUs = lockTimeUs;
+        b.logicalReads = logicalReads;
+        b.logicalWrites = logicalWrites;
+        b.memoryUsedKb = memoryUsedKb;
         b.noGoodIndexUsed = noGoodIndexUsed;
         b.noIndexShare = noIndexShare;
         b.noIndexUsed = noIndexUsed;
+        b.physicalReads = physicalReads;
+        b.planUs = planUs;
+        b.rows = rows;
         b.rowsAffected = rowsAffected;
         b.rowsExamined = rowsExamined;
         b.rowsExaminedPerRowSent = rowsExaminedPerRowSent;
         b.rowsSent = rowsSent;
+        b.sharedBlksDirtied = sharedBlksDirtied;
+        b.sharedBlksHit = sharedBlksHit;
+        b.sharedBlksRead = sharedBlksRead;
+        b.sharedBlksWritten = sharedBlksWritten;
         b.sortMergePasses = sortMergePasses;
+        b.spills = spills;
+        b.tempBlksRead = tempBlksRead;
+        b.tempBlksWritten = tempBlksWritten;
         b.tmpDiskTables = tmpDiskTables;
         b.tmpTables = tmpTables;
+        b.totalExecUs = totalExecUs;
         b.totalWaitUs = totalWaitUs;
+        b.walBytes = walBytes;
         b.warnings = warnings;
         b.additionalProperties.putAll(additionalProperties);
         return b;
@@ -186,55 +378,103 @@ public final class DatabasesQueriesOther {
         }
         DatabasesQueriesOther o = (DatabasesQueriesOther) other;
         return java.util.Objects.equals(avgWaitUs, o.avgWaitUs)
+                && java.util.Objects.equals(blockedTicks, o.blockedTicks)
+                && java.util.Objects.equals(blockingTicks, o.blockingTicks)
                 && java.util.Objects.equals(calls, o.calls)
+                && java.util.Objects.equals(cpuTimeUs, o.cpuTimeUs)
+                && java.util.Objects.equals(deadlocks, o.deadlocks)
                 && java.util.Objects.equals(errors, o.errors)
                 && java.util.Objects.equals(fullJoins, o.fullJoins)
                 && java.util.Objects.equals(fullScans, o.fullScans)
+                && java.util.Objects.equals(ioReadUs, o.ioReadUs)
+                && java.util.Objects.equals(ioWriteUs, o.ioWriteUs)
+                && java.util.Objects.equals(localBlksHit, o.localBlksHit)
+                && java.util.Objects.equals(localBlksRead, o.localBlksRead)
+                && java.util.Objects.equals(localBlksWritten, o.localBlksWritten)
                 && java.util.Objects.equals(lockTimeUs, o.lockTimeUs)
+                && java.util.Objects.equals(logicalReads, o.logicalReads)
+                && java.util.Objects.equals(logicalWrites, o.logicalWrites)
+                && java.util.Objects.equals(memoryUsedKb, o.memoryUsedKb)
                 && java.util.Objects.equals(noGoodIndexUsed, o.noGoodIndexUsed)
                 && java.util.Objects.equals(noIndexShare, o.noIndexShare)
                 && java.util.Objects.equals(noIndexUsed, o.noIndexUsed)
+                && java.util.Objects.equals(physicalReads, o.physicalReads)
+                && java.util.Objects.equals(planUs, o.planUs)
+                && java.util.Objects.equals(rows, o.rows)
                 && java.util.Objects.equals(rowsAffected, o.rowsAffected)
                 && java.util.Objects.equals(rowsExamined, o.rowsExamined)
                 && java.util.Objects.equals(rowsExaminedPerRowSent, o.rowsExaminedPerRowSent)
                 && java.util.Objects.equals(rowsSent, o.rowsSent)
+                && java.util.Objects.equals(sharedBlksDirtied, o.sharedBlksDirtied)
+                && java.util.Objects.equals(sharedBlksHit, o.sharedBlksHit)
+                && java.util.Objects.equals(sharedBlksRead, o.sharedBlksRead)
+                && java.util.Objects.equals(sharedBlksWritten, o.sharedBlksWritten)
                 && java.util.Objects.equals(sortMergePasses, o.sortMergePasses)
+                && java.util.Objects.equals(spills, o.spills)
+                && java.util.Objects.equals(tempBlksRead, o.tempBlksRead)
+                && java.util.Objects.equals(tempBlksWritten, o.tempBlksWritten)
                 && java.util.Objects.equals(tmpDiskTables, o.tmpDiskTables)
                 && java.util.Objects.equals(tmpTables, o.tmpTables)
+                && java.util.Objects.equals(totalExecUs, o.totalExecUs)
                 && java.util.Objects.equals(totalWaitUs, o.totalWaitUs)
+                && java.util.Objects.equals(walBytes, o.walBytes)
                 && java.util.Objects.equals(warnings, o.warnings)
                 && additionalProperties.equals(o.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(avgWaitUs, calls, errors, fullJoins, fullScans, lockTimeUs, noGoodIndexUsed, noIndexShare, noIndexUsed, rowsAffected, rowsExamined, rowsExaminedPerRowSent, rowsSent, sortMergePasses, tmpDiskTables, tmpTables, totalWaitUs, warnings, additionalProperties);
+        return java.util.Objects.hash(avgWaitUs, blockedTicks, blockingTicks, calls, cpuTimeUs, deadlocks, errors, fullJoins, fullScans, ioReadUs, ioWriteUs, localBlksHit, localBlksRead, localBlksWritten, lockTimeUs, logicalReads, logicalWrites, memoryUsedKb, noGoodIndexUsed, noIndexShare, noIndexUsed, physicalReads, planUs, rows, rowsAffected, rowsExamined, rowsExaminedPerRowSent, rowsSent, sharedBlksDirtied, sharedBlksHit, sharedBlksRead, sharedBlksWritten, sortMergePasses, spills, tempBlksRead, tempBlksWritten, tmpDiskTables, tmpTables, totalExecUs, totalWaitUs, walBytes, warnings, additionalProperties);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesQueriesOther{" + "avg_wait_us=" + avgWaitUs + ", calls=" + calls + ", errors=" + errors + ", full_joins=" + fullJoins + ", full_scans=" + fullScans + ", lock_time_us=" + lockTimeUs + ", no_good_index_used=" + noGoodIndexUsed + ", no_index_share=" + noIndexShare + ", no_index_used=" + noIndexUsed + ", rows_affected=" + rowsAffected + ", rows_examined=" + rowsExamined + ", rows_examined_per_row_sent=" + rowsExaminedPerRowSent + ", rows_sent=" + rowsSent + ", sort_merge_passes=" + sortMergePasses + ", tmp_disk_tables=" + tmpDiskTables + ", tmp_tables=" + tmpTables + ", total_wait_us=" + totalWaitUs + ", warnings=" + warnings + "}";
+        return "DatabasesQueriesOther{" + "avg_wait_us=" + avgWaitUs + ", blocked_ticks=" + blockedTicks + ", blocking_ticks=" + blockingTicks + ", calls=" + calls + ", cpu_time_us=" + cpuTimeUs + ", deadlocks=" + deadlocks + ", errors=" + errors + ", full_joins=" + fullJoins + ", full_scans=" + fullScans + ", io_read_us=" + ioReadUs + ", io_write_us=" + ioWriteUs + ", local_blks_hit=" + localBlksHit + ", local_blks_read=" + localBlksRead + ", local_blks_written=" + localBlksWritten + ", lock_time_us=" + lockTimeUs + ", logical_reads=" + logicalReads + ", logical_writes=" + logicalWrites + ", memory_used_kb=" + memoryUsedKb + ", no_good_index_used=" + noGoodIndexUsed + ", no_index_share=" + noIndexShare + ", no_index_used=" + noIndexUsed + ", physical_reads=" + physicalReads + ", plan_us=" + planUs + ", rows=" + rows + ", rows_affected=" + rowsAffected + ", rows_examined=" + rowsExamined + ", rows_examined_per_row_sent=" + rowsExaminedPerRowSent + ", rows_sent=" + rowsSent + ", shared_blks_dirtied=" + sharedBlksDirtied + ", shared_blks_hit=" + sharedBlksHit + ", shared_blks_read=" + sharedBlksRead + ", shared_blks_written=" + sharedBlksWritten + ", sort_merge_passes=" + sortMergePasses + ", spills=" + spills + ", temp_blks_read=" + tempBlksRead + ", temp_blks_written=" + tempBlksWritten + ", tmp_disk_tables=" + tmpDiskTables + ", tmp_tables=" + tmpTables + ", total_exec_us=" + totalExecUs + ", total_wait_us=" + totalWaitUs + ", wal_bytes=" + walBytes + ", warnings=" + warnings + "}";
     }
 
     /** Builds a DatabasesQueriesOther. */
     public static final class Builder {
         private java.lang.@org.jspecify.annotations.Nullable Double avgWaitUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long blockedTicks;
+        private java.lang.@org.jspecify.annotations.Nullable Long blockingTicks;
         private java.lang.@org.jspecify.annotations.Nullable Long calls;
+        private java.lang.@org.jspecify.annotations.Nullable Long cpuTimeUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long deadlocks;
         private java.lang.@org.jspecify.annotations.Nullable Long errors;
         private java.lang.@org.jspecify.annotations.Nullable Long fullJoins;
         private java.lang.@org.jspecify.annotations.Nullable Long fullScans;
+        private java.lang.@org.jspecify.annotations.Nullable Long ioReadUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long ioWriteUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long localBlksHit;
+        private java.lang.@org.jspecify.annotations.Nullable Long localBlksRead;
+        private java.lang.@org.jspecify.annotations.Nullable Long localBlksWritten;
         private java.lang.@org.jspecify.annotations.Nullable Long lockTimeUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long logicalReads;
+        private java.lang.@org.jspecify.annotations.Nullable Long logicalWrites;
+        private java.lang.@org.jspecify.annotations.Nullable Long memoryUsedKb;
         private java.lang.@org.jspecify.annotations.Nullable Long noGoodIndexUsed;
         private java.lang.@org.jspecify.annotations.Nullable Double noIndexShare;
         private java.lang.@org.jspecify.annotations.Nullable Long noIndexUsed;
+        private java.lang.@org.jspecify.annotations.Nullable Long physicalReads;
+        private java.lang.@org.jspecify.annotations.Nullable Long planUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long rows;
         private java.lang.@org.jspecify.annotations.Nullable Long rowsAffected;
         private java.lang.@org.jspecify.annotations.Nullable Long rowsExamined;
         private java.lang.@org.jspecify.annotations.Nullable Double rowsExaminedPerRowSent;
         private java.lang.@org.jspecify.annotations.Nullable Long rowsSent;
+        private java.lang.@org.jspecify.annotations.Nullable Long sharedBlksDirtied;
+        private java.lang.@org.jspecify.annotations.Nullable Long sharedBlksHit;
+        private java.lang.@org.jspecify.annotations.Nullable Long sharedBlksRead;
+        private java.lang.@org.jspecify.annotations.Nullable Long sharedBlksWritten;
         private java.lang.@org.jspecify.annotations.Nullable Long sortMergePasses;
+        private java.lang.@org.jspecify.annotations.Nullable Long spills;
+        private java.lang.@org.jspecify.annotations.Nullable Long tempBlksRead;
+        private java.lang.@org.jspecify.annotations.Nullable Long tempBlksWritten;
         private java.lang.@org.jspecify.annotations.Nullable Long tmpDiskTables;
         private java.lang.@org.jspecify.annotations.Nullable Long tmpTables;
+        private java.lang.@org.jspecify.annotations.Nullable Long totalExecUs;
         private java.lang.@org.jspecify.annotations.Nullable Long totalWaitUs;
+        private java.lang.@org.jspecify.annotations.Nullable Long walBytes;
         private java.lang.@org.jspecify.annotations.Nullable Long warnings;
         private final java.util.Map<java.lang.String, com.watchtower15.JsonValue> additionalProperties = new java.util.LinkedHashMap<>();
 
@@ -245,8 +485,28 @@ public final class DatabasesQueriesOther {
             return this;
         }
 
+        public Builder blockedTicks(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.blockedTicks = v;
+            return this;
+        }
+
+        public Builder blockingTicks(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.blockingTicks = v;
+            return this;
+        }
+
         public Builder calls(long v) {
             this.calls = v;
+            return this;
+        }
+
+        public Builder cpuTimeUs(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.cpuTimeUs = v;
+            return this;
+        }
+
+        public Builder deadlocks(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.deadlocks = v;
             return this;
         }
 
@@ -265,8 +525,48 @@ public final class DatabasesQueriesOther {
             return this;
         }
 
+        public Builder ioReadUs(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.ioReadUs = v;
+            return this;
+        }
+
+        public Builder ioWriteUs(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.ioWriteUs = v;
+            return this;
+        }
+
+        public Builder localBlksHit(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.localBlksHit = v;
+            return this;
+        }
+
+        public Builder localBlksRead(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.localBlksRead = v;
+            return this;
+        }
+
+        public Builder localBlksWritten(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.localBlksWritten = v;
+            return this;
+        }
+
         public Builder lockTimeUs(long v) {
             this.lockTimeUs = v;
+            return this;
+        }
+
+        public Builder logicalReads(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.logicalReads = v;
+            return this;
+        }
+
+        public Builder logicalWrites(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.logicalWrites = v;
+            return this;
+        }
+
+        public Builder memoryUsedKb(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.memoryUsedKb = v;
             return this;
         }
 
@@ -282,6 +582,21 @@ public final class DatabasesQueriesOther {
 
         public Builder noIndexUsed(long v) {
             this.noIndexUsed = v;
+            return this;
+        }
+
+        public Builder physicalReads(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.physicalReads = v;
+            return this;
+        }
+
+        public Builder planUs(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.planUs = v;
+            return this;
+        }
+
+        public Builder rows(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.rows = v;
             return this;
         }
 
@@ -305,8 +620,43 @@ public final class DatabasesQueriesOther {
             return this;
         }
 
+        public Builder sharedBlksDirtied(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.sharedBlksDirtied = v;
+            return this;
+        }
+
+        public Builder sharedBlksHit(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.sharedBlksHit = v;
+            return this;
+        }
+
+        public Builder sharedBlksRead(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.sharedBlksRead = v;
+            return this;
+        }
+
+        public Builder sharedBlksWritten(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.sharedBlksWritten = v;
+            return this;
+        }
+
         public Builder sortMergePasses(long v) {
             this.sortMergePasses = v;
+            return this;
+        }
+
+        public Builder spills(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.spills = v;
+            return this;
+        }
+
+        public Builder tempBlksRead(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.tempBlksRead = v;
+            return this;
+        }
+
+        public Builder tempBlksWritten(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.tempBlksWritten = v;
             return this;
         }
 
@@ -320,8 +670,18 @@ public final class DatabasesQueriesOther {
             return this;
         }
 
+        public Builder totalExecUs(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.totalExecUs = v;
+            return this;
+        }
+
         public Builder totalWaitUs(long v) {
             this.totalWaitUs = v;
+            return this;
+        }
+
+        public Builder walBytes(java.lang.@org.jspecify.annotations.Nullable Long v) {
+            this.walBytes = v;
             return this;
         }
 

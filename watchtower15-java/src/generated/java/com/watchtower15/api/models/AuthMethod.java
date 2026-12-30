@@ -2,18 +2,22 @@
 
 package com.watchtower15.api.models;
 
-/** How the collector signs in to the database; one of the methods the database's engine supports. */
+/** How the collector will sign in. Servers whose operating system or accounts cannot use it are left out. */
 public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum {
     /** <code>aws_iam</code>. */
     public static final AuthMethod AWS_IAM = new AuthMethod("aws_iam");
     /** <code>entra_managed_identity</code>. */
     public static final AuthMethod ENTRA_MANAGED_IDENTITY = new AuthMethod("entra_managed_identity");
+    /** <code>gcp_iam</code>. */
+    public static final AuthMethod GCP_IAM = new AuthMethod("gcp_iam");
     /** <code>kerberos</code>. */
     public static final AuthMethod KERBEROS = new AuthMethod("kerberos");
     /** <code>password</code>. */
     public static final AuthMethod PASSWORD = new AuthMethod("password");
     /** <code>socket</code>. */
     public static final AuthMethod SOCKET = new AuthMethod("socket");
+    /** <code>windows_service_identity</code>. */
+    public static final AuthMethod WINDOWS_SERVICE_IDENTITY = new AuthMethod("windows_service_identity");
 
     private final java.lang.String value;
 
@@ -28,12 +32,16 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
                 return AWS_IAM;
             case "entra_managed_identity":
                 return ENTRA_MANAGED_IDENTITY;
+            case "gcp_iam":
+                return GCP_IAM;
             case "kerberos":
                 return KERBEROS;
             case "password":
                 return PASSWORD;
             case "socket":
                 return SOCKET;
+            case "windows_service_identity":
+                return WINDOWS_SERVICE_IDENTITY;
             default:
                 return new AuthMethod(value);
         }
@@ -52,12 +60,16 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
                 return Known.AWS_IAM;
             case "entra_managed_identity":
                 return Known.ENTRA_MANAGED_IDENTITY;
+            case "gcp_iam":
+                return Known.GCP_IAM;
             case "kerberos":
                 return Known.KERBEROS;
             case "password":
                 return Known.PASSWORD;
             case "socket":
                 return Known.SOCKET;
+            case "windows_service_identity":
+                return Known.WINDOWS_SERVICE_IDENTITY;
             default:
                 return Known._UNKNOWN;
         }
@@ -82,9 +94,11 @@ public final class AuthMethod implements com.watchtower15.internal.json.OpenEnum
     public enum Known {
         AWS_IAM,
         ENTRA_MANAGED_IDENTITY,
+        GCP_IAM,
         KERBEROS,
         PASSWORD,
         SOCKET,
+        WINDOWS_SERVICE_IDENTITY,
         _UNKNOWN
     }
 }

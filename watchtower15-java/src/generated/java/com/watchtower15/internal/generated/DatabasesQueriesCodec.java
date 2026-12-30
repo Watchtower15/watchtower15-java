@@ -18,6 +18,9 @@ public final class DatabasesQueriesCodec implements com.watchtower15.internal.js
                 case "available":
                     b.available(com.watchtower15.internal.json.Codecs.BOOLEAN.read(in));
                     break;
+                case "engine":
+                    b.engine(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    break;
                 case "other":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -59,30 +62,35 @@ public final class DatabasesQueriesCodec implements com.watchtower15.internal.js
         out.beginObject();
         out.name("available");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.available());
-        java.util.Optional<com.watchtower15.api.models.DatabasesQueriesOther> v1 = v.other();
-        if (v1.isPresent()) {
-            out.name("other");
-            com.watchtower15.internal.generated.DatabasesQueriesOtherCodec.INSTANCE.write(out, v1.get());
+        java.lang.String v1 = v.engine();
+        if (v1 != null) {
+            out.name("engine");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v1);
         }
-        java.util.Optional<java.lang.String> v2 = v.reason();
+        java.util.Optional<com.watchtower15.api.models.DatabasesQueriesOther> v2 = v.other();
         if (v2.isPresent()) {
+            out.name("other");
+            com.watchtower15.internal.generated.DatabasesQueriesOtherCodec.INSTANCE.write(out, v2.get());
+        }
+        java.util.Optional<java.lang.String> v3 = v.reason();
+        if (v3.isPresent()) {
             out.name("reason");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v2.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        java.util.List<com.watchtower15.api.models.DatabasesQueriesStatementsItem> v3 = v.statements();
-        if (v3 != null) {
+        java.util.List<com.watchtower15.api.models.DatabasesQueriesStatementsItem> v4 = v.statements();
+        if (v4 != null) {
             out.name("statements");
-            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesQueriesStatementsItemCodec.INSTANCE).write(out, v3);
+            com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.generated.DatabasesQueriesStatementsItemCodec.INSTANCE).write(out, v4);
         }
-        java.util.Optional<com.watchtower15.api.models.DatabasesQueriesTotals> v4 = v.totals();
-        if (v4.isPresent()) {
+        java.util.Optional<com.watchtower15.api.models.DatabasesQueriesTotals> v5 = v.totals();
+        if (v5.isPresent()) {
             out.name("totals");
-            com.watchtower15.internal.generated.DatabasesQueriesTotalsCodec.INSTANCE.write(out, v4.get());
+            com.watchtower15.internal.generated.DatabasesQueriesTotalsCodec.INSTANCE.write(out, v5.get());
         }
-        com.watchtower15.api.models.DatabasesQueriesWindow v5 = v.window();
-        if (v5 != null) {
+        com.watchtower15.api.models.DatabasesQueriesWindow v6 = v.window();
+        if (v6 != null) {
             out.name("window");
-            com.watchtower15.internal.generated.DatabasesQueriesWindowCodec.INSTANCE.write(out, v5);
+            com.watchtower15.internal.generated.DatabasesQueriesWindowCodec.INSTANCE.write(out, v6);
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

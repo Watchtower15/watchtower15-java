@@ -15,6 +15,20 @@ public final class DatabasesCollectorsCollectorsItemCodec implements com.watchto
         while (in.hasNext()) {
             java.lang.String name = in.nextName();
             switch (name) {
+                case "agent_network_account":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.agentNetworkAccount(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
+                case "auth_warning":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.authWarning(com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemAuthWarningCodec.INSTANCE.read(in));
+                    }
+                    break;
                 case "eligible":
                     b.eligible(com.watchtower15.internal.json.Codecs.BOOLEAN.read(in));
                     break;
@@ -32,6 +46,13 @@ public final class DatabasesCollectorsCollectorsItemCodec implements com.watchto
                         b.lastProbeAt(com.watchtower15.internal.json.Codecs.INSTANT.read(in));
                     }
                     break;
+                case "last_probe_auth_scheme":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.lastProbeAuthScheme(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
                 case "last_probe_ok":
                     if (in.peekNull()) {
                         in.nextNull();
@@ -44,6 +65,13 @@ public final class DatabasesCollectorsCollectorsItemCodec implements com.watchto
                         in.nextNull();
                     } else {
                         b.lastProbeReason(com.watchtower15.internal.json.Codecs.STRING.read(in));
+                    }
+                    break;
+                case "last_probe_tcp_port":
+                    if (in.peekNull()) {
+                        in.nextNull();
+                    } else {
+                        b.lastProbeTcpPort(com.watchtower15.internal.json.Codecs.LONG.read(in));
                     }
                     break;
                 case "probe_pending":
@@ -71,39 +99,59 @@ public final class DatabasesCollectorsCollectorsItemCodec implements com.watchto
     @Override
     public void write(com.watchtower15.internal.json.JsonWriter out, com.watchtower15.api.models.DatabasesCollectorsCollectorsItem v) {
         out.beginObject();
+        java.util.Optional<java.lang.String> v0 = v.agentNetworkAccount();
+        if (v0.isPresent()) {
+            out.name("agent_network_account");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v0.get());
+        }
+        java.util.Optional<com.watchtower15.api.models.DatabasesCollectorsCollectorsItemAuthWarning> v1 = v.authWarning();
+        if (v1.isPresent()) {
+            out.name("auth_warning");
+            com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemAuthWarningCodec.INSTANCE.write(out, v1.get());
+        }
         out.name("eligible");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.eligible());
-        java.util.Optional<java.lang.String> v1 = v.excludedBecause();
-        if (v1.isPresent()) {
-            out.name("excluded_because");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v1.get());
-        }
-        java.util.Optional<java.time.Instant> v2 = v.lastProbeAt();
-        if (v2.isPresent()) {
-            out.name("last_probe_at");
-            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v2.get());
-        }
-        java.util.Optional<java.lang.Boolean> v3 = v.lastProbeOk();
+        java.util.Optional<java.lang.String> v3 = v.excludedBecause();
         if (v3.isPresent()) {
-            out.name("last_probe_ok");
-            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v3.get());
+            out.name("excluded_because");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v3.get());
         }
-        java.util.Optional<java.lang.String> v4 = v.lastProbeReason();
+        java.util.Optional<java.time.Instant> v4 = v.lastProbeAt();
         if (v4.isPresent()) {
+            out.name("last_probe_at");
+            com.watchtower15.internal.json.Codecs.INSTANT.write(out, v4.get());
+        }
+        java.util.Optional<java.lang.String> v5 = v.lastProbeAuthScheme();
+        if (v5.isPresent()) {
+            out.name("last_probe_auth_scheme");
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v5.get());
+        }
+        java.util.Optional<java.lang.Boolean> v6 = v.lastProbeOk();
+        if (v6.isPresent()) {
+            out.name("last_probe_ok");
+            com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v6.get());
+        }
+        java.util.Optional<java.lang.String> v7 = v.lastProbeReason();
+        if (v7.isPresent()) {
             out.name("last_probe_reason");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v4.get());
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v7.get());
+        }
+        java.util.Optional<java.lang.Long> v8 = v.lastProbeTcpPort();
+        if (v8.isPresent()) {
+            out.name("last_probe_tcp_port");
+            com.watchtower15.internal.json.Codecs.LONG.write(out, v8.get());
         }
         out.name("probe_pending");
         com.watchtower15.internal.json.Codecs.BOOLEAN.write(out, v.probePending());
-        java.lang.String v6 = v.role();
-        if (v6 != null) {
+        java.lang.String v10 = v.role();
+        if (v10 != null) {
             out.name("role");
-            com.watchtower15.internal.json.Codecs.STRING.write(out, v6);
+            com.watchtower15.internal.json.Codecs.STRING.write(out, v10);
         }
-        java.util.Optional<com.watchtower15.api.models.DatabasesCollectorsCollectorsItemServer> v7 = v.server();
-        if (v7.isPresent()) {
+        java.util.Optional<com.watchtower15.api.models.DatabasesCollectorsCollectorsItemServer> v11 = v.server();
+        if (v11.isPresent()) {
             out.name("server");
-            com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemServerCodec.INSTANCE.write(out, v7.get());
+            com.watchtower15.internal.generated.DatabasesCollectorsCollectorsItemServerCodec.INSTANCE.write(out, v11.get());
         }
         for (java.util.Map.Entry<java.lang.String, com.watchtower15.JsonValue> e : v.additionalProperties().entrySet()) {
             out.name(e.getKey());

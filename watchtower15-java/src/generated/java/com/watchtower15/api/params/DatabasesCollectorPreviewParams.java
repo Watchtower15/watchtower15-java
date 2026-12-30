@@ -6,12 +6,18 @@ package com.watchtower15.api.params;
 public final class DatabasesCollectorPreviewParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> all;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> any;
+    private final com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod;
+    private final com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType;
+    private final com.watchtower15.internal.Slot<java.lang.String> provider;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Selection> selection;
     private final com.watchtower15.internal.Slot<java.util.List<java.lang.String>> servers;
 
     private DatabasesCollectorPreviewParams(Builder b) {
         this.all = b.all;
         this.any = b.any;
+        this.authMethod = b.authMethod;
+        this.connectionType = b.connectionType;
+        this.provider = b.provider;
         this.selection = com.watchtower15.internal.Require.set(b.selection, "selection");
         this.servers = b.servers;
     }
@@ -24,6 +30,21 @@ public final class DatabasesCollectorPreviewParams implements com.watchtower15.i
     /** Servers must carry ANY of these tags. */
     public java.util.Optional<java.util.List<java.lang.String>> any() {
         return java.util.Optional.ofNullable(any.valueOrNull());
+    }
+
+    /** How the collector will sign in. Servers whose operating system or accounts cannot use it are left out. */
+    public java.util.Optional<com.watchtower15.api.models.AuthMethod> authMethod() {
+        return java.util.Optional.ofNullable(authMethod.valueOrNull());
+    }
+
+    /** How the collector will reach the database. Servers whose operating system cannot use it are left out; give <code>provider</code> with it. */
+    public java.util.Optional<com.watchtower15.api.models.ConnectionType> connectionType() {
+        return java.util.Optional.ofNullable(connectionType.valueOrNull());
+    }
+
+    /** The database's hosting provider, by its catalogue key, such as <code>sqlserver_self_managed</code>: only servers whose agent can collect that provider's databases are candidates. */
+    public java.util.Optional<java.lang.String> provider() {
+        return java.util.Optional.ofNullable(provider.valueOrNull());
     }
 
     /** <code>servers</code> for a hand-picked list, <code>tags</code> for servers chosen by their tags. */
@@ -46,6 +67,9 @@ public final class DatabasesCollectorPreviewParams implements com.watchtower15.i
         Builder b = new Builder();
         b.all = all;
         b.any = any;
+        b.authMethod = authMethod;
+        b.connectionType = connectionType;
+        b.provider = provider;
         b.selection = selection;
         b.servers = servers;
         return b;
@@ -81,6 +105,33 @@ public final class DatabasesCollectorPreviewParams implements com.watchtower15.i
                 com.watchtower15.internal.json.Codecs.list(com.watchtower15.internal.json.Codecs.STRING).write(out, v);
             }
         }
+        if (authMethod.isSet()) {
+            out.name("auth_method");
+            com.watchtower15.api.models.AuthMethod v = authMethod.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.AuthMethod::of).write(out, v);
+            }
+        }
+        if (connectionType.isSet()) {
+            out.name("connection_type");
+            com.watchtower15.api.models.ConnectionType v = connectionType.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.open(com.watchtower15.api.models.ConnectionType::of).write(out, v);
+            }
+        }
+        if (provider.isSet()) {
+            out.name("provider");
+            java.lang.String v = provider.valueOrNull();
+            if (v == null) {
+                out.nullValue();
+            } else {
+                com.watchtower15.internal.json.Codecs.STRING.write(out, v);
+            }
+        }
         if (selection.isSet()) {
             out.name("selection");
             com.watchtower15.api.models.Selection v = selection.valueOrNull();
@@ -110,24 +161,30 @@ public final class DatabasesCollectorPreviewParams implements com.watchtower15.i
         DatabasesCollectorPreviewParams o = (DatabasesCollectorPreviewParams) other;
         return all.equals(o.all)
                 && any.equals(o.any)
+                && authMethod.equals(o.authMethod)
+                && connectionType.equals(o.connectionType)
+                && provider.equals(o.provider)
                 && selection.equals(o.selection)
                 && servers.equals(o.servers);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(all, any, selection, servers);
+        return java.util.Objects.hash(all, any, authMethod, connectionType, provider, selection, servers);
     }
 
     @Override
     public java.lang.String toString() {
-        return "DatabasesCollectorPreviewParams{" + "all=" + all + ", " + "any=" + any + ", " + "selection=" + selection + ", " + "servers=" + servers + "}";
+        return "DatabasesCollectorPreviewParams{" + "all=" + all + ", " + "any=" + any + ", " + "auth_method=" + authMethod + ", " + "connection_type=" + connectionType + ", " + "provider=" + provider + ", " + "selection=" + selection + ", " + "servers=" + servers + "}";
     }
 
     /** Builds a DatabasesCollectorPreviewParams. */
     public static final class Builder {
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> all = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> any = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<com.watchtower15.api.models.AuthMethod> authMethod = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<com.watchtower15.api.models.ConnectionType> connectionType = com.watchtower15.internal.Slot.unset();
+        private com.watchtower15.internal.Slot<java.lang.String> provider = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<com.watchtower15.api.models.Selection> selection = com.watchtower15.internal.Slot.unset();
         private com.watchtower15.internal.Slot<java.util.List<java.lang.String>> servers = com.watchtower15.internal.Slot.unset();
 
@@ -142,6 +199,24 @@ public final class DatabasesCollectorPreviewParams implements com.watchtower15.i
         /** Servers must carry ANY of these tags. */
         public Builder any(java.util.@org.jspecify.annotations.Nullable List<java.lang.String> v) {
             this.any = com.watchtower15.internal.Slot.of(v == null ? null : java.util.Collections.unmodifiableList(new java.util.ArrayList<>(v)));
+            return this;
+        }
+
+        /** How the collector will sign in. Servers whose operating system or accounts cannot use it are left out. */
+        public Builder authMethod(com.watchtower15.api.models.@org.jspecify.annotations.Nullable AuthMethod v) {
+            this.authMethod = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** How the collector will reach the database. Servers whose operating system cannot use it are left out; give <code>provider</code> with it. */
+        public Builder connectionType(com.watchtower15.api.models.@org.jspecify.annotations.Nullable ConnectionType v) {
+            this.connectionType = com.watchtower15.internal.Slot.of(v);
+            return this;
+        }
+
+        /** The database's hosting provider, by its catalogue key, such as <code>sqlserver_self_managed</code>: only servers whose agent can collect that provider's databases are candidates. */
+        public Builder provider(java.lang.@org.jspecify.annotations.Nullable String v) {
+            this.provider = com.watchtower15.internal.Slot.of(v);
             return this;
         }
 

@@ -2,7 +2,7 @@
 
 package com.watchtower15.api.params;
 
-/** Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers. */
+/** Returns the top 50 statements of a database in a time window, ranked by the chosen sort, with the totals of all the other statements and of the whole window, and the <code>engine</code> of the database: the launched fields keep their names for every engine (an engine's own counter fills the ones that fit and the rest are 0), and the counters an engine adds are integers where it has them and null elsewhere. The window defaults to the last day and spans at most 7 days. A database that keeps counts only answers <code>available: false</code> with <code>reason: counts_only</code> and no statements. Statement texts and schema names are returned only when the database shows identifiers. */
 public final class DatabasesQueriesParams implements com.watchtower15.internal.OperationParams {
     private final com.watchtower15.internal.Slot<java.lang.String> from;
     private final com.watchtower15.internal.Slot<com.watchtower15.api.models.Order> order;
@@ -33,7 +33,7 @@ public final class DatabasesQueriesParams implements com.watchtower15.internal.O
         return java.util.Optional.ofNullable(period.valueOrNull());
     }
 
-    /** What the top 50 statements are ranked by: <code>total_time</code>, <code>calls</code>, <code>avg_time</code>, <code>rows_examined</code>, <code>no_index</code>, <code>errors</code> or <code>impact</code>; <code>total_time</code> when omitted. */
+    /** What the top 50 statements are ranked by: <code>total_time</code>, <code>calls</code>, <code>avg_time</code>, <code>rows_examined</code>, <code>no_index</code>, <code>errors</code>, <code>impact</code>, for PostgreSQL <code>rows</code>, <code>shared_read</code> or <code>temp_written</code>, and for SQL Server <code>cpu</code>, <code>logical_reads</code>, <code>physical_reads</code>, <code>plan_count</code> or <code>blocking</code>; a sort the database's engine lacks ranks by <code>total_time</code>; <code>total_time</code> when omitted. */
     public java.util.Optional<com.watchtower15.api.models.DatabasesQueriesSort> sort() {
         return java.util.Optional.ofNullable(sort.valueOrNull());
     }
@@ -140,7 +140,7 @@ public final class DatabasesQueriesParams implements com.watchtower15.internal.O
             return this;
         }
 
-        /** What the top 50 statements are ranked by: <code>total_time</code>, <code>calls</code>, <code>avg_time</code>, <code>rows_examined</code>, <code>no_index</code>, <code>errors</code> or <code>impact</code>; <code>total_time</code> when omitted. */
+        /** What the top 50 statements are ranked by: <code>total_time</code>, <code>calls</code>, <code>avg_time</code>, <code>rows_examined</code>, <code>no_index</code>, <code>errors</code>, <code>impact</code>, for PostgreSQL <code>rows</code>, <code>shared_read</code> or <code>temp_written</code>, and for SQL Server <code>cpu</code>, <code>logical_reads</code>, <code>physical_reads</code>, <code>plan_count</code> or <code>blocking</code>; a sort the database's engine lacks ranks by <code>total_time</code>; <code>total_time</code> when omitted. */
         public Builder sort(com.watchtower15.api.models.@org.jspecify.annotations.Nullable DatabasesQueriesSort v) {
             this.sort = com.watchtower15.internal.Slot.of(v);
             return this;

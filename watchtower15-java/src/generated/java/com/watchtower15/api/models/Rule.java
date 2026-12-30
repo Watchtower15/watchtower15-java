@@ -3,40 +3,166 @@
 package com.watchtower15.api.models;
 
 public final class Rule implements com.watchtower15.internal.json.OpenEnum {
+    /** <code>config.adhoc_plans_bloat</code>. */
+    public static final Rule CONFIG_ADHOC_PLANS_BLOAT = new Rule("config.adhoc_plans_bloat");
+    /** <code>config.autogrowth_settings</code>. */
+    public static final Rule CONFIG_AUTOGROWTH_SETTINGS = new Rule("config.autogrowth_settings");
+    /** <code>config.autovacuum_off</code>. */
+    public static final Rule CONFIG_AUTOVACUUM_OFF = new Rule("config.autovacuum_off");
     /** <code>config.binlog_retention_short</code>. */
     public static final Rule CONFIG_BINLOG_RETENTION_SHORT = new Rule("config.binlog_retention_short");
     /** <code>config.buffer_pool_small</code>. */
     public static final Rule CONFIG_BUFFER_POOL_SMALL = new Rule("config.buffer_pool_small");
+    /** <code>config.checkpoints_requested</code>. */
+    public static final Rule CONFIG_CHECKPOINTS_REQUESTED = new Rule("config.checkpoints_requested");
     /** <code>config.connections_headroom</code>. */
     public static final Rule CONFIG_CONNECTIONS_HEADROOM = new Rule("config.connections_headroom");
+    /** <code>config.cost_threshold_default</code>. */
+    public static final Rule CONFIG_COST_THRESHOLD_DEFAULT = new Rule("config.cost_threshold_default");
     /** <code>config.durability_relaxed</code>. */
     public static final Rule CONFIG_DURABILITY_RELAXED = new Rule("config.durability_relaxed");
+    /** <code>config.express_memory_cap</code>. */
+    public static final Rule CONFIG_EXPRESS_MEMORY_CAP = new Rule("config.express_memory_cap");
+    /** <code>config.idle_in_transaction_timeout_off</code>. */
+    public static final Rule CONFIG_IDLE_IN_TRANSACTION_TIMEOUT_OFF = new Rule("config.idle_in_transaction_timeout_off");
+    /** <code>config.instant_file_initialization_off</code>. */
+    public static final Rule CONFIG_INSTANT_FILE_INITIALIZATION_OFF = new Rule("config.instant_file_initialization_off");
+    /** <code>config.maxdop_unbounded</code>. */
+    public static final Rule CONFIG_MAXDOP_UNBOUNDED = new Rule("config.maxdop_unbounded");
+    /** <code>config.max_server_memory_default</code>. */
+    public static final Rule CONFIG_MAX_SERVER_MEMORY_DEFAULT = new Rule("config.max_server_memory_default");
+    /** <code>config.random_page_cost_ssd</code>. */
+    public static final Rule CONFIG_RANDOM_PAGE_COST_SSD = new Rule("config.random_page_cost_ssd");
     /** <code>config.redo_capacity_low</code>. */
     public static final Rule CONFIG_REDO_CAPACITY_LOW = new Rule("config.redo_capacity_low");
+    /** <code>config.shared_buffers_default</code>. */
+    public static final Rule CONFIG_SHARED_BUFFERS_DEFAULT = new Rule("config.shared_buffers_default");
+    /** <code>config.slot_wal_unbounded</code>. */
+    public static final Rule CONFIG_SLOT_WAL_UNBOUNDED = new Rule("config.slot_wal_unbounded");
+    /** <code>config.statements_max_small</code>. */
+    public static final Rule CONFIG_STATEMENTS_MAX_SMALL = new Rule("config.statements_max_small");
     /** <code>config.table_open_cache_small</code>. */
     public static final Rule CONFIG_TABLE_OPEN_CACHE_SMALL = new Rule("config.table_open_cache_small");
+    /** <code>config.tempdb_files</code>. */
+    public static final Rule CONFIG_TEMPDB_FILES = new Rule("config.tempdb_files");
+    /** <code>config.temp_files_high</code>. */
+    public static final Rule CONFIG_TEMP_FILES_HIGH = new Rule("config.temp_files_high");
     /** <code>config.tmp_disk_tables_high</code>. */
     public static final Rule CONFIG_TMP_DISK_TABLES_HIGH = new Rule("config.tmp_disk_tables_high");
+    /** <code>config.track_io_timing_off</code>. */
+    public static final Rule CONFIG_TRACK_IO_TIMING_OFF = new Rule("config.track_io_timing_off");
+    /** <code>config.vlf_count_high</code>. */
+    public static final Rule CONFIG_VLF_COUNT_HIGH = new Rule("config.vlf_count_high");
+    /** <code>databases.auto_close_or_shrink</code>. */
+    public static final Rule DATABASES_AUTO_CLOSE_OR_SHRINK = new Rule("databases.auto_close_or_shrink");
+    /** <code>databases.compatibility_behind</code>. */
+    public static final Rule DATABASES_COMPATIBILITY_BEHIND = new Rule("databases.compatibility_behind");
+    /** <code>databases.owner_not_enabled</code>. */
+    public static final Rule DATABASES_OWNER_NOT_ENABLED = new Rule("databases.owner_not_enabled");
+    /** <code>databases.page_verify_not_checksum</code>. */
+    public static final Rule DATABASES_PAGE_VERIFY_NOT_CHECKSUM = new Rule("databases.page_verify_not_checksum");
+    /** <code>databases.query_store_off</code>. */
+    public static final Rule DATABASES_QUERY_STORE_OFF = new Rule("databases.query_store_off");
+    /** <code>databases.trustworthy_on</code>. */
+    public static final Rule DATABASES_TRUSTWORTHY_ON = new Rule("databases.trustworthy_on");
+    /** <code>durability.checksums_off</code>. */
+    public static final Rule DURABILITY_CHECKSUMS_OFF = new Rule("durability.checksums_off");
+    /** <code>durability.fsync_off</code>. */
+    public static final Rule DURABILITY_FSYNC_OFF = new Rule("durability.fsync_off");
+    /** <code>durability.synchronous_commit_off</code>. */
+    public static final Rule DURABILITY_SYNCHRONOUS_COMMIT_OFF = new Rule("durability.synchronous_commit_off");
+    /** <code>hardening.clr_unsafe</code>. */
+    public static final Rule HARDENING_CLR_UNSAFE = new Rule("hardening.clr_unsafe");
+    /** <code>hardening.guest_connect</code>. */
+    public static final Rule HARDENING_GUEST_CONNECT = new Rule("hardening.guest_connect");
     /** <code>hardening.local_infile_on</code>. */
     public static final Rule HARDENING_LOCAL_INFILE_ON = new Rule("hardening.local_infile_on");
+    /** <code>hardening.mixed_mode_auth</code>. */
+    public static final Rule HARDENING_MIXED_MODE_AUTH = new Rule("hardening.mixed_mode_auth");
+    /** <code>hardening.monitoring_login_over_privileged</code>. */
+    public static final Rule HARDENING_MONITORING_LOGIN_OVER_PRIVILEGED = new Rule("hardening.monitoring_login_over_privileged");
     /** <code>hardening.open_accounts</code>. */
     public static final Rule HARDENING_OPEN_ACCOUNTS = new Rule("hardening.open_accounts");
+    /** <code>hardening.password_encryption_md5</code>. */
+    public static final Rule HARDENING_PASSWORD_ENCRYPTION_MD5 = new Rule("hardening.password_encryption_md5");
+    /** <code>hardening.privileged_roles</code>. */
+    public static final Rule HARDENING_PRIVILEGED_ROLES = new Rule("hardening.privileged_roles");
+    /** <code>hardening.public_schema_create</code>. */
+    public static final Rule HARDENING_PUBLIC_SCHEMA_CREATE = new Rule("hardening.public_schema_create");
     /** <code>hardening.replica_writable</code>. */
     public static final Rule HARDENING_REPLICA_WRITABLE = new Rule("hardening.replica_writable");
+    /** <code>hardening.sa_enabled</code>. */
+    public static final Rule HARDENING_SA_ENABLED = new Rule("hardening.sa_enabled");
     /** <code>hardening.secure_file_priv_empty</code>. */
     public static final Rule HARDENING_SECURE_FILE_PRIV_EMPTY = new Rule("hardening.secure_file_priv_empty");
     /** <code>hardening.secure_transport_off</code>. */
     public static final Rule HARDENING_SECURE_TRANSPORT_OFF = new Rule("hardening.secure_transport_off");
+    /** <code>hardening.sql_login_policy_off</code>. */
+    public static final Rule HARDENING_SQL_LOGIN_POLICY_OFF = new Rule("hardening.sql_login_policy_off");
+    /** <code>hardening.ssl_off</code>. */
+    public static final Rule HARDENING_SSL_OFF = new Rule("hardening.ssl_off");
+    /** <code>hardening.surface_area_options</code>. */
+    public static final Rule HARDENING_SURFACE_AREA_OPTIONS = new Rule("hardening.surface_area_options");
     /** <code>hardening.tls_certificate_expiring</code>. */
     public static final Rule HARDENING_TLS_CERTIFICATE_EXPIRING = new Rule("hardening.tls_certificate_expiring");
+    /** <code>hardening.tls_not_verified</code>. */
+    public static final Rule HARDENING_TLS_NOT_VERIFIED = new Rule("hardening.tls_not_verified");
+    /** <code>hardening.unencrypted_connections</code>. */
+    public static final Rule HARDENING_UNENCRYPTED_CONNECTIONS = new Rule("hardening.unencrypted_connections");
+    /** <code>hardening.xp_cmdshell_on</code>. */
+    public static final Rule HARDENING_XP_CMDSHELL_ON = new Rule("hardening.xp_cmdshell_on");
+    /** <code>lifecycle.extended_support</code>. */
+    public static final Rule LIFECYCLE_EXTENDED_SUPPORT = new Rule("lifecycle.extended_support");
+    /** <code>lifecycle.minor_behind</code>. */
+    public static final Rule LIFECYCLE_MINOR_BEHIND = new Rule("lifecycle.minor_behind");
+    /** <code>lifecycle.non_production_edition</code>. */
+    public static final Rule LIFECYCLE_NON_PRODUCTION_EDITION = new Rule("lifecycle.non_production_edition");
+    /** <code>lifecycle.out_of_support</code>. */
+    public static final Rule LIFECYCLE_OUT_OF_SUPPORT = new Rule("lifecycle.out_of_support");
+    /** <code>maintenance.dead_tuples_high</code>. */
+    public static final Rule MAINTENANCE_DEAD_TUPLES_HIGH = new Rule("maintenance.dead_tuples_high");
+    /** <code>maintenance.inactive_slot</code>. */
+    public static final Rule MAINTENANCE_INACTIVE_SLOT = new Rule("maintenance.inactive_slot");
+    /** <code>maintenance.never_vacuumed</code>. */
+    public static final Rule MAINTENANCE_NEVER_VACUUMED = new Rule("maintenance.never_vacuumed");
+    /** <code>maintenance.prepared_transaction_old</code>. */
+    public static final Rule MAINTENANCE_PREPARED_TRANSACTION_OLD = new Rule("maintenance.prepared_transaction_old");
+    /** <code>maintenance.table_autovacuum_disabled</code>. */
+    public static final Rule MAINTENANCE_TABLE_AUTOVACUUM_DISABLED = new Rule("maintenance.table_autovacuum_disabled");
+    /** <code>maintenance.xid_age_high</code>. */
+    public static final Rule MAINTENANCE_XID_AGE_HIGH = new Rule("maintenance.xid_age_high");
+    /** <code>operations.checkdb_stale</code>. */
+    public static final Rule OPERATIONS_CHECKDB_STALE = new Rule("operations.checkdb_stale");
+    /** <code>operations.databases_not_visible</code>. */
+    public static final Rule OPERATIONS_DATABASES_NOT_VISIBLE = new Rule("operations.databases_not_visible");
+    /** <code>operations.log_reuse_wait_stuck</code>. */
+    public static final Rule OPERATIONS_LOG_REUSE_WAIT_STUCK = new Rule("operations.log_reuse_wait_stuck");
+    /** <code>operations.sql_agent_stopped</code>. */
+    public static final Rule OPERATIONS_SQL_AGENT_STOPPED = new Rule("operations.sql_agent_stopped");
     /** <code>schema.digest_table_full</code>. */
     public static final Rule SCHEMA_DIGEST_TABLE_FULL = new Rule("schema.digest_table_full");
+    /** <code>schema.disabled_index</code>. */
+    public static final Rule SCHEMA_DISABLED_INDEX = new Rule("schema.disabled_index");
+    /** <code>schema.fk_without_index</code>. */
+    public static final Rule SCHEMA_FK_WITHOUT_INDEX = new Rule("schema.fk_without_index");
+    /** <code>schema.heap_large</code>. */
+    public static final Rule SCHEMA_HEAP_LARGE = new Rule("schema.heap_large");
+    /** <code>schema.invalid_index</code>. */
+    public static final Rule SCHEMA_INVALID_INDEX = new Rule("schema.invalid_index");
+    /** <code>schema.missing_index_hint</code>. */
+    public static final Rule SCHEMA_MISSING_INDEX_HINT = new Rule("schema.missing_index_hint");
     /** <code>schema.no_primary_key</code>. */
     public static final Rule SCHEMA_NO_PRIMARY_KEY = new Rule("schema.no_primary_key");
     /** <code>schema.redundant_index</code>. */
     public static final Rule SCHEMA_REDUNDANT_INDEX = new Rule("schema.redundant_index");
     /** <code>schema.row_versions_near_limit</code>. */
     public static final Rule SCHEMA_ROW_VERSIONS_NEAR_LIMIT = new Rule("schema.row_versions_near_limit");
+    /** <code>schema.sequence_near_max</code>. */
+    public static final Rule SCHEMA_SEQUENCE_NEAR_MAX = new Rule("schema.sequence_near_max");
+    /** <code>schema.seq_scan_heavy</code>. */
+    public static final Rule SCHEMA_SEQ_SCAN_HEAVY = new Rule("schema.seq_scan_heavy");
+    /** <code>schema.untrusted_constraint</code>. */
+    public static final Rule SCHEMA_UNTRUSTED_CONSTRAINT = new Rule("schema.untrusted_constraint");
     /** <code>schema.unused_index</code>. */
     public static final Rule SCHEMA_UNUSED_INDEX = new Rule("schema.unused_index");
     /** <code>workload.examined_vs_sent</code>. */
@@ -55,40 +181,166 @@ public final class Rule implements com.watchtower15.internal.json.OpenEnum {
     /** The constant for a value, or a new instance for a value newer than this SDK. */
     public static Rule of(java.lang.String value) {
         switch (value) {
+            case "config.adhoc_plans_bloat":
+                return CONFIG_ADHOC_PLANS_BLOAT;
+            case "config.autogrowth_settings":
+                return CONFIG_AUTOGROWTH_SETTINGS;
+            case "config.autovacuum_off":
+                return CONFIG_AUTOVACUUM_OFF;
             case "config.binlog_retention_short":
                 return CONFIG_BINLOG_RETENTION_SHORT;
             case "config.buffer_pool_small":
                 return CONFIG_BUFFER_POOL_SMALL;
+            case "config.checkpoints_requested":
+                return CONFIG_CHECKPOINTS_REQUESTED;
             case "config.connections_headroom":
                 return CONFIG_CONNECTIONS_HEADROOM;
+            case "config.cost_threshold_default":
+                return CONFIG_COST_THRESHOLD_DEFAULT;
             case "config.durability_relaxed":
                 return CONFIG_DURABILITY_RELAXED;
+            case "config.express_memory_cap":
+                return CONFIG_EXPRESS_MEMORY_CAP;
+            case "config.idle_in_transaction_timeout_off":
+                return CONFIG_IDLE_IN_TRANSACTION_TIMEOUT_OFF;
+            case "config.instant_file_initialization_off":
+                return CONFIG_INSTANT_FILE_INITIALIZATION_OFF;
+            case "config.maxdop_unbounded":
+                return CONFIG_MAXDOP_UNBOUNDED;
+            case "config.max_server_memory_default":
+                return CONFIG_MAX_SERVER_MEMORY_DEFAULT;
+            case "config.random_page_cost_ssd":
+                return CONFIG_RANDOM_PAGE_COST_SSD;
             case "config.redo_capacity_low":
                 return CONFIG_REDO_CAPACITY_LOW;
+            case "config.shared_buffers_default":
+                return CONFIG_SHARED_BUFFERS_DEFAULT;
+            case "config.slot_wal_unbounded":
+                return CONFIG_SLOT_WAL_UNBOUNDED;
+            case "config.statements_max_small":
+                return CONFIG_STATEMENTS_MAX_SMALL;
             case "config.table_open_cache_small":
                 return CONFIG_TABLE_OPEN_CACHE_SMALL;
+            case "config.tempdb_files":
+                return CONFIG_TEMPDB_FILES;
+            case "config.temp_files_high":
+                return CONFIG_TEMP_FILES_HIGH;
             case "config.tmp_disk_tables_high":
                 return CONFIG_TMP_DISK_TABLES_HIGH;
+            case "config.track_io_timing_off":
+                return CONFIG_TRACK_IO_TIMING_OFF;
+            case "config.vlf_count_high":
+                return CONFIG_VLF_COUNT_HIGH;
+            case "databases.auto_close_or_shrink":
+                return DATABASES_AUTO_CLOSE_OR_SHRINK;
+            case "databases.compatibility_behind":
+                return DATABASES_COMPATIBILITY_BEHIND;
+            case "databases.owner_not_enabled":
+                return DATABASES_OWNER_NOT_ENABLED;
+            case "databases.page_verify_not_checksum":
+                return DATABASES_PAGE_VERIFY_NOT_CHECKSUM;
+            case "databases.query_store_off":
+                return DATABASES_QUERY_STORE_OFF;
+            case "databases.trustworthy_on":
+                return DATABASES_TRUSTWORTHY_ON;
+            case "durability.checksums_off":
+                return DURABILITY_CHECKSUMS_OFF;
+            case "durability.fsync_off":
+                return DURABILITY_FSYNC_OFF;
+            case "durability.synchronous_commit_off":
+                return DURABILITY_SYNCHRONOUS_COMMIT_OFF;
+            case "hardening.clr_unsafe":
+                return HARDENING_CLR_UNSAFE;
+            case "hardening.guest_connect":
+                return HARDENING_GUEST_CONNECT;
             case "hardening.local_infile_on":
                 return HARDENING_LOCAL_INFILE_ON;
+            case "hardening.mixed_mode_auth":
+                return HARDENING_MIXED_MODE_AUTH;
+            case "hardening.monitoring_login_over_privileged":
+                return HARDENING_MONITORING_LOGIN_OVER_PRIVILEGED;
             case "hardening.open_accounts":
                 return HARDENING_OPEN_ACCOUNTS;
+            case "hardening.password_encryption_md5":
+                return HARDENING_PASSWORD_ENCRYPTION_MD5;
+            case "hardening.privileged_roles":
+                return HARDENING_PRIVILEGED_ROLES;
+            case "hardening.public_schema_create":
+                return HARDENING_PUBLIC_SCHEMA_CREATE;
             case "hardening.replica_writable":
                 return HARDENING_REPLICA_WRITABLE;
+            case "hardening.sa_enabled":
+                return HARDENING_SA_ENABLED;
             case "hardening.secure_file_priv_empty":
                 return HARDENING_SECURE_FILE_PRIV_EMPTY;
             case "hardening.secure_transport_off":
                 return HARDENING_SECURE_TRANSPORT_OFF;
+            case "hardening.sql_login_policy_off":
+                return HARDENING_SQL_LOGIN_POLICY_OFF;
+            case "hardening.ssl_off":
+                return HARDENING_SSL_OFF;
+            case "hardening.surface_area_options":
+                return HARDENING_SURFACE_AREA_OPTIONS;
             case "hardening.tls_certificate_expiring":
                 return HARDENING_TLS_CERTIFICATE_EXPIRING;
+            case "hardening.tls_not_verified":
+                return HARDENING_TLS_NOT_VERIFIED;
+            case "hardening.unencrypted_connections":
+                return HARDENING_UNENCRYPTED_CONNECTIONS;
+            case "hardening.xp_cmdshell_on":
+                return HARDENING_XP_CMDSHELL_ON;
+            case "lifecycle.extended_support":
+                return LIFECYCLE_EXTENDED_SUPPORT;
+            case "lifecycle.minor_behind":
+                return LIFECYCLE_MINOR_BEHIND;
+            case "lifecycle.non_production_edition":
+                return LIFECYCLE_NON_PRODUCTION_EDITION;
+            case "lifecycle.out_of_support":
+                return LIFECYCLE_OUT_OF_SUPPORT;
+            case "maintenance.dead_tuples_high":
+                return MAINTENANCE_DEAD_TUPLES_HIGH;
+            case "maintenance.inactive_slot":
+                return MAINTENANCE_INACTIVE_SLOT;
+            case "maintenance.never_vacuumed":
+                return MAINTENANCE_NEVER_VACUUMED;
+            case "maintenance.prepared_transaction_old":
+                return MAINTENANCE_PREPARED_TRANSACTION_OLD;
+            case "maintenance.table_autovacuum_disabled":
+                return MAINTENANCE_TABLE_AUTOVACUUM_DISABLED;
+            case "maintenance.xid_age_high":
+                return MAINTENANCE_XID_AGE_HIGH;
+            case "operations.checkdb_stale":
+                return OPERATIONS_CHECKDB_STALE;
+            case "operations.databases_not_visible":
+                return OPERATIONS_DATABASES_NOT_VISIBLE;
+            case "operations.log_reuse_wait_stuck":
+                return OPERATIONS_LOG_REUSE_WAIT_STUCK;
+            case "operations.sql_agent_stopped":
+                return OPERATIONS_SQL_AGENT_STOPPED;
             case "schema.digest_table_full":
                 return SCHEMA_DIGEST_TABLE_FULL;
+            case "schema.disabled_index":
+                return SCHEMA_DISABLED_INDEX;
+            case "schema.fk_without_index":
+                return SCHEMA_FK_WITHOUT_INDEX;
+            case "schema.heap_large":
+                return SCHEMA_HEAP_LARGE;
+            case "schema.invalid_index":
+                return SCHEMA_INVALID_INDEX;
+            case "schema.missing_index_hint":
+                return SCHEMA_MISSING_INDEX_HINT;
             case "schema.no_primary_key":
                 return SCHEMA_NO_PRIMARY_KEY;
             case "schema.redundant_index":
                 return SCHEMA_REDUNDANT_INDEX;
             case "schema.row_versions_near_limit":
                 return SCHEMA_ROW_VERSIONS_NEAR_LIMIT;
+            case "schema.sequence_near_max":
+                return SCHEMA_SEQUENCE_NEAR_MAX;
+            case "schema.seq_scan_heavy":
+                return SCHEMA_SEQ_SCAN_HEAVY;
+            case "schema.untrusted_constraint":
+                return SCHEMA_UNTRUSTED_CONSTRAINT;
             case "schema.unused_index":
                 return SCHEMA_UNUSED_INDEX;
             case "workload.examined_vs_sent":
@@ -111,40 +363,166 @@ public final class Rule implements com.watchtower15.internal.json.OpenEnum {
     /** The known value, or <code>_UNKNOWN</code> for one newer than this SDK. */
     public Known known() {
         switch (value) {
+            case "config.adhoc_plans_bloat":
+                return Known.CONFIG_ADHOC_PLANS_BLOAT;
+            case "config.autogrowth_settings":
+                return Known.CONFIG_AUTOGROWTH_SETTINGS;
+            case "config.autovacuum_off":
+                return Known.CONFIG_AUTOVACUUM_OFF;
             case "config.binlog_retention_short":
                 return Known.CONFIG_BINLOG_RETENTION_SHORT;
             case "config.buffer_pool_small":
                 return Known.CONFIG_BUFFER_POOL_SMALL;
+            case "config.checkpoints_requested":
+                return Known.CONFIG_CHECKPOINTS_REQUESTED;
             case "config.connections_headroom":
                 return Known.CONFIG_CONNECTIONS_HEADROOM;
+            case "config.cost_threshold_default":
+                return Known.CONFIG_COST_THRESHOLD_DEFAULT;
             case "config.durability_relaxed":
                 return Known.CONFIG_DURABILITY_RELAXED;
+            case "config.express_memory_cap":
+                return Known.CONFIG_EXPRESS_MEMORY_CAP;
+            case "config.idle_in_transaction_timeout_off":
+                return Known.CONFIG_IDLE_IN_TRANSACTION_TIMEOUT_OFF;
+            case "config.instant_file_initialization_off":
+                return Known.CONFIG_INSTANT_FILE_INITIALIZATION_OFF;
+            case "config.maxdop_unbounded":
+                return Known.CONFIG_MAXDOP_UNBOUNDED;
+            case "config.max_server_memory_default":
+                return Known.CONFIG_MAX_SERVER_MEMORY_DEFAULT;
+            case "config.random_page_cost_ssd":
+                return Known.CONFIG_RANDOM_PAGE_COST_SSD;
             case "config.redo_capacity_low":
                 return Known.CONFIG_REDO_CAPACITY_LOW;
+            case "config.shared_buffers_default":
+                return Known.CONFIG_SHARED_BUFFERS_DEFAULT;
+            case "config.slot_wal_unbounded":
+                return Known.CONFIG_SLOT_WAL_UNBOUNDED;
+            case "config.statements_max_small":
+                return Known.CONFIG_STATEMENTS_MAX_SMALL;
             case "config.table_open_cache_small":
                 return Known.CONFIG_TABLE_OPEN_CACHE_SMALL;
+            case "config.tempdb_files":
+                return Known.CONFIG_TEMPDB_FILES;
+            case "config.temp_files_high":
+                return Known.CONFIG_TEMP_FILES_HIGH;
             case "config.tmp_disk_tables_high":
                 return Known.CONFIG_TMP_DISK_TABLES_HIGH;
+            case "config.track_io_timing_off":
+                return Known.CONFIG_TRACK_IO_TIMING_OFF;
+            case "config.vlf_count_high":
+                return Known.CONFIG_VLF_COUNT_HIGH;
+            case "databases.auto_close_or_shrink":
+                return Known.DATABASES_AUTO_CLOSE_OR_SHRINK;
+            case "databases.compatibility_behind":
+                return Known.DATABASES_COMPATIBILITY_BEHIND;
+            case "databases.owner_not_enabled":
+                return Known.DATABASES_OWNER_NOT_ENABLED;
+            case "databases.page_verify_not_checksum":
+                return Known.DATABASES_PAGE_VERIFY_NOT_CHECKSUM;
+            case "databases.query_store_off":
+                return Known.DATABASES_QUERY_STORE_OFF;
+            case "databases.trustworthy_on":
+                return Known.DATABASES_TRUSTWORTHY_ON;
+            case "durability.checksums_off":
+                return Known.DURABILITY_CHECKSUMS_OFF;
+            case "durability.fsync_off":
+                return Known.DURABILITY_FSYNC_OFF;
+            case "durability.synchronous_commit_off":
+                return Known.DURABILITY_SYNCHRONOUS_COMMIT_OFF;
+            case "hardening.clr_unsafe":
+                return Known.HARDENING_CLR_UNSAFE;
+            case "hardening.guest_connect":
+                return Known.HARDENING_GUEST_CONNECT;
             case "hardening.local_infile_on":
                 return Known.HARDENING_LOCAL_INFILE_ON;
+            case "hardening.mixed_mode_auth":
+                return Known.HARDENING_MIXED_MODE_AUTH;
+            case "hardening.monitoring_login_over_privileged":
+                return Known.HARDENING_MONITORING_LOGIN_OVER_PRIVILEGED;
             case "hardening.open_accounts":
                 return Known.HARDENING_OPEN_ACCOUNTS;
+            case "hardening.password_encryption_md5":
+                return Known.HARDENING_PASSWORD_ENCRYPTION_MD5;
+            case "hardening.privileged_roles":
+                return Known.HARDENING_PRIVILEGED_ROLES;
+            case "hardening.public_schema_create":
+                return Known.HARDENING_PUBLIC_SCHEMA_CREATE;
             case "hardening.replica_writable":
                 return Known.HARDENING_REPLICA_WRITABLE;
+            case "hardening.sa_enabled":
+                return Known.HARDENING_SA_ENABLED;
             case "hardening.secure_file_priv_empty":
                 return Known.HARDENING_SECURE_FILE_PRIV_EMPTY;
             case "hardening.secure_transport_off":
                 return Known.HARDENING_SECURE_TRANSPORT_OFF;
+            case "hardening.sql_login_policy_off":
+                return Known.HARDENING_SQL_LOGIN_POLICY_OFF;
+            case "hardening.ssl_off":
+                return Known.HARDENING_SSL_OFF;
+            case "hardening.surface_area_options":
+                return Known.HARDENING_SURFACE_AREA_OPTIONS;
             case "hardening.tls_certificate_expiring":
                 return Known.HARDENING_TLS_CERTIFICATE_EXPIRING;
+            case "hardening.tls_not_verified":
+                return Known.HARDENING_TLS_NOT_VERIFIED;
+            case "hardening.unencrypted_connections":
+                return Known.HARDENING_UNENCRYPTED_CONNECTIONS;
+            case "hardening.xp_cmdshell_on":
+                return Known.HARDENING_XP_CMDSHELL_ON;
+            case "lifecycle.extended_support":
+                return Known.LIFECYCLE_EXTENDED_SUPPORT;
+            case "lifecycle.minor_behind":
+                return Known.LIFECYCLE_MINOR_BEHIND;
+            case "lifecycle.non_production_edition":
+                return Known.LIFECYCLE_NON_PRODUCTION_EDITION;
+            case "lifecycle.out_of_support":
+                return Known.LIFECYCLE_OUT_OF_SUPPORT;
+            case "maintenance.dead_tuples_high":
+                return Known.MAINTENANCE_DEAD_TUPLES_HIGH;
+            case "maintenance.inactive_slot":
+                return Known.MAINTENANCE_INACTIVE_SLOT;
+            case "maintenance.never_vacuumed":
+                return Known.MAINTENANCE_NEVER_VACUUMED;
+            case "maintenance.prepared_transaction_old":
+                return Known.MAINTENANCE_PREPARED_TRANSACTION_OLD;
+            case "maintenance.table_autovacuum_disabled":
+                return Known.MAINTENANCE_TABLE_AUTOVACUUM_DISABLED;
+            case "maintenance.xid_age_high":
+                return Known.MAINTENANCE_XID_AGE_HIGH;
+            case "operations.checkdb_stale":
+                return Known.OPERATIONS_CHECKDB_STALE;
+            case "operations.databases_not_visible":
+                return Known.OPERATIONS_DATABASES_NOT_VISIBLE;
+            case "operations.log_reuse_wait_stuck":
+                return Known.OPERATIONS_LOG_REUSE_WAIT_STUCK;
+            case "operations.sql_agent_stopped":
+                return Known.OPERATIONS_SQL_AGENT_STOPPED;
             case "schema.digest_table_full":
                 return Known.SCHEMA_DIGEST_TABLE_FULL;
+            case "schema.disabled_index":
+                return Known.SCHEMA_DISABLED_INDEX;
+            case "schema.fk_without_index":
+                return Known.SCHEMA_FK_WITHOUT_INDEX;
+            case "schema.heap_large":
+                return Known.SCHEMA_HEAP_LARGE;
+            case "schema.invalid_index":
+                return Known.SCHEMA_INVALID_INDEX;
+            case "schema.missing_index_hint":
+                return Known.SCHEMA_MISSING_INDEX_HINT;
             case "schema.no_primary_key":
                 return Known.SCHEMA_NO_PRIMARY_KEY;
             case "schema.redundant_index":
                 return Known.SCHEMA_REDUNDANT_INDEX;
             case "schema.row_versions_near_limit":
                 return Known.SCHEMA_ROW_VERSIONS_NEAR_LIMIT;
+            case "schema.sequence_near_max":
+                return Known.SCHEMA_SEQUENCE_NEAR_MAX;
+            case "schema.seq_scan_heavy":
+                return Known.SCHEMA_SEQ_SCAN_HEAVY;
+            case "schema.untrusted_constraint":
+                return Known.SCHEMA_UNTRUSTED_CONSTRAINT;
             case "schema.unused_index":
                 return Known.SCHEMA_UNUSED_INDEX;
             case "workload.examined_vs_sent":
@@ -175,23 +553,86 @@ public final class Rule implements com.watchtower15.internal.json.OpenEnum {
 
     /** The values this SDK knows. */
     public enum Known {
+        CONFIG_ADHOC_PLANS_BLOAT,
+        CONFIG_AUTOGROWTH_SETTINGS,
+        CONFIG_AUTOVACUUM_OFF,
         CONFIG_BINLOG_RETENTION_SHORT,
         CONFIG_BUFFER_POOL_SMALL,
+        CONFIG_CHECKPOINTS_REQUESTED,
         CONFIG_CONNECTIONS_HEADROOM,
+        CONFIG_COST_THRESHOLD_DEFAULT,
         CONFIG_DURABILITY_RELAXED,
+        CONFIG_EXPRESS_MEMORY_CAP,
+        CONFIG_IDLE_IN_TRANSACTION_TIMEOUT_OFF,
+        CONFIG_INSTANT_FILE_INITIALIZATION_OFF,
+        CONFIG_MAXDOP_UNBOUNDED,
+        CONFIG_MAX_SERVER_MEMORY_DEFAULT,
+        CONFIG_RANDOM_PAGE_COST_SSD,
         CONFIG_REDO_CAPACITY_LOW,
+        CONFIG_SHARED_BUFFERS_DEFAULT,
+        CONFIG_SLOT_WAL_UNBOUNDED,
+        CONFIG_STATEMENTS_MAX_SMALL,
         CONFIG_TABLE_OPEN_CACHE_SMALL,
+        CONFIG_TEMPDB_FILES,
+        CONFIG_TEMP_FILES_HIGH,
         CONFIG_TMP_DISK_TABLES_HIGH,
+        CONFIG_TRACK_IO_TIMING_OFF,
+        CONFIG_VLF_COUNT_HIGH,
+        DATABASES_AUTO_CLOSE_OR_SHRINK,
+        DATABASES_COMPATIBILITY_BEHIND,
+        DATABASES_OWNER_NOT_ENABLED,
+        DATABASES_PAGE_VERIFY_NOT_CHECKSUM,
+        DATABASES_QUERY_STORE_OFF,
+        DATABASES_TRUSTWORTHY_ON,
+        DURABILITY_CHECKSUMS_OFF,
+        DURABILITY_FSYNC_OFF,
+        DURABILITY_SYNCHRONOUS_COMMIT_OFF,
+        HARDENING_CLR_UNSAFE,
+        HARDENING_GUEST_CONNECT,
         HARDENING_LOCAL_INFILE_ON,
+        HARDENING_MIXED_MODE_AUTH,
+        HARDENING_MONITORING_LOGIN_OVER_PRIVILEGED,
         HARDENING_OPEN_ACCOUNTS,
+        HARDENING_PASSWORD_ENCRYPTION_MD5,
+        HARDENING_PRIVILEGED_ROLES,
+        HARDENING_PUBLIC_SCHEMA_CREATE,
         HARDENING_REPLICA_WRITABLE,
+        HARDENING_SA_ENABLED,
         HARDENING_SECURE_FILE_PRIV_EMPTY,
         HARDENING_SECURE_TRANSPORT_OFF,
+        HARDENING_SQL_LOGIN_POLICY_OFF,
+        HARDENING_SSL_OFF,
+        HARDENING_SURFACE_AREA_OPTIONS,
         HARDENING_TLS_CERTIFICATE_EXPIRING,
+        HARDENING_TLS_NOT_VERIFIED,
+        HARDENING_UNENCRYPTED_CONNECTIONS,
+        HARDENING_XP_CMDSHELL_ON,
+        LIFECYCLE_EXTENDED_SUPPORT,
+        LIFECYCLE_MINOR_BEHIND,
+        LIFECYCLE_NON_PRODUCTION_EDITION,
+        LIFECYCLE_OUT_OF_SUPPORT,
+        MAINTENANCE_DEAD_TUPLES_HIGH,
+        MAINTENANCE_INACTIVE_SLOT,
+        MAINTENANCE_NEVER_VACUUMED,
+        MAINTENANCE_PREPARED_TRANSACTION_OLD,
+        MAINTENANCE_TABLE_AUTOVACUUM_DISABLED,
+        MAINTENANCE_XID_AGE_HIGH,
+        OPERATIONS_CHECKDB_STALE,
+        OPERATIONS_DATABASES_NOT_VISIBLE,
+        OPERATIONS_LOG_REUSE_WAIT_STUCK,
+        OPERATIONS_SQL_AGENT_STOPPED,
         SCHEMA_DIGEST_TABLE_FULL,
+        SCHEMA_DISABLED_INDEX,
+        SCHEMA_FK_WITHOUT_INDEX,
+        SCHEMA_HEAP_LARGE,
+        SCHEMA_INVALID_INDEX,
+        SCHEMA_MISSING_INDEX_HINT,
         SCHEMA_NO_PRIMARY_KEY,
         SCHEMA_REDUNDANT_INDEX,
         SCHEMA_ROW_VERSIONS_NEAR_LIMIT,
+        SCHEMA_SEQUENCE_NEAR_MAX,
+        SCHEMA_SEQ_SCAN_HEAVY,
+        SCHEMA_UNTRUSTED_CONSTRAINT,
         SCHEMA_UNUSED_INDEX,
         WORKLOAD_EXAMINED_VS_SENT,
         WORKLOAD_FULL_JOINS,

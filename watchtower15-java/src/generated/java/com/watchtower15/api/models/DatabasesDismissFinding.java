@@ -46,7 +46,7 @@ public final class DatabasesDismissFinding {
         return java.util.Optional.ofNullable(firstSeenAt);
     }
 
-    /** The rule's group: <code>config</code>, <code>schema</code>, <code>workload</code> or <code>hardening</code>. */
+    /** The rule's group: <code>configuration</code>, <code>durability</code>, <code>maintenance</code>, <code>databases</code>, <code>operations</code>, <code>schema</code>, <code>workload</code>, <code>hardening</code> or <code>lifecycle</code>. */
     public java.util.Optional<java.lang.String> group() {
         return java.util.Optional.ofNullable(group);
     }
@@ -61,7 +61,7 @@ public final class DatabasesDismissFinding {
         return objectKey;
     }
 
-    /** What the finding is about: <code>instance</code>, <code>table</code>, <code>index</code>, <code>statement</code>, <code>account</code> and so on. */
+    /** What the finding is about: <code>instance</code>, <code>table</code>, <code>index</code>, <code>statement</code>, <code>account</code>, <code>database</code>, <code>slot</code>, <code>sequence</code>, <code>constraint</code> and so on. */
     public java.lang.String objectKind() {
         return objectKind;
     }
